@@ -19,6 +19,17 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The [source
 
 The verified pilot covers one page. The remaining work is to improve Khmer answer accuracy on a larger question set, clean and review the full corpus, run the vector and hybrid retrieval comparisons, and build the demo.
 
+## Build flow
+
+The OCR sample, lexical retrieval, and answer pilot have already been run. The next build step is to expand the reviewed Khmer passages and their matching evaluation questions.
+
+1. [Set up Python and download a source PDF](#1-set-up-python). Start with the Education Strategic Plan so you can repeat the existing pilot.
+2. [Verify Khmer OCR on selected pages](#ocr-selected-pages). Compare the text with the page image and correct Khmer characters, numbers, and reading order before using an excerpt.
+3. [Prepare reviewed passages for retrieval](#reviewed-passages-and-retrieval-check). Split corrected text at paragraph or section boundaries and save one passage per JSONL line. Include a unique passage ID, document ID and title, source URL, one-based PDF page number, and passage text. Add questions with verified supporting excerpts for the new passages.
+4. [Test retrieval and answer generation](#5-build-vector-search-and-generate-the-first-answer). Start with the lexical backend and check that the expected evidence ranks first on the small pilot. Run the Qwen pilot and check each Khmer answer against its cited excerpt. Include a question that should receive an insufficient-evidence response.
+5. [Add hybrid retrieval](#6-add-hybrid-retrieval) and [evaluate the configurations](#7-run-the-final-evaluation). Use the same held-out questions to compare vector search, hybrid search, and reranking. Review answer accuracy and citation accuracy separately.
+6. [Build the demo](#8-build-the-demo). Connect the question form to retrieval and answer generation, then check that a reviewer can open the cited PDF and locate the evidence.
+
 ## Project structure
 
 ```text
