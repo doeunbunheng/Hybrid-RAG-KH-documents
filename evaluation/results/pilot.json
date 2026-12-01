@@ -1,0 +1,123 @@
+{
+  "backend": "lexical",
+  "model": "qwen2.5:3b",
+  "metrics": {
+    "answerable_questions": 4,
+    "unanswerable_questions": 1,
+    "hit_at_1_count": 4,
+    "mrr": 1.0,
+    "exact_answer_match_count": 0,
+    "cited_reference_evidence_count": 4,
+    "correct_abstention_count": 1
+  },
+  "questions": [
+    {
+      "question_id": "pilot-001",
+      "question": "តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការងារអធិការកិច្ច។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការងារអធិការកិច្ច",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី៥៖ ការងារអធិការកិច្ច",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-5",
+        "education-strategic-plan-p12-reform-8",
+        "education-strategic-plan-p12-reform-11"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-5"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-002",
+      "question": "តើការកែលម្អកម្មវិធីសិក្សានិងសៀវភៅសិក្សា ជាកំណែទម្រង់ទីប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "កំណែទម្រង់ទី៨។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "កំណែទម្រង់ទី៨",
+      "evidence_rank": 1,
+      "generated_answer": "ទី៨",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-8",
+        "education-strategic-plan-p12-reform-10",
+        "education-strategic-plan-p12-reform-5"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-8"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-003",
+      "question": "តើកំណែទម្រង់ទី១០ វាយតម្លៃស្ថាប័នប្រភេទណា?",
+      "answerable": true,
+      "reference_answer": "គ្រឹះស្ថានឧត្តមសិក្សា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការវាយតម្លៃគ្រឹះស្ថានឧត្តមសិក្សា",
+      "evidence_rank": 1,
+      "generated_answer": "ទម្រង់១០",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-10",
+        "education-strategic-plan-p12-reform-8",
+        "education-strategic-plan-p12-reform-11"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-10"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-004",
+      "question": "តើកំណែទម្រង់ទី១១ លើកកម្ពស់វិស័យអ្វី?",
+      "answerable": true,
+      "reference_answer": "វិស័យកីឡា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការលើកកម្ពស់វិស័យកីឡា",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១១",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-11",
+        "education-strategic-plan-p12-reform-8",
+        "education-strategic-plan-p12-reform-5"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-11"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-005",
+      "question": "តើលេខវិក្កយបត្រសម្រាប់ការទិញសៀវភៅរបស់ខ្ញុំកាលពីម្សិលមិញជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-8",
+        "education-strategic-plan-p12-reform-5",
+        "education-strategic-plan-p12-reform-10"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    }
+  ]
+}
