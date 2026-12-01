@@ -6,6 +6,19 @@ The project answers Khmer questions about Cambodian education policies and strat
 
 See the [project proposal](Group01_proposal.pdf) for the full scope. The [source list](data/sources.json) and [dataset builder](src/prepare.py) are already in the project. Steps 4–8 describe the implementation work that follows dataset preparation.
 
+## Current progress
+
+| Work | Status |
+| --- | --- |
+| Source collection | Downloaded and opened the Ministry's 245-page Khmer Education Strategic Plan, second edition. The source list also includes two Khmer action plans for expanding the dataset. |
+| PDF extraction | Ran `src/prepare.py` and generated 3,886 candidate passages with document and page metadata. Sampled text contains incorrect Khmer characters, so the full extraction needs verified OCR or a better text layer before indexing. |
+| Khmer OCR | Tested PDF page 12 against four verified headings. Full-page OCR matched three exactly in order. A targeted crop recovered reform 8 with an extra slash. The full-page output still needs review before indexing. See the [Khmer OCR check](#khmer-ocr-check) for commands and output paths. |
+| Pilot dataset | Transcribed four passages from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. |
+| Retrieval | Implemented BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 of 4/4 and MRR of 1.000). BGE-M3 still needs a run with its model weights available. |
+| Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The five-question run produced two correct answers, two incorrect answers with the right citations, and one correct abstention. Citation checks verified that unknown passage IDs are rejected. |
+
+The verified pilot covers one page. The remaining work is to improve Khmer answer accuracy on a larger question set, clean and review the full corpus, run the vector and hybrid retrieval comparisons, and build the demo.
+
 ## Project structure
 
 ```text
@@ -15,6 +28,8 @@ project/
 ├── data/
 │   ├── sources.json                        # Document IDs, titles, and source links
 │   ├── pdfs/                               # Downloaded Khmer policy PDFs
+│   ├── pilot/
+│   │   └── passages.jsonl                   # Four manually transcribed passages
 │   └── processed/
 │       ├── education-strategic-plan.jsonl   # Generated pilot passages
 │       └── passages.jsonl                  # Generated passages from all sources
@@ -29,7 +44,7 @@ project/
 └── app.py                                  # Streamlit demo
 ```
 
-The README, proposal, source list, and `src/prepare.py` are already present. Create `data/pdfs/` for the downloads. The dataset builder creates `data/processed/` when it writes its output. Add the evaluation files, retrieval and answer modules, and demo as you reach those steps below.
+The source list, dataset builder, pilot questions, retrieval and answer scripts, and pilot evaluation runner are in place. The dataset builder writes to `data/processed/`, and the evaluation runner writes to `evaluation/results/`. The full comparison and demo are planned.
 
 ## Inputs and outputs
 
@@ -57,7 +72,7 @@ Open the Khmer resource, click **Download**, and save it in `data\pdfs` with the
 
 | Source | Filename |
 | --- | --- |
-| [Education Strategic Plan 2024–2028](https://data.opendevelopmentcambodia.net/library_record/education-strategic-plan-2024-2028/resource/233203a2-58ca-433f-9d37-2e0a2d0c1dfa) | `education-strategic-plan.pdf` |
+| [Education Strategic Plan 2024–2028, second edition](https://efms.moeys.gov.kh/details/516) | `education-strategic-plan.pdf` |
 | [Teacher Policy Action Plan 2024–2030](https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50) | `teacher-policy-action-plan.pdf` |
 | [Action Plan on Inclusive Education 2024–2028](https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58) | `inclusive-education-action-plan.pdf` |
 
@@ -73,6 +88,67 @@ Open `data/processed/education-strategic-plan.jsonl`. Each record has `passage_i
 
 The script normalizes Unicode and whitespace and keeps text blocks with at least 30 Khmer letters. Compare several output passages with their cited pages. Look for broken Khmer characters, incorrect reading order, repeated headers, and split tables. Treat the printed total as a count of candidate passages.
 
+The Ministry's second edition yielded 3,886 candidates from 245 PDF pages. The rendered Khmer is readable, but the embedded text has incorrect Khmer characters on sampled pages. Use this output for extraction diagnostics. Before indexing it, verify a Khmer OCR sample against the page images or find a copy with reliable embedded text.
+
+Use [the four manually transcribed pilot passages](data/pilot/passages.jsonl) to check the retrieval and citation pipeline while corpus cleanup is underway. All four come from PDF page 12, which is printed as page 6. They cover the pilot questions and are suitable for a smoke test.
+
+### Khmer OCR check
+
+On PDF page 12, Tesseract with the Khmer `tessdata_fast` model matched three of the four verified headings after Unicode and whitespace normalization. Embedded PDF text matched zero. OCR missed reform 8 in automatic, single-column, and single-block modes. The automatic output also contained stray lines, so this page still needs review before it can enter the full dataset.
+
+To repeat the test from the project folder with Python and PyMuPDF available:
+
+```powershell
+New-Item -ItemType Directory -Force .venv/khmer-ocr
+curl.exe -fLsS https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/khm.traineddata -o .venv/khmer-ocr/khm.traineddata
+python -m pip install --target .venv/khmer-ocr/site tesserocr pillow
+$env:PYTHONPATH = (Resolve-Path .venv/khmer-ocr/site).Path
+$env:PYTHONIOENCODING = 'utf-8'
+python src/check_ocr.py
+```
+
+The script saves the 300 DPI render and the raw OCR text in `data/processed/` and prints which headings matched.
+
+A targeted crop with the Khmer `tessdata_best` model recovered the missing reform 8 heading. It inserted a stray slash inside the heading, so it passed only the slash-tolerant comparison. The crop is specific to this page and the surrounding OCR text still needs review. To repeat the comparison, add the model and rerun the script:
+
+```powershell
+New-Item -ItemType Directory -Force .venv/khmer-ocr/best
+curl.exe -fLsS https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/khm.traineddata -o .venv/khmer-ocr/best/khm.traineddata
+python src/check_ocr.py
+```
+
+The targeted OCR text is saved separately as `data/processed/ocr-page-12-reform-8.txt`.
+
+### OCR selected pages
+
+With the higher-accuracy model installed and `PYTHONPATH` set as above, run:
+
+```powershell
+python src/ocr.py data/pdfs/education-strategic-plan.pdf --pages 7 11 13 25
+```
+
+The command writes a PNG and raw Khmer text file for each one-based PDF page, plus a JSONL report with page numbers and OCR confidence. Use `--layout column` for a single text column, `--layout block` for uniform text, and `--output` to keep experiments in separate folders. Records are marked `unreviewed`. Confidence is the OCR engine's score and does not measure verified text accuracy.
+
+| PDF page | Layout | OCR review |
+| --- | --- | --- |
+| 7 | Prose and a chapter heading | Recognized the chapter heading and year range but introduced a stray one-character line and misplaced a vowel in the heading. |
+| 11 | Bulleted policy items | Recovered the heading on establishing a brain bank for education. The rest of the page needs line-by-line review. |
+| 13 | Numbered reforms | Recovered the reform 13 heading on technical education. A stray slash followed the heading, and the next lines contained character errors. |
+| 25 | Prose and charts | Recovered the opening sentence about lower-secondary repetition rates, with spelling errors. Chart labels and values need to be checked against the image. |
+
+#### Reviewed passages and retrieval check
+
+Three excerpts from PDF pages 11 and 13 were checked against the page renders, corrected, and saved in [reviewed-ocr-passages.jsonl](data/pilot/reviewed-ocr-passages.jsonl). They cover the education brain bank, technical education, and the number of new generation schools. The original OCR files remain available for comparison.
+
+Run the lexical retrieval check with the [three new Khmer questions](evaluation/ocr-questions.jsonl):
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+python src/retrieve.py --backend lexical --passages data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/ocr-questions.jsonl --top-k 1
+```
+
+The correct evidence ranked first on all three questions (Hit@1 of 3/3 and MRR of 1.000). This is a retrieval smoke test on three passages. The chart text and the rest of the OCR pages still need review before indexing.
+
 When the pilot looks usable, download the other two PDFs and run:
 
 ```powershell
@@ -83,15 +159,26 @@ This writes `data/processed/passages.jsonl`. If a PDF is missing, check the file
 
 ## 4. Write five pilot questions
 
-Create `evaluation/questions.jsonl`. Write four questions in Khmer that the pilot PDF can answer and one that it cannot. For each record, save a question ID, the question, whether it is answerable, and, where applicable, the reference answer, document ID, PDF page, and exact supporting excerpt. Page and excerpt labels let you reuse the same questions when you change how passages are split.
+Start with [the five pilot questions](evaluation/questions.jsonl). The four answerable questions use headings on PDF page 12 of the Ministry's second edition, and the fifth checks abstention. For each new question, save a question ID, the question, whether it is answerable, and, where applicable, the reference answer, document ID, PDF page, and supporting excerpt. Page and excerpt labels let you reuse the same questions when you change how passages are split.
 
 ## 5. Build vector search and generate the first answer
 
-1. Create `src/retrieve.py`. Embed the passage text and each question with BGE-M3. Use cosine similarity to return the top five passages with their IDs and metadata. NumPy is enough for the pilot.
-2. Print the results for the four answerable questions. Check whether each verified excerpt appears among the retrieved passages.
-3. Create `src/answer.py`. Send the question and retrieved passages to one multilingual LLM. Label each passage by ID. Ask for a Khmer answer grounded in those passages and instruct the model to say when the evidence is insufficient.
-4. Resolve cited IDs against the retrieved passages. Display the document title, source link, PDF page, and supporting excerpt. Reject citation IDs outside the retrieved set.
-5. Run the five pilot questions. Verify the cited pages directly and check that the unanswerable question produces an insufficient-evidence response.
+`src/retrieve.py` runs the pilot retrieval check and reports Hit@1 and MRR for the answerable questions. With your Python environment set up, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install sentence-transformers
+.\.venv\Scripts\python.exe src\retrieve.py --top-k 1
+```
+
+The default backend loads BGE-M3 from Hugging Face. For a local smoke test without downloading model weights, run `src/retrieve.py --backend lexical --top-k 1` with the same Python executable. This mode ranks by matching character trigrams. Three or more characters are needed to form a trigram. The four-passage pilot checks the workflow, and the larger held-out evaluation measures retrieval quality.
+
+Review the top-ranked passage for each answerable question. Then run the answer pilot with Ollama running locally and `qwen2.5:3b` installed:
+
+```powershell
+.\.venv\Scripts\python.exe src\answer.py --pilot
+```
+
+Run `src/answer.py` without arguments to enter a question interactively. The script defaults to the lexical pilot backend. Pass `--backend bge` to use BGE-M3 when its weights are available. The model receives up to three passages. The script resolves cited IDs to the retrieved passages and prints the title, page, excerpt, and link. Check the substance of each answer against the cited excerpt and check whether the receipt question produces the insufficient-evidence message.
 
 ## 6. Add hybrid retrieval
 
@@ -102,7 +189,30 @@ Create `evaluation/questions.jsonl`. Write four questions in Khmer that the pilo
 
 ## 7. Run the final evaluation
 
+Run the five-question pilot with Ollama and `qwen2.5:3b` available:
+
+```powershell
+python evaluation\run.py
+```
+
+The [pilot report](evaluation/results/pilot.json) records Hit@1 of 4/4, MRR of 1.000, reference evidence cited for 4/4 answerable questions, and correct abstention on the one unanswerable question. Exact match was 0/4 because it requires the reference wording after punctuation and Unicode normalization. Manual review counted two answers as correct. Review the generated answer alongside its reference and cited passage before judging correctness.
+
 Compare paragraph-based and fixed-length character chunking using the same labeled excerpts. Keep chunks tied to their original PDF pages. Use a held-out set of questions to compare LLM-only, vector RAG, and hybrid RAG with the same LLM. Report Hit@5, Recall@5, MRR, and nDCG@5 for retrieval configurations. Review answer correctness, faithfulness to the evidence, citation accuracy, unsupported claims, and abstention on unanswerable questions.
+
+### Combined pilot
+
+The combined run uses seven reviewed passages and eight questions. The lexical backend ranked the reference evidence first for all seven answerable questions. Both runs cited the reference evidence on all seven and declined the out-of-scope question.
+
+| Passages supplied to Qwen | Correct by manual review | Exact wording matches |
+| --- | --- | --- |
+| [Three](evaluation/results/combined-pilot.json) | 2/7 | 0/7 |
+| [One](evaluation/results/combined-pilot-top1.json) | 5/7 | 2/7 |
+
+With one passage, Qwen still repeated the reform number when asked about an institution and named the ministry when asked what it created. The comparison uses one document and a small pilot. Questions needing evidence from multiple passages still need a separate evaluation.
+
+```powershell
+python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/questions.jsonl evaluation/ocr-questions.jsonl --top-k 1 --output evaluation/results/combined-pilot-top1.json
+```
 
 ## 8. Build the demo
 
