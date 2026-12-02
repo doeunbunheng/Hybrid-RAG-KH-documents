@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "evaluation/results/pilot.json")
     parser.add_argument("--passages", type=Path, nargs="+", help="Reviewed passage JSONL files.")
     parser.add_argument("--questions", type=Path, nargs="+", help="Evaluation question JSONL files.")
+    parser.add_argument("--expansion", type=Path, help="JSONL with parent_passage_id and full text.")
     parser.add_argument("--top-k", type=int, default=3, help="Passages supplied to the answer model.")
     args = parser.parse_args()
     if args.top_k < 1:
@@ -33,6 +34,10 @@ def main():
     question_files = args.questions or [ROOT / "evaluation/questions.jsonl"]
     passages = [record for path in passage_files for record in read_jsonl(path)]
     questions = [record for path in question_files for record in read_jsonl(path)]
+    expansions = (
+        {record["parent_passage_id"]: record for record in read_jsonl(args.expansion)}
+        if args.expansion else {}
+    )
     if not passages or not questions:
         parser.error("Provide at least one passage and one question.")
     if len({row["passage_id"] for row in passages}) != len(passages):
@@ -43,7 +48,10 @@ def main():
     try:
         rankings = rank(passages, [item["question"] for item in questions], args.backend)
         for item, results in zip(questions, rankings):
-            retrieved = [passage for passage, _ in results[:args.top_k]]
+            retrieved = [
+                expansions.get(passage["passage_id"], passage)
+                for passage, _ in results[:args.top_k]
+            ]
             answer, citations = generate(args.model, item["question"], retrieved)
             answerable = item["answerable"]
             records.append({

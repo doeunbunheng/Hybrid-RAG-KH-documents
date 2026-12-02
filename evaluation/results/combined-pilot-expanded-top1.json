@@ -1,0 +1,175 @@
+{
+  "backend": "lexical",
+  "model": "qwen2.5:3b",
+  "passage_count": 7,
+  "top_k": 1,
+  "metrics": {
+    "answerable_questions": 7,
+    "unanswerable_questions": 1,
+    "hit_at_1_count": 7,
+    "mrr": 1.0,
+    "exact_answer_match_count": 0,
+    "cited_reference_evidence_count": 7,
+    "correct_abstention_count": 1
+  },
+  "questions": [
+    {
+      "question_id": "pilot-001",
+      "question": "តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការងារអធិការកិច្ច។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការងារអធិការកិច្ច",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី៥ផ្តោតលើការងារអធិការកិច្ចដែលមានបញ្ញត្តិនៃការធានាគុណភាពអប់រំកម្រិតមត្តេយ្យសិក្សា និងអប់រំចំណេះទូទៅនៅកម្ពុជា និងសេចក្តីណែនាំស្តីពីការអនុវត្តការងារអធិការកិច្ចធានាគុណភាពអប់រំសម្រាប់រាជធានី-ខេត្ត។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-5-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-5-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-002",
+      "question": "តើការកែលម្អកម្មវិធីសិក្សានិងសៀវភៅសិក្សា ជាកំណែទម្រង់ទីប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "កំណែទម្រង់ទី៨។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "កំណែទម្រង់ទី៨",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី៨៖ គឺជាកំណែទម្រង់កម្មវិធីសិក្សានិងសៀវភៅសិក្សា។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-8-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-8-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-003",
+      "question": "តើកំណែទម្រង់ទី១០ វាយតម្លៃស្ថាប័នប្រភេទណា?",
+      "answerable": true,
+      "reference_answer": "គ្រឹះស្ថានឧត្តមសិក្សា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការវាយតម្លៃគ្រឹះស្ថានឧត្តមសិក្សា",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១០ វាយតម្លៃស្ថាប័នប្រភេទគ្រឹះស្ថានឧត្តមសិក្សា។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-10-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-10-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-004",
+      "question": "តើកំណែទម្រង់ទី១១ លើកកម្ពស់វិស័យអ្វី?",
+      "answerable": true,
+      "reference_answer": "វិស័យកីឡា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការលើកកម្ពស់វិស័យកីឡា",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១១ លើកកម្ពស់វិស័យកីឡា៖ បានបង្កើនការវិនិយោគលើការហ្វឹកហ្វឺនក្រុមជម្រើសជាតិ និងផ្តល់រង្វាន់ដល់ម្ចាស់ជ័យលាភី កំណត់គោលការណ៍រៀបចំកួតកីឡាជាតិដោយប្រព្រឹត្តទៅរៀងរាល់ពីរឆ្នាំម្តង ធ្វើវិមជ្ឍការថវិកាដល់សហព័ន្ធកីឡាជាតិ និងជួសជុលពហុកីឡដ្ឋានជាតិអូឡាំពិក អនុម័តកម្មវិធីសិក្សាអប់រំកាយនៅកម្រិតមធ្យមសិក្សាបឋមភូមិ និងកសាងហេដ្ឋារចនាសម្ព័ន្ធកីឡានៅក្នុងគ្រឹះស្ថានសិក្សា។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-11-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-11-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "pilot-005",
+      "question": "តើលេខវិក្កយបត្រសម្រាប់ការទិញសៀវភៅរបស់ខ្ញុំកាលពីម្សិលមិញជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    },
+    {
+      "question_id": "ocr-001",
+      "question": "តើក្រសួងបានបង្កើតអ្វីខ្លះ ក្នុងការបង្កើតធនាគារខួរក្បាលសម្រាប់វិស័យអប់រំ?",
+      "answerable": true,
+      "reference_answer": "ក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋាន។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 11,
+      "supporting_excerpt": "ក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋាន",
+      "evidence_rank": 1,
+      "generated_answer": "ក្រសួងបានបង្កើតក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋានដោយបង្កើតធនាគារខួរក្បាលសម្រាប់វិស័យអប់រំ៖ ក្រសួងអប់រំ យុវជន និងកីឡា",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "ocr-002",
+      "question": "តើកំណែទម្រង់ទី១៣ និយាយអំពីការអប់រំប្រភេទណា?",
+      "answerable": true,
+      "reference_answer": "ការអប់រំបច្ចេកទេស។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 13,
+      "supporting_excerpt": "កំណែទម្រង់ទី១៣៖ ការអប់រំបច្ចេកទេស",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១៣ និយាយអំពីការអប់រំបច្ចេកទេស",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-13"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p13-reform-13"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "question_id": "ocr-003",
+      "question": "តើកំណែទម្រង់ទី១៤ បានបង្កើតសាលារៀនជំនាន់ថ្មីសរុបចំនួនប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "១១ សាលា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 13,
+      "supporting_excerpt": "សាលារៀនជំនាន់ថ្មីចំនួន ១១",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១៤ បានបង្កើតសាលារៀនជំនាន់ថ្មីចំនួន ១១ រួមមាន សាលាបឋមសិក្សាចំនួន ៤ និងមធ្យមសិក្សាចំនួន ៧។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    }
+  ]
+}

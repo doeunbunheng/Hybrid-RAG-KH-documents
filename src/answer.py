@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import re
+import unicodedata
 from urllib.request import Request, urlopen
 
 from retrieve import ROOT, rank, read_jsonl
@@ -10,13 +12,30 @@ from retrieve import ROOT, rank, read_jsonl
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
 
 
+def normalize(text):
+    return re.sub(
+        r"[\s\u200b\u200c\u200d\ufeff។.!?]",
+        "",
+        unicodedata.normalize("NFC", text),
+    )
+
+
+def echoes_question(answer, question):
+    normalized = normalize(answer)
+    return len(normalized) >= 3 and normalized in normalize(question)
+
+
 def generate(model, question, passages):
     evidence = {passage["passage_id"]: passage for passage in passages}
     prompt = (
-        "Answer the Khmer question using only the passages provided. "
-        "Return JSON with keys answer and citations. The answer must be a short Khmer string. "
-        "Citations must be a list of passage IDs that directly support the answer. "
-        "If the passages cannot answer the question, return an empty answer and empty citations.\n"
+        "Answer the Khmer question using only the facts stated in the passages. "
+        "Return JSON with keys answer, citations, and answerable. "
+        "Write the answer as one complete Khmer sentence that directly answers the question, "
+        "ending with the Khmer full stop ។ Do not simply repeat the question. "
+        "If the question asks for an explanation or definition and the passages only name the topic, "
+        "or if the passages cannot answer the question, set answerable to false, return an empty answer, "
+        "and return empty citations. "
+        "Citations must be a list of passage IDs that directly support the answer.\n"
         + json.dumps({
             "question": question,
             "passages": {key: value["text"] for key, value in evidence.items()},
@@ -26,13 +45,17 @@ def generate(model, question, passages):
         "http://127.0.0.1:11434/api/generate",
         data=json.dumps({
             "model": model, "prompt": prompt, "format": "json",
-            "stream": False, "options": {"temperature": 0, "num_predict": 256},
+            "stream": False, "options": {"temperature": 0, "num_predict": 512},
         }).encode("utf-8"),
         headers={"Content-Type": "application/json"},
     )
     with urlopen(request, timeout=180) as response:
-        result = json.loads(json.load(response)["response"])
-    if not isinstance(result, dict):
+        payload = json.load(response)
+    try:
+        result = json.loads(payload["response"])
+    except (KeyError, json.JSONDecodeError):
+        return ABSTAIN, []
+    if not isinstance(result, dict) or result.get("answerable") is False:
         return ABSTAIN, []
     answer = result.get("answer")
     citations = result.get("citations")
@@ -42,7 +65,10 @@ def generate(model, question, passages):
         or any(not isinstance(key, str) or key not in evidence for key in citations)
     ):
         return ABSTAIN, []
-    return answer.strip(), [evidence[key] for key in dict.fromkeys(citations)]
+    answer = answer.strip()
+    if not re.search(r"[\u1780-\u17B3]", answer) or echoes_question(answer, question):
+        return ABSTAIN, []
+    return answer, [evidence[key] for key in dict.fromkeys(citations)]
 
 
 def main():

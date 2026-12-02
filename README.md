@@ -13,22 +13,40 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The [source
 | Source collection | Downloaded and opened the Ministry's 245-page Khmer Education Strategic Plan, second edition. The source list also includes two Khmer action plans for expanding the dataset. |
 | PDF extraction | Ran `src/prepare.py` and generated 3,886 candidate passages with document and page metadata. Sampled text contains incorrect Khmer characters, so the full extraction needs verified OCR or a better text layer before indexing. |
 | Khmer OCR | Tested PDF page 12 against four verified headings. Full-page OCR matched three exactly in order. A targeted crop recovered reform 8 with an extra slash. The full-page output still needs review before indexing. See the [Khmer OCR check](#khmer-ocr-check) for commands and output paths. |
-| Pilot dataset | Transcribed four passages from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. |
+| Pilot dataset | Transcribed four headings from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. Four full page-12 descriptions were also transcribed and checked against the page image for the demo. |
 | Retrieval | Implemented BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 of 4/4 and MRR of 1.000). BGE-M3 still needs a run with its model weights available. |
-| Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The five-question run produced two correct answers, two incorrect answers with the right citations, and one correct abstention. Citation checks verified that unknown passage IDs are rejected. |
+| Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. The combined eight-question run produced a complete sentence or a correct abstention for every question, and manual spot-checks found the reference fact or entity in all seven answerable answers. |
+| Demo | Implemented `app.py` with a Khmer question form, one-passage lexical retrieval over concise headings, expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 
-The verified pilot covers one page. The remaining work is to improve Khmer answer accuracy on a larger question set, clean and review the full corpus, run the vector and hybrid retrieval comparisons, and build the demo.
+The reviewed pilot covers pages 11–13, with full descriptions for page 12. The remaining work is to improve Khmer answer accuracy on a larger question set, clean and review the full corpus, run the vector and hybrid retrieval comparisons, and expand the demo beyond the pilot corpus.
+
+## Work completed step by step
+
+1. **Collected the source document.** Downloaded the Ministry's 245-page Khmer Education Strategic Plan 2024–2028, second edition, and recorded its source link in `data/sources.json`.
+2. **Extracted candidate passages.** Ran `src/prepare.py` and generated 3,886 candidates with document and page metadata. Sampling showed incorrect Khmer characters in the embedded text, so the output was kept for diagnostics rather than indexed directly.
+3. **Tested Khmer OCR on page 12.** Rendered the page at 300 DPI, ran Tesseract Khmer OCR, and compared the output with four verified headings. The full page matched three headings; a targeted crop with `tessdata_best` recovered reform 8. The raw text still needed review.
+4. **Sampled more OCR pages.** Ran `src/ocr.py` on PDF pages 7, 11, 13, and 25, saving page images, raw Khmer text, and an unreviewed JSONL report in `data/processed/ocr-review/`.
+5. **Reviewed OCR excerpts.** Corrected three excerpts from pages 11 and 13 and saved them in `data/pilot/reviewed-ocr-passages.jsonl` for retrieval and evaluation.
+6. **Built the pilot corpus.** Transcribed four concise headings from page 12 into `data/pilot/passages.jsonl` and wrote five pilot questions with reference answers, PDF pages, and supporting excerpts in `evaluation/questions.jsonl`.
+7. **Implemented retrieval.** Added BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The lexical baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 4/4, MRR 1.000). BGE-M3 remains pending because its weights are not fully downloaded.
+8. **Implemented answer generation.** Added `src/answer.py` with local Qwen via Ollama. The first five-question run produced two correct answers, two wrong answers with correct citations, and one correct abstention.
+9. **Built the demo.** Added `app.py` with a Khmer question form, lexical retrieval, Qwen generation, expandable citations with PDF links, and a Khmer insufficient-evidence message.
+10. **Ran the combined pilot.** Combined seven reviewed passages and eight questions. Lexical retrieval ranked the reference evidence first for all seven answerable questions. The one-passage run was better than the three-passage run, but the model still returned fragments or repeated the question.
+11. **Transcribed full page-12 descriptions.** Checked the four full reform descriptions against the page image and saved them in `data/pilot/reviewed-page-12-passages.jsonl` with parent passage IDs.
+12. **Fixed the answer-quality problem.** Changed the prompt to request one complete Khmer sentence and an `answerable` flag; added validation for empty, non-Khmer, echoed, and unknown-citation answers; increased the output limit; and expanded page-12 headings to full reviewed descriptions before generation.
+13. **Reran the evaluation.** The expanded page-12 run produced a complete sentence or correct abstention for every question: Hit@1 7/7, reference evidence cited 7/7, correct abstention 1/1. Exact match was 0/7 because answers are now full sentences; a manual spot-check found the reference fact or entity in all seven answerable answers.
+14. **Updated the documentation.** Recorded the progress, problem and solution, commands, and results in this README.
 
 ## Build flow
 
-The OCR sample, lexical retrieval, and answer pilot have already been run. The next build step is to expand the reviewed Khmer passages and their matching evaluation questions.
+The OCR sample, lexical retrieval, answer pilot, and demo have already been run. The next build step is to expand the reviewed Khmer passages and their matching evaluation questions.
 
 1. [Set up Python and download a source PDF](#1-set-up-python). Start with the Education Strategic Plan so you can repeat the existing pilot.
 2. [Verify Khmer OCR on selected pages](#ocr-selected-pages). Compare the text with the page image and correct Khmer characters, numbers, and reading order before using an excerpt.
 3. [Prepare reviewed passages for retrieval](#reviewed-passages-and-retrieval-check). Split corrected text at paragraph or section boundaries and save one passage per JSONL line. Include a unique passage ID, document ID and title, source URL, one-based PDF page number, and passage text. Add questions with verified supporting excerpts for the new passages.
 4. [Test retrieval and answer generation](#5-build-vector-search-and-generate-the-first-answer). Start with the lexical backend and check that the expected evidence ranks first on the small pilot. Run the Qwen pilot and check each Khmer answer against its cited excerpt. Include a question that should receive an insufficient-evidence response.
 5. [Add hybrid retrieval](#6-add-hybrid-retrieval) and [evaluate the configurations](#7-run-the-final-evaluation). Use the same held-out questions to compare vector search, hybrid search, and reranking. Review answer accuracy and citation accuracy separately.
-6. [Build the demo](#8-build-the-demo). Connect the question form to retrieval and answer generation, then check that a reviewer can open the cited PDF and locate the evidence.
+6. [Run the demo](#8-run-the-demo). Connect the question form to retrieval and answer generation, then check that a reviewer can open the cited PDF and locate the evidence.
 
 ## Project structure
 
@@ -36,11 +54,14 @@ The OCR sample, lexical retrieval, and answer pilot have already been run. The n
 project/
 ├── README.md
 ├── Group01_proposal.pdf
+├── requirements.txt                        # Pinned Python dependencies
 ├── data/
 │   ├── sources.json                        # Document IDs, titles, and source links
 │   ├── pdfs/                               # Downloaded Khmer policy PDFs
 │   ├── pilot/
-│   │   └── passages.jsonl                   # Four manually transcribed passages
+│   │   ├── passages.jsonl                   # Four manually transcribed headings
+│   │   ├── reviewed-ocr-passages.jsonl      # Three reviewed excerpts from pages 11 and 13
+│   │   └── reviewed-page-12-passages.jsonl  # Four full page-12 reform descriptions
 │   └── processed/
 │       ├── education-strategic-plan.jsonl   # Generated pilot passages
 │       └── passages.jsonl                  # Generated passages from all sources
@@ -49,13 +70,14 @@ project/
 │   ├── retrieve.py                         # Embed, search, fuse, and rerank passages
 │   └── answer.py                           # Generate Khmer answers and resolve citations
 ├── evaluation/
-│   ├── questions.jsonl                     # Questions, reference answers, and evidence
+│   ├── questions.jsonl                     # Pilot questions, reference answers, and evidence
+│   ├── ocr-questions.jsonl                 # Questions for the reviewed OCR passages
 │   ├── run.py                              # Compare retrieval and answer configurations
 │   └── results/                             # Metrics and reviewed answers
 └── app.py                                  # Streamlit demo
 ```
 
-The source list, dataset builder, pilot questions, retrieval and answer scripts, and pilot evaluation runner are in place. The dataset builder writes to `data/processed/`, and the evaluation runner writes to `evaluation/results/`. The full comparison and demo are planned.
+The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runner writes to `evaluation/results/`. The full comparison and the hybrid retrieval stack are still planned.
 
 ## Inputs and outputs
 
@@ -73,9 +95,11 @@ Open the project folder in VS Code and run these commands in its PowerShell term
 ```powershell
 python --version
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pymupdf
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 New-Item -ItemType Directory -Force data\pdfs
 ```
+
+`requirements.txt` includes the PDF, OCR, lexical retrieval, BGE-M3, and Streamlit dependencies. The Khmer OCR model files are separate; install them as described in the OCR sections.
 
 ## 2. Download the first Khmer PDF
 
@@ -102,6 +126,8 @@ The script normalizes Unicode and whitespace and keeps text blocks with at least
 The Ministry's second edition yielded 3,886 candidates from 245 PDF pages. The rendered Khmer is readable, but the embedded text has incorrect Khmer characters on sampled pages. Use this output for extraction diagnostics. Before indexing it, verify a Khmer OCR sample against the page images or find a copy with reliable embedded text.
 
 Use [the four manually transcribed pilot passages](data/pilot/passages.jsonl) to check the retrieval and citation pipeline while corpus cleanup is underway. All four come from PDF page 12, which is printed as page 6. They cover the pilot questions and are suitable for a smoke test.
+
+The four full reform descriptions from the same page were also transcribed into [reviewed-page-12-passages.jsonl](data/pilot/reviewed-page-12-passages.jsonl) and checked against the page image. They are not separate retrieval targets; the demo uses them to expand the concise page-12 headings after retrieval so the answer model sees the complete source text.
 
 ### Khmer OCR check
 
@@ -191,6 +217,19 @@ Review the top-ranked passage for each answerable question. Then run the answer 
 
 Run `src/answer.py` without arguments to enter a question interactively. The script defaults to the lexical pilot backend. Pass `--backend bge` to use BGE-M3 when its weights are available. The model receives up to three passages. The script resolves cited IDs to the retrieved passages and prints the title, page, excerpt, and link. Check the substance of each answer against the cited excerpt and check whether the receipt question produces the insufficient-evidence message.
 
+### First answer test: problem and solution
+
+The first five-question answer pilot exposed an answer-quality problem. The old prompt asked for a short Khmer string, and retrieval supplied only the concise page-12 headings. Qwen returned fragments such as `១១` for the reform 14 question, or echoed the heading `ការងារអធិការកិច្ច` when asked what inspection work was, instead of writing an explanation. Only two of the five answers were correct; two were wrong even though the citations were correct, and the abstention was correct. In the earlier combined one-passage run, the model also repeated the reform number when asked about an institution and named the ministry when asked what it created.
+
+The cause was the combination of a short-answer prompt, heading-only context, and no validation for unsupported or incomplete answers. The fix has four parts:
+
+1. The prompt now requests one complete Khmer sentence, an `answerable` flag, and empty answer and citations when the passages cannot support the question.
+2. `src/answer.py` rejects empty answers, answers without Khmer text, answers that only repeat the question, unknown citations, and malformed JSON; the last case returns the Khmer insufficient-evidence message.
+3. The output limit increased from 256 to 512 tokens so Khmer sentence answers are less likely to be truncated.
+4. Retrieval still uses the concise page-12 headings, but the selected heading is expanded to its full reviewed description from [reviewed-page-12-passages.jsonl](data/pilot/reviewed-page-12-passages.jsonl) before generation. `evaluation/run.py --expansion` applies the same step.
+
+The combined eight-question run after the fix produced a complete sentence or a correct abstention for every question. Retrieval ranked the reference evidence first for all seven answerable questions (Hit@1 7/7), all seven answers cited the reference evidence, and the out-of-scope question was declined. Exact wording match was 0/7 because the answers are now complete sentences rather than reference fragments; a manual spot-check found the reference fact or entity in all seven answerable answers, although some answers were longer or less fluent than the reference. See [the expanded page-12 report](evaluation/results/combined-pilot-expanded-top1.json).
+
 ## 6. Add hybrid retrieval
 
 1. Store the vectors and passage IDs in Milvus.
@@ -219,14 +258,23 @@ The combined run uses seven reviewed passages and eight questions. The lexical b
 | [Three](evaluation/results/combined-pilot.json) | 2/7 | 0/7 |
 | [One](evaluation/results/combined-pilot-top1.json) | 5/7 | 2/7 |
 
-With one passage, Qwen still repeated the reform number when asked about an institution and named the ministry when asked what it created. The comparison uses one document and a small pilot. Questions needing evidence from multiple passages still need a separate evaluation.
+With one heading-only passage, the earlier prompt still repeated the reform number when asked about an institution and named the ministry when asked what it created. The comparison uses one document and a small pilot. Questions needing evidence from multiple passages still need a separate evaluation.
+
+The [expanded page-12 run](evaluation/results/combined-pilot-expanded-top1.json) keeps the same one-passage retrieval but replaces a retrieved page-12 heading with its full reviewed description before generation. Retrieval, citation, and abstention metrics were unchanged (Hit@1 7/7, reference evidence cited 7/7, correct abstention 1/1). Exact wording match was 0/7 because the model now writes complete sentences; a manual spot-check found the reference fact or entity in all seven answerable answers, although some answers were longer or less fluent than the reference.
 
 ```powershell
 python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/questions.jsonl evaluation/ocr-questions.jsonl --top-k 1 --output evaluation/results/combined-pilot-top1.json
+python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/questions.jsonl evaluation/ocr-questions.jsonl --expansion data/pilot/reviewed-page-12-passages.jsonl --top-k 1 --output evaluation/results/combined-pilot-expanded-top1.json
 ```
 
-## 8. Build the demo
+## 8. Run the demo
 
-Create a simple Streamlit page with a Khmer question box, a Khmer answer, and an expandable list of cited passages. A reviewer should be able to ask a question, open the cited PDF, and find the supporting excerpt. Show an insufficient-evidence message when appropriate.
+`app.py` implements the demo. Start Ollama with `qwen2.5:3b` available, then run:
 
-**First milestone:** Run the dataset builder on one PDF, verify several passages, and write five pilot questions. Use those five questions to test the pipeline before setting up Milvus, PostgreSQL, or the demo.
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+The page takes a Khmer question, retrieves from the seven reviewed pilot passages with the character-trigram backend, expands a retrieved page-12 heading to its full reviewed description, and asks Qwen for a cited Khmer answer. It supplies one passage to the model (`TOP_K = 1`) because the combined pilot scored higher with one passage than with three. The prompt requires one complete Khmer sentence or the Khmer insufficient-evidence message. Each answer lists the cited passages in expanders with the passage text, PDF page, and source link. Out-of-scope questions receive the Khmer insufficient-evidence message.
+
+**Next milestone:** Expand the reviewed corpus beyond pages 11–13, rerun the evaluation with held-out questions, and add hybrid retrieval before the final demo.

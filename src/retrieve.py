@@ -56,8 +56,8 @@ def evidence_rank(question, results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--passages", type=Path, default=ROOT / "data/pilot/passages.jsonl")
-    parser.add_argument("--questions", type=Path, default=ROOT / "evaluation/questions.jsonl")
+    parser.add_argument("--passages", type=Path, nargs="+", default=[ROOT / "data/pilot/passages.jsonl"])
+    parser.add_argument("--questions", type=Path, nargs="+", default=[ROOT / "evaluation/questions.jsonl"])
     parser.add_argument("--question", help="Rank passages for one custom question.")
     parser.add_argument("--backend", choices=("bge", "lexical"), default="bge")
     parser.add_argument("--local-only", action="store_true", help="Use cached BGE-M3 files.")
@@ -65,11 +65,11 @@ def main():
     args = parser.parse_args()
     if args.top_k < 1:
         parser.error("--top-k must be at least 1")
-    passages = read_jsonl(args.passages)
+    passages = [record for path in args.passages for record in read_jsonl(path)]
     questions = (
         [{"question": args.question}]
         if args.question is not None
-        else read_jsonl(args.questions)
+        else [record for path in args.questions for record in read_jsonl(path)]
     )
     if not passages or not questions or any(not item["question"].strip() for item in questions):
         parser.error("Provide at least one passage and one nonblank question.")

@@ -1,0 +1,151 @@
+"""Streamlit demo for Khmer questions about Cambodian education policy."""
+
+import sys
+from pathlib import Path
+
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from answer import ABSTAIN, generate
+from retrieve import rank, read_jsonl
+
+MODEL = "qwen2.5:3b"
+TOP_K = 1
+PASSAGE_FILES = [
+    ROOT / "data/pilot/passages.jsonl",
+    ROOT / "data/pilot/reviewed-ocr-passages.jsonl",
+]
+EXPANSION_FILE = ROOT / "data/pilot/reviewed-page-12-passages.jsonl"
+EXAMPLES = [
+    "តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?",
+    "តើកំណែទម្រង់ទី១៣ និយាយអំពីការអប់រំប្រភេទណា?",
+    "តើកំណែទម្រង់ទី១៤ បានបង្កើតសាលារៀនជំនាន់ថ្មីសរុបចំនួនប៉ុន្មាន?",
+]
+
+st.set_page_config(
+    page_title="Khmer education policy Q&A",
+    page_icon=":material/school:",
+    layout="centered",
+)
+
+
+@st.cache_data
+def load_passages():
+    return [record for path in PASSAGE_FILES for record in read_jsonl(path)]
+
+
+@st.cache_data
+def load_expansions():
+    return {
+        record["parent_passage_id"]: record
+        for record in read_jsonl(EXPANSION_FILE)
+    }
+
+
+def expand(passage):
+    return load_expansions().get(passage["passage_id"], passage)
+
+
+def ask(question):
+    passages = load_passages()
+    results = rank(passages, [question], "lexical")[0]
+    retrieved = [expand(passage) for passage, _ in results[:TOP_K]]
+    answer, sources = generate(MODEL, question, retrieved)
+    return {
+        "question": question,
+        "answer": answer,
+        "sources": sources,
+        "retrieved_count": len(retrieved),
+        "abstained": answer == ABSTAIN and not sources,
+    }
+
+
+st.title("Khmer education policy Q&A")
+st.caption(
+    "Ask about the Cambodian Education Strategic Plan 2024–2028. "
+    "The demo searches seven reviewed pilot passages and cites the evidence it uses."
+)
+
+passages = load_passages()
+with st.sidebar:
+    st.subheader("Demo details")
+    st.markdown(f"**Corpus:** {len(passages)} reviewed passages")
+    st.markdown("**Page-12 context:** full reviewed descriptions")
+    st.markdown("**Retrieval:** character trigrams")
+    st.markdown(f"**Passages supplied to the model:** {TOP_K}")
+    st.markdown(f"**Answer model:** `{MODEL}` via Ollama")
+    st.caption("Scope: Education Strategic Plan 2024–2028, PDF pages 11–13.")
+    with st.expander("Example questions"):
+        for example in EXAMPLES:
+            st.markdown(f"- {example}")
+    st.caption("Ask an unrelated question to see the insufficient-evidence response.")
+
+with st.form("question_form"):
+    question = st.text_input(
+        "Khmer question",
+        placeholder="សួរអំពីគោលនយោបាយអប់រំ…",
+        key="question",
+    )
+    submitted = st.form_submit_button(
+        "Ask",
+        icon=":material/search:",
+        type="primary",
+        width="stretch",
+        key="ask",
+    )
+
+if submitted:
+    if not question.strip():
+        st.warning("Enter a Khmer question before asking.", icon=":material/edit:")
+    else:
+        with st.spinner("Generating answer…"):
+            try:
+                st.session_state.result = ask(question.strip())
+            except (ImportError, OSError, ValueError, KeyError) as error:
+                st.session_state.result = None
+                st.error(
+                    f"Could not generate an answer: {error}",
+                    title="Answer generation failed",
+                )
+
+result = st.session_state.get("result")
+if result is not None:
+    st.subheader("Answer")
+    if result["abstained"]:
+        st.warning(ABSTAIN, icon=":material/search_off:")
+        st.caption(
+            "The reviewed passages do not provide enough evidence to answer this question."
+        )
+    else:
+        with st.container(border=True):
+            st.markdown(result["answer"])
+
+    if result["sources"]:
+        st.subheader("Cited passages")
+        for passage in result["sources"]:
+            with st.expander(
+                f"{passage['document_title']} — PDF page {passage['pdf_page']}"
+            ):
+                st.markdown(passage["text"])
+                st.caption(
+                    f"PDF page {passage['pdf_page']} · {passage['document_title']}"
+                )
+                st.link_button(
+                    "Open source PDF",
+                    passage["source_url"],
+                    icon=":material/open_in_new:",
+                )
+        retrieved = result["retrieved_count"]
+        cited = len(result["sources"])
+        st.caption(
+            f"Retrieved {retrieved} passage{'s' if retrieved != 1 else ''}; "
+            f"cited {cited}."
+        )
+    elif not result["abstained"]:
+        st.caption(
+            f"Retrieved {result['retrieved_count']} passage"
+            f"{'s' if result['retrieved_count'] != 1 else ''}; "
+            "no citation passed validation."
+        )
