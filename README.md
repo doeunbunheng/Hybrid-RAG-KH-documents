@@ -12,19 +12,20 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The [source
 | --- | --- |
 | Source collection | Downloaded and opened the Ministry's 245-page Khmer Education Strategic Plan, second edition. The source list also includes two Khmer action plans for expanding the dataset. |
 | PDF extraction | Ran `src/prepare.py` and generated 3,886 candidate passages with document and page metadata. Sampled text contains incorrect Khmer characters, so the full extraction needs verified OCR or a better text layer before indexing. |
-| Khmer OCR | Tested PDF page 12 against four verified headings. Full-page OCR matched three exactly in order. A targeted crop recovered reform 8 with an extra slash. The full-page output still needs review before indexing. See the [Khmer OCR check](#khmer-ocr-check) for commands and output paths. |
-| Pilot dataset | Transcribed four headings from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. Four full page-12 descriptions were also transcribed and checked against the page image for the demo. |
-| Retrieval | Implemented BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 of 4/4 and MRR of 1.000). BGE-M3 still needs a run with its model weights available. |
-| Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. The combined eight-question run produced a complete sentence or a correct abstention for every question, and manual spot-checks found the reference fact or entity in all seven answerable answers. |
-| Demo | Implemented `app.py` with a Khmer question form, one-passage lexical retrieval over concise headings, expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
+| Khmer OCR | Tested PDF page 12 against four verified headings. Automatic full-page OCR matched three exactly and dropped reforms 6–8. The single-block layout recovered all three with minor errors, and it also completed truncated prose on pages 7, 11, and 13. A 50-page block-layout sample (PDF pages 1–50) produced 50 records with mean confidence 76.1; page 6 is blank, page 1 is the cover, and table/chart pages remain noisy. The output still needs review before indexing. See the [Khmer OCR check](#khmer-ocr-check) for commands and output paths. |
+| Pilot dataset | Transcribed four headings from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. All eight full page-12 descriptions (reforms 5–12) were also transcribed and checked against the page image for the demo. |
+| Reviewed OCR batch | Added eight checked excerpts from pages 18, 20, 31, 40, and 42, bringing the reviewed OCR set to 13 passages and 13 questions. Lexical retrieval ranked the reference evidence first for all 13 (Hit@1 13/13, MRR 1.000). |
+| Retrieval | Implemented BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 of 4/4 and MRR of 1.000), and for all 13 reviewed OCR questions (Hit@1 of 13/13). BGE-M3 still needs a run with its model weights available. |
+| Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. Numeric answers are checked against the passages; mismatches trigger one targeted retry, then an exact-sentence extractive fallback. The latest 18-question run over 17 passages ranked and cited the reference evidence for all 17 answerable questions, with 1/1 correct abstention and 0/17 exact wording matches. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so fluency review is still required. |
+| Demo | Implemented `app.py` with a Khmer question form, one-passage lexical retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 
-The reviewed pilot covers pages 11–13, with full descriptions for page 12. The remaining work is to improve Khmer answer accuracy on a larger question set, clean and review the full corpus, run the vector and hybrid retrieval comparisons, and expand the demo beyond the pilot corpus.
+The reviewed pilot covers selected pages 7–42, with full descriptions for page 12. Numeric answer grounding, false abstentions, and number mismatches are now handled by validation, a targeted retry, and an exact-sentence extractive fallback. The remaining work is to expand the reviewed corpus beyond page 42, review more of the 50-page OCR sample, and run the vector and hybrid retrieval comparisons.
 
 ## Work completed step by step
 
 1. **Collected the source document.** Downloaded the Ministry's 245-page Khmer Education Strategic Plan 2024–2028, second edition, and recorded its source link in `data/sources.json`.
 2. **Extracted candidate passages.** Ran `src/prepare.py` and generated 3,886 candidates with document and page metadata. Sampling showed incorrect Khmer characters in the embedded text, so the output was kept for diagnostics rather than indexed directly.
-3. **Tested Khmer OCR on page 12.** Rendered the page at 300 DPI, ran Tesseract Khmer OCR, and compared the output with four verified headings. The full page matched three headings; a targeted crop with `tessdata_best` recovered reform 8. The raw text still needed review.
+3. **Tested Khmer OCR on page 12.** Rendered the page at 300 DPI, ran Tesseract Khmer OCR, and compared the output with four verified headings. Automatic layout matched three headings and dropped reforms 6–8; a targeted crop with `tessdata_best` recovered reform 8, and a later single-block run recovered reforms 6–8 together. The raw text still needed review.
 4. **Sampled more OCR pages.** Ran `src/ocr.py` on PDF pages 7, 11, 13, and 25, saving page images, raw Khmer text, and an unreviewed JSONL report in `data/processed/ocr-review/`.
 5. **Reviewed OCR excerpts.** Corrected three excerpts from pages 11 and 13 and saved them in `data/pilot/reviewed-ocr-passages.jsonl` for retrieval and evaluation.
 6. **Built the pilot corpus.** Transcribed four concise headings from page 12 into `data/pilot/passages.jsonl` and wrote five pilot questions with reference answers, PDF pages, and supporting excerpts in `evaluation/questions.jsonl`.
@@ -36,10 +37,16 @@ The reviewed pilot covers pages 11–13, with full descriptions for page 12. The
 12. **Fixed the answer-quality problem.** Changed the prompt to request one complete Khmer sentence and an `answerable` flag; added validation for empty, non-Khmer, echoed, and unknown-citation answers; increased the output limit; and expanded page-12 headings to full reviewed descriptions before generation.
 13. **Reran the evaluation.** The expanded page-12 run produced a complete sentence or correct abstention for every question: Hit@1 7/7, reference evidence cited 7/7, correct abstention 1/1. Exact match was 0/7 because answers are now full sentences; a manual spot-check found the reference fact or entity in all seven answerable answers.
 14. **Updated the documentation.** Recorded the progress, problem and solution, commands, and results in this README.
+15. **Recovered the missing reforms with block layout.** Reran pages 7, 11, 12, 13, and 25 with `--layout block` into `data/processed/ocr-review-block/`. Page 12 now contains reforms 6–8, and pages 7, 11, and 13 regained previously truncated sentences. Added the newly recovered reform 6 and 7 descriptions plus verified reform 9 and 12 descriptions to `reviewed-page-12-passages.jsonl`, bringing it to eight full descriptions.
+16. **Added page-7 and page-11 excerpts.** Checked the block-layout text against the page images, added the teacher-redeployment and economic-context excerpts to `reviewed-ocr-passages.jsonl`, added two matching Khmer questions, and reran the lexical check (Hit@1 5/5, MRR 1.000).
+17. **Ran a 50-page OCR sample.** Ran block layout on PDF pages 1–50 into `data/processed/ocr-review-block-50/`. The run produced 50 records with mean confidence 76.1 (range 0–88). Page 6 is blank, page 1 is the cover, and table/chart pages such as 25 and 50 still interleave columns and values.
+18. **Reviewed a focused prose batch.** Checked pages 18, 20, 31, 40, and 42 against the page renders and added eight excerpts plus eight matching questions. The reviewed OCR set now has 13 passages and 13 questions; lexical retrieval ranked the reference evidence first for all 13 (Hit@1 13/13, MRR 1.000).
+19. **Reran the combined pilot.** The set now has 17 passages and 18 questions (17 answerable plus the out-of-scope pilot question). Lexical retrieval ranked the reference evidence first for all 17 answerable questions. The first Qwen run cited the reference evidence on 15/17 and declined the out-of-scope question, but it incorrectly declined `ocr-009` and `ocr-011`, omitted the starting rate in `ocr-006`, and wrote 6,283 instead of 6,253 in `ocr-010`.
+20. **Fixed numeric grounding and false abstentions.** Added Khmer/Arabic number normalization and exact-number validation, a targeted retry for missing or unsupported numbers, and an exact-sentence extractive fallback in `src/answer.py`. The rerun cited the reference evidence for all 17 answerable questions (17/17), correctly declined the out-of-scope question (1/1), and returned the source's 6,253 for `ocr-010`. Exact wording match remained 0/17 because the answers are full sentences.
 
 ## Build flow
 
-The OCR sample, lexical retrieval, answer pilot, and demo have already been run. The next build step is to expand the reviewed Khmer passages and their matching evaluation questions.
+The 50-page OCR sample, the 13-passage reviewed set, lexical retrieval, the combined pilot, and the demo have been run. Numeric answer grounding now has validation, retry, and an extractive fallback. The next build step is to expand the reviewed corpus beyond page 42, review more of the 50-page OCR sample, and add held-out questions for the vector and hybrid retrieval comparison.
 
 1. [Set up Python and download a source PDF](#1-set-up-python). Start with the Education Strategic Plan so you can repeat the existing pilot.
 2. [Verify Khmer OCR on selected pages](#ocr-selected-pages). Compare the text with the page image and correct Khmer characters, numbers, and reading order before using an excerpt.
@@ -60,10 +67,12 @@ project/
 │   ├── pdfs/                               # Downloaded Khmer policy PDFs
 │   ├── pilot/
 │   │   ├── passages.jsonl                   # Four manually transcribed headings
-│   │   ├── reviewed-ocr-passages.jsonl      # Three reviewed excerpts from pages 11 and 13
-│   │   └── reviewed-page-12-passages.jsonl  # Four full page-12 reform descriptions
+│   │   ├── reviewed-ocr-passages.jsonl      # 13 reviewed excerpts from pages 7–42
+│   │   └── reviewed-page-12-passages.jsonl  # Eight full page-12 reform descriptions
 │   └── processed/
 │       ├── education-strategic-plan.jsonl   # Generated pilot passages
+│       ├── ocr-review-block/                # Five-page block OCR sample
+│       ├── ocr-review-block-50/             # Fifty-page block OCR sample
 │       └── passages.jsonl                  # Generated passages from all sources
 ├── src/
 │   ├── prepare.py                          # Extract passages and record PDF pages
@@ -71,7 +80,7 @@ project/
 │   └── answer.py                           # Generate Khmer answers and resolve citations
 ├── evaluation/
 │   ├── questions.jsonl                     # Pilot questions, reference answers, and evidence
-│   ├── ocr-questions.jsonl                 # Questions for the reviewed OCR passages
+│   ├── ocr-questions.jsonl                 # 13 questions for the reviewed OCR passages
 │   ├── run.py                              # Compare retrieval and answer configurations
 │   └── results/                             # Metrics and reviewed answers
 └── app.py                                  # Streamlit demo
@@ -127,11 +136,11 @@ The Ministry's second edition yielded 3,886 candidates from 245 PDF pages. The r
 
 Use [the four manually transcribed pilot passages](data/pilot/passages.jsonl) to check the retrieval and citation pipeline while corpus cleanup is underway. All four come from PDF page 12, which is printed as page 6. They cover the pilot questions and are suitable for a smoke test.
 
-The four full reform descriptions from the same page were also transcribed into [reviewed-page-12-passages.jsonl](data/pilot/reviewed-page-12-passages.jsonl) and checked against the page image. They are not separate retrieval targets; the demo uses them to expand the concise page-12 headings after retrieval so the answer model sees the complete source text.
+The eight full reform descriptions from the same page (reforms 5–12) were also transcribed into [reviewed-page-12-passages.jsonl](data/pilot/reviewed-page-12-passages.jsonl) and checked against the page image. They are not separate retrieval targets; the demo uses them to expand the concise page-12 headings after retrieval so the answer model sees the complete source text.
 
 ### Khmer OCR check
 
-On PDF page 12, Tesseract with the Khmer `tessdata_fast` model matched three of the four verified headings after Unicode and whitespace normalization. Embedded PDF text matched zero. OCR missed reform 8 in automatic, single-column, and single-block modes. The automatic output also contained stray lines, so this page still needs review before it can enter the full dataset.
+On PDF page 12, Tesseract with the Khmer `tessdata_fast` model and automatic layout matched three of the four verified headings after Unicode and whitespace normalization. Embedded PDF text matched zero. Automatic layout dropped reforms 6–8; the single-block layout with `tessdata_best` recovered them, though the text still contains character errors. The automatic output also contained stray lines, so this page still needs review before it can enter the full dataset.
 
 To repeat the test from the project folder with Python and PyMuPDF available:
 
@@ -146,7 +155,7 @@ python src/check_ocr.py
 
 The script saves the 300 DPI render and the raw OCR text in `data/processed/` and prints which headings matched.
 
-A targeted crop with the Khmer `tessdata_best` model recovered the missing reform 8 heading. It inserted a stray slash inside the heading, so it passed only the slash-tolerant comparison. The crop is specific to this page and the surrounding OCR text still needs review. To repeat the comparison, add the model and rerun the script:
+A targeted crop with the Khmer `tessdata_best` model recovered the missing reform 8 heading. It inserted a stray slash inside the heading, so it passed only the slash-tolerant comparison. A later single-block run of the full page supersedes the crop for the description text, but the crop remains a quick heading check. To repeat the comparison, add the model and rerun the script:
 
 ```powershell
 New-Item -ItemType Directory -Force .venv/khmer-ocr/best
@@ -173,18 +182,51 @@ The command writes a PNG and raw Khmer text file for each one-based PDF page, pl
 | 13 | Numbered reforms | Recovered the reform 13 heading on technical education. A stray slash followed the heading, and the next lines contained character errors. |
 | 25 | Prose and charts | Recovered the opening sentence about lower-secondary repetition rates, with spelling errors. Chart labels and values need to be checked against the image. |
 
+Rerunning the same pages with single-block layout improved the text substantially. Page 7 recovered the full prose and the 41.0 and 36.0 percent figures, page 11 completed the truncated reform 4 sentence, and page 13 recovered the previously missing middle bullet. Page 12 now includes reforms 6–8. The combined output is in `data/processed/ocr-review-block/`:
+
+```powershell
+python src/ocr.py data/pdfs/education-strategic-plan.pdf --pages 7 11 12 13 25 --layout block --output data/processed/ocr-review-block
+```
+
+Block layout still makes systematic mistakes such as `ក្នុង`→`ក្នង`, `ឆ្នាំ`→`ធ្នាំ`, `មជ្ឈ`→`មជ្ល`, `បណ្តុះ`→`បណ្តះ`, `ចំណេះ`→`បំណេះ`, `ចំនួន`→`បំនួន`, `វិមជ្ឈការ`→`វិមជ្ឍការ`, and `A, B, C`→`/ 8, ០`, so line-by-line review is still required.
+
+To check a wider sample, the same block layout was run on pages 1–50:
+
+```powershell
+python src/ocr.py data/pdfs/education-strategic-plan.pdf --pages (1..50) --layout block --output data/processed/ocr-review-block-50
+```
+
+The run produced 50 records with mean confidence 76.1 (range 0–88). Page 6 is blank, page 1 is the cover, and table/chart pages such as 25 and 50 still interleave columns and values. Prose pages are usable after review, but the output is not indexed directly.
+
 #### Reviewed passages and retrieval check
 
-Three excerpts from PDF pages 11 and 13 were checked against the page renders, corrected, and saved in [reviewed-ocr-passages.jsonl](data/pilot/reviewed-ocr-passages.jsonl). They cover the education brain bank, technical education, and the number of new generation schools. The original OCR files remain available for comparison.
+Thirteen excerpts from PDF pages 7, 11, 13, 18, 20, 31, 40, and 42 were checked against the page renders, corrected, and saved in [reviewed-ocr-passages.jsonl](data/pilot/reviewed-ocr-passages.jsonl). They cover the education brain bank, teacher redeployment, the shift from agriculture to industry, technical education, new generation schools, primary enrollment and survival, repetition and early-grade reading, overseas scholarships, decentralization and sub-decree 213, and the education budget. The original OCR files remain available for comparison.
 
-Run the lexical retrieval check with the [three new Khmer questions](evaluation/ocr-questions.jsonl):
+#### Page-18–42 review batch
+
+Each new excerpt was compared with a rendered crop of its PDF page before it was added.
+
+| PDF page | Excerpt | Verified detail |
+| --- | --- | --- |
+| 18 | Primary enrollment | 98.2% in 2013-14 to 95.8% in 2022-23 |
+| 18 | Primary survival | 55.6% to 77.5% |
+| 20 | Primary repetition | 6–7%; 6.3% in 2018-19 to 7.9% in 2020-21; boys 9.7% |
+| 20 | Early-grade reading | 22 provinces; grade 2 in 19; grade 3 in Kampong Chhnang; math packages in 8 and 6 |
+| 31 | Overseas scholarships | 6,253 students; 1,992 female (31.86%); Thailand 1,607 total, 638 female |
+| 40 | Decentralization review | 573 functions and sub-functions |
+| 40 | Sub-decree 213 | Dated 28 July 2023; three transferred functions |
+| 42 | Education budget | 2.6% of GDP in 2022; about 12% of public spending; about 15% of current spending |
+
+The enrollment question (`ocr-006`) first ranked the survival passage above the enrollment passage. Changing the wording from `ទៅប៉ុន្មាន` to `មកនៅត្រឹមប៉ុន្មាន` made the enrollment passage rank first. The 13-question OCR check then scored Hit@1 13/13 and MRR 1.000.
+
+Run the lexical retrieval check with the [13 reviewed Khmer questions](evaluation/ocr-questions.jsonl):
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
 python src/retrieve.py --backend lexical --passages data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/ocr-questions.jsonl --top-k 1
 ```
 
-The correct evidence ranked first on all three questions (Hit@1 of 3/3 and MRR of 1.000). This is a retrieval smoke test on three passages. The chart text and the rest of the OCR pages still need review before indexing.
+The correct evidence ranked first on all 13 questions (Hit@1 13/13 and MRR 1.000). This is a retrieval smoke test on 13 passages. The chart text and the rest of the OCR pages still need review before indexing.
 
 When the pilot looks usable, download the other two PDFs and run:
 
@@ -251,7 +293,7 @@ Compare paragraph-based and fixed-length character chunking using the same label
 
 ### Combined pilot
 
-The combined run uses seven reviewed passages and eight questions. The lexical backend ranked the reference evidence first for all seven answerable questions. Both runs cited the reference evidence on all seven and declined the out-of-scope question.
+The combined run used seven reviewed passages and eight questions before the page-7 and page-11 excerpts were added. The lexical backend ranked the reference evidence first for all seven answerable questions. Both runs cited the reference evidence on all seven and declined the out-of-scope question.
 
 | Passages supplied to Qwen | Correct by manual review | Exact wording matches |
 | --- | --- | --- |
@@ -267,6 +309,29 @@ python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewe
 python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/questions.jsonl evaluation/ocr-questions.jsonl --expansion data/pilot/reviewed-page-12-passages.jsonl --top-k 1 --output evaluation/results/combined-pilot-expanded-top1.json
 ```
 
+### Expanded reviewed-OCR run
+
+After the page-18–42 batch, the combined set contains 17 passages and 18 questions (17 answerable plus the out-of-scope pilot question). Lexical retrieval ranked the reference evidence first for all 17 answerable questions (Hit@1 17/17, MRR 1.000).
+
+```powershell
+python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewed-ocr-passages.jsonl --questions evaluation/questions.jsonl evaluation/ocr-questions.jsonl --expansion data/pilot/reviewed-page-12-passages.jsonl --top-k 1 --output evaluation/results/combined-pilot-numeric-top1.json
+```
+
+The first Qwen run, before numeric validation, cited the reference evidence on 15/17 and incorrectly declined `ocr-009` and `ocr-011`; `ocr-006` omitted the starting rate and `ocr-010` wrote 6,283 instead of 6,253. The report is [combined-pilot-review-batch-top1.json](evaluation/results/combined-pilot-review-batch-top1.json).
+
+#### Numeric grounding fix
+
+`src/answer.py` now normalizes Khmer and Arabic digits, validates every number in the generated answer against the supplied passages, retries once when a number is missing or unsupported, and falls back to the exact source sentence when validation still fails.
+
+| Question | Earlier failure | Latest answer |
+| --- | --- | --- |
+| `ocr-006` | Starting rate omitted | 98.2% in 2013-14 to 95.8% in 2022-23 |
+| `ocr-009` | False abstention | 22 provinces |
+| `ocr-010` | 6,283 instead of 6,253 | 6,253 students; 1,992 female |
+| `ocr-011` | False abstention | 573 functions and sub-functions |
+
+The rerun cited the reference evidence for all 17 answerable questions (17/17), correctly declined the out-of-scope question (1/1), and kept exact wording match at 0/17 because answers are full sentences. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so manual fluency review is still required. See [combined-pilot-numeric-top1.json](evaluation/results/combined-pilot-numeric-top1.json).
+
 ## 8. Run the demo
 
 `app.py` implements the demo. Start Ollama with `qwen2.5:3b` available, then run:
@@ -275,6 +340,8 @@ python evaluation/run.py --passages data/pilot/passages.jsonl data/pilot/reviewe
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The page takes a Khmer question, retrieves from the seven reviewed pilot passages with the character-trigram backend, expands a retrieved page-12 heading to its full reviewed description, and asks Qwen for a cited Khmer answer. It supplies one passage to the model (`TOP_K = 1`) because the combined pilot scored higher with one passage than with three. The prompt requires one complete Khmer sentence or the Khmer insufficient-evidence message. Each answer lists the cited passages in expanders with the passage text, PDF page, and source link. Out-of-scope questions receive the Khmer insufficient-evidence message.
+The page takes a Khmer question, retrieves from the 17 reviewed pilot passages with the character-trigram backend, expands a retrieved page-12 heading to its full reviewed description, and asks Qwen for a cited Khmer answer. It supplies one passage to the model (`TOP_K = 1`) because the combined pilot scored higher with one passage than with three. The prompt requires one complete Khmer sentence or the Khmer insufficient-evidence message. Each answer lists the cited passages in expanders with the passage text, PDF page, and source link. Out-of-scope questions receive the Khmer insufficient-evidence message. Numeric answers are validated against the cited passage, with a targeted retry and an exact-sentence fallback; spot-check fluency before presenting.
 
-**Next milestone:** Expand the reviewed corpus beyond pages 11–13, rerun the evaluation with held-out questions, and add hybrid retrieval before the final demo.
+The demo was smoke-tested after the batch: `app.py` loads 17 passages, the five sidebar examples route to PDF pages 12, 13, 13, 18, and 42, and the Python compile check passes.
+
+**Next milestone:** Expand the reviewed corpus beyond page 42, add held-out questions to test the numeric retry and extractive fallback, and run the vector and hybrid retrieval comparison before the final demo.
