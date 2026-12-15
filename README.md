@@ -35,6 +35,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 | Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Gemma or Qwen sentence selection, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 | Evaluation dashboard | Added `evaluation/dashboard.py`, a Streamlit dashboard that reads the saved reports for retrieval charts, answer-pipeline tables, evidence ranks, citations, and Khmer answer review without rerunning models. |
 | Final comparison | Added 50 fresh questions (40 answerable, 10 unsupported), a dataset validator, a local BGE reranker, and a comparison runner. Retrieval ranked at least one required passage first on 37–39 of 40 questions. In a provisional answer review, hybrid search met the reference on 18/40 answerable questions; reranking did not improve the end-to-end result. See [comparison results](#comparison-results). |
+| Independent fresh-document evaluation | Added 16 reviewed passages and 20 questions from the Teacher Policy Action Plan 2024–2030 (reviewed pages 6–11 and 53–55), separate from the frozen split. Reranked retrieval placed all required passages in the top two. Grounded Gemma cited all required passages on 13/17 answerable questions, declined 3/3 unsupported questions, and had two false refusals. See [independent teacher-plan evaluation](#independent-teacher-plan-evaluation). |
 
 The demo uses the reviewed pilot from selected pages 7–42. A separate [held-out evaluation](#held-out-evaluation) covers six pages beyond page 42. After two grounding fixes, the system cited the expected passage for all nine answerable questions and declined the unsupported question.
 
@@ -63,10 +64,11 @@ The demo uses the reviewed pilot from selected pages 7–42. A separate [held-ou
 21. **Evaluated a fresh comparison set with reranking.** Added `evaluation/comparison-questions.jsonl`, `evaluation/validate_dataset.py`, `evaluation/compare.py`, `src/rerank.py`, and local tests. The 50-question run compares lexical, BGE-M3, hybrid, and hybrid + BGE reranker retrieval with Qwen answers. See [comparison results](#comparison-results) for metrics and failure cases.
 22. **Selected multi-evidence context before answering.** Added `select_context()` in `src/retrieve.py` to resolve explicitly named numbered reform headings from the full ranking without changing raw retrieval metrics. The demo, evaluation runner, and frozen-ranking answer comparison use it. Hybrid Gemma replay then cited all required sources for 40/40 answerable questions, falsely refused 0/40, and correctly refused 10/10 unsupported questions; held-out and combined extractive checks kept all expected citations.
 23. **Added the evaluation dashboard.** Added `evaluation/dashboard.py` and `evaluation/test_dashboard.py`. The dashboard visualizes the saved retrieval comparison, answer-pipeline scores, question-type counts, and per-question expected evidence ranks and answers. Its review tab covers multi-evidence, answerable, and unsupported cases.
+24. **Ran an independent fresh-document evaluation.** Reviewed the Teacher Policy Action Plan 2024–2030 against page images and added `data/pilot/teacher-plan-reviewed-passages.jsonl` (16 passages), `evaluation/teacher-plan-questions.jsonl` (20 questions: 6 factual, 3 paraphrased, 6 numerical, 2 multi-evidence, 3 unsupported), `evaluation/teacher_plan_comparison.py`, and `evaluation/test_teacher_plan.py`. Fresh results are stored only in `evaluation/results/teacher-plan-fresh.json`; the frozen split and earlier reports were not changed.
 
 ## Build flow
 
-The 50-page OCR sample, combined pilot, demo, and held-out lexical evaluation are complete. Numeric answers use validation, a targeted retry, and an extractive fallback. The [50-question comparison](#fifty-question-comparison) adds fresh questions and local BGE reranking.
+The 50-page OCR sample, combined pilot, demo, frozen 50-question comparison, and fresh-document teacher-plan evaluation are complete. Numeric answers use validation, a targeted retry, and an extractive fallback. The [50-question comparison](#fifty-question-comparison) adds fresh questions and local BGE reranking; the [independent teacher-plan evaluation](#independent-teacher-plan-evaluation) tests transfer to another document.
 
 1. [Set up Python and download a source PDF](#1-set-up-python). Start with the Education Strategic Plan so you can repeat the existing pilot.
 2. [Verify Khmer OCR on selected pages](#ocr-selected-pages). Compare the text with the page image and correct Khmer characters, numbers, and reading order before using an excerpt.
@@ -115,7 +117,8 @@ project/
 │   │   ├── passages.jsonl                   # Four manually transcribed headings
 │   │   ├── reviewed-ocr-passages.jsonl      # 13 reviewed excerpts from pages 7–42
 │   │   ├── heldout-ocr-passages.jsonl       # Seven excerpts from pages 44–60
-│   │   └── reviewed-page-12-passages.jsonl  # Eight full page-12 reform descriptions
+│   │   ├── reviewed-page-12-passages.jsonl  # Eight full page-12 reform descriptions
+│   │   └── teacher-plan-reviewed-passages.jsonl  # 16 excerpts from the teacher plan
 │   └── processed/
 │       ├── bge-m3/                         # Local embedding cache, excluded from Git
 │       ├── bge-reranker/                   # Verified ONNX reranker, excluded from Git
@@ -133,14 +136,17 @@ project/
 │   ├── ocr-questions.jsonl                 # 13 questions for the reviewed OCR passages
 │   ├── heldout-questions.jsonl             # Nine answerable questions and one unsupported case
 │   ├── comparison-questions.jsonl           # 50 fresh questions for the final comparison
+│   ├── teacher-plan-questions.jsonl         # 20 questions for the independent teacher-plan split
 │   ├── retrieval.py                        # Compare retrieval without generating answers
 │   ├── compare.py                          # Run retrieval and answer comparisons
 │   ├── answer_comparison.py                # Replay frozen rankings with extractive answers
+│   ├── teacher_plan_comparison.py          # Evaluate the independent teacher-plan split
 │   ├── dashboard.py                        # Saved-results evaluation dashboard
-│   ├── validate_dataset.py                 # Validate comparison labels and evidence
+│   ├── validate_dataset.py                 # Validate frozen and teacher-plan splits
 │   ├── test_retrieval.py                   # Ranking, scoring and vector cache tests
 │   ├── test_grounding.py                   # Numeric evidence and abstention tests
 │   ├── test_comparison.py                  # Comparison metrics and reranker tests
+│   ├── test_teacher_plan.py                # Independent split and saved-report tests
 │   ├── test_dashboard.py                   # Dashboard load and question-review smoke test
 │   ├── run.py                              # Compare retrieval and answer configurations
 │   └── results/                             # Metrics and reviewed answers
@@ -558,6 +564,41 @@ The [dashboard](evaluation/dashboard.py) reads the saved JSON reports and the po
 
 It has three tabs: **Retrieval comparison** shows method metrics and a chart plus the question-type distribution; **Answer pipelines** compares the original Qwen run with Qwen and Gemma sentence selection; **Question review** selects any of the 50 questions and shows the expected evidence, each method's ranks for those passages, the saved Khmer answer, and expandable cited passages. The charts use Streamlit's built-in Vega-Lite support, so no plotting dependency is added. `evaluation/test_dashboard.py` smoke-tests loading, multi-evidence review (`final-038`), and unsupported-question review (`final-041`).
 
+### Independent teacher-plan evaluation
+
+The [fresh split](evaluation/teacher-plan-questions.jsonl) tests the frozen pipeline on the 60-page **Teacher Policy Action Plan 2024–2030** rather than the Education Strategic Plan. Sixteen reviewed passages come from PDF pages 6–11 and 53–55. The raw OCR outputs and page images remain untracked; each passage was checked against the page image before adding it to [teacher-plan-reviewed-passages.jsonl](data/pilot/teacher-plan-reviewed-passages.jsonl). The split has 20 questions: 6 factual, 3 paraphrased, 6 numerical, 2 multi-evidence, and 3 unsupported. Its IDs, passages, and question texts do not overlap the frozen 24-passage/50-question benchmark.
+
+```powershell
+.\.venv\Scripts\python.exe evaluation/validate_dataset.py
+.\.venv\Scripts\python.exe evaluation/teacher_plan_comparison.py --answers
+```
+
+The validator checks both splits separately. The runner saves isolated results to [teacher-plan-fresh.json](evaluation/results/teacher-plan-fresh.json), fingerprints the fresh corpus and questions, and runs grounded Gemma sentence selection for all four retrieval methods plus the Qwen baseline on hybrid retrieval.
+
+| Retrieval | Hit@1 | Hit@5 | Recall@5 | MRR | nDCG@5 | All evidence in top 2 | Batch seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Lexical | 13/17 | 17/17 | 100% | 0.855 | 0.891 | 15/17 | 1.29 |
+| BGE-M3 | 15/17 | 17/17 | 100% | 0.931 | 0.950 | 15/17 | 0.78 |
+| Hybrid | 15/17 | 17/17 | 100% | 0.931 | 0.944 | 15/17 | 0.57 |
+| Hybrid + BGE reranker | 17/17 | 17/17 | 100% | 1.000 | 1.000 | 17/17 | 11.75 |
+
+| Answer configuration | All required sources cited /17 | False refusals /17 | Correct refusals /3 | Reference numbers present /6 | Character F1 | Mean answer seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Gemma, lexical | 12 | 2 | 3 | 5 | 0.4106 | 0.661 |
+| Gemma, BGE-M3 | 11 | 2 | 3 | 4 | 0.4034 | 0.268 |
+| Gemma, hybrid | 10 | 2 | 3 | 4 | 0.4069 | 0.263 |
+| Gemma, hybrid + reranker | 13 | 2 | 3 | 4 | 0.4281 | 0.275 |
+| Qwen baseline, hybrid | 13 | 3 | 1 | 5 | 0.4496 | 3.530 |
+
+Reranked retrieval placed both required passages in the top two for every answerable question and improved Gemma citation coverage from 10/17 to 13/17. Flat retrieval missed the action-list passage for `teacher-012` and the strategy-4 passage for `teacher-011`; reranking recovered both. The remaining grounded failures are real pipeline limitations exposed by the fresh wording:
+
+- `teacher-007` compares reading results across PISA-D 2019 and NLA 2021. Every method falsely refuses because `compatible()` requires every year mentioned in the question to appear in each individual passage.
+- `teacher-008` asks for teacher-educator qualification rates at provincial and regional centers. Every method falsely refuses because the place filter reads the phrase containing `ខេត្ត` as a province constraint.
+- `teacher-015` cites the teacher-development committee sentence instead of working-group item 6, and `teacher-016` cites the 2019 review instead of the 2026 midterm-review row. Both errors remain after reranking.
+- The Qwen hybrid baseline cites all required passages on 13/17 answerable questions and gets 5/6 reference numbers, but correctly declines only 1/3 unsupported questions and answers 2 unsupported questions with unrelated passages.
+
+These are single-run results on one fresh document and a small split. They do not change the frozen 50-question report or the earlier regression reports.
+
 ## 8. Run the demo
 
 `app.py` implements the demo. Start Ollama with `gemma4:e2b` available, then run:
@@ -572,4 +613,4 @@ For some numeric questions the system can quote a matching sentence directly. Ot
 
 The demo was smoke-tested after the batch: `app.py` loads 17 passages, the five sidebar examples route to PDF pages 12, 13, 13, 18, and 42, and the Python compile check passes.
 
-**Next milestone** Review incorrect answers against the cited text, improve abstention and test generalization on another document.
+**Next milestone** Prepare the final report and presentation covering the frozen comparison, saved-results dashboard, and fresh-document teacher-plan evaluation.

@@ -1,0 +1,2874 @@
+{
+  "dataset": "evaluation/teacher-plan-questions.jsonl",
+  "corpus": "data/pilot/teacher-plan-reviewed-passages.jsonl",
+  "question_ids": [
+    "teacher-001",
+    "teacher-002",
+    "teacher-003",
+    "teacher-004",
+    "teacher-005",
+    "teacher-006",
+    "teacher-007",
+    "teacher-008",
+    "teacher-009",
+    "teacher-010",
+    "teacher-011",
+    "teacher-012",
+    "teacher-013",
+    "teacher-014",
+    "teacher-015",
+    "teacher-016",
+    "teacher-017",
+    "teacher-018",
+    "teacher-019",
+    "teacher-020"
+  ],
+  "passages": 16,
+  "questions_sha256": "0f5970e74416e10e6209e7c5f967896a841698c50784f471edf8ce5972974b38",
+  "corpus_sha256": "6df77a16c36a0854ffc2ee84b323659eb80437ad3f6e4c88d31cccd41ba50537",
+  "retrieval": {
+    "lexical": {
+      "metrics": {
+        "hit@1": 0.76471,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 0.8549,
+        "ndcg@5": 0.8911,
+        "all_evidence@2": 0.88235
+      },
+      "batch_seconds": 1.289,
+      "ranked_ids": [
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-cpd-modernization"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-cpd-modernization"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4"
+        ],
+        [
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ]
+      ]
+    },
+    "bge-ollama": {
+      "metrics": {
+        "hit@1": 0.88235,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 0.93137,
+        "ndcg@5": 0.95005,
+        "all_evidence@2": 0.88235
+      },
+      "batch_seconds": 0.779,
+      "ranked_ids": [
+        [
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-monitoring"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019"
+        ],
+        [
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019"
+        ],
+        [
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ]
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "hit@1": 0.88235,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 0.93137,
+        "ndcg@5": 0.94416,
+        "all_evidence@2": 0.88235
+      },
+      "batch_seconds": 0.569,
+      "ranked_ids": [
+        [
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-teacher-qualifications"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4"
+        ],
+        [
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ]
+      ]
+    },
+    "hybrid-rerank": {
+      "metrics": {
+        "hit@1": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "all_evidence@2": 1
+      },
+      "batch_seconds": 11.754,
+      "ranked_ids": [
+        [
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15"
+        ],
+        [
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications"
+        ],
+        [
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021"
+        ],
+        [
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019"
+        ],
+        [
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-teacher-qualifications"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p55-learning-community",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p09-strategy-4"
+        ],
+        [
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p55-learning-community"
+        ],
+        [
+          "teacher-plan-p06-policy-reviews",
+          "teacher-plan-p07-four-strategies",
+          "teacher-plan-p54-evaluation-schedule",
+          "teacher-plan-p06-policy-2013",
+          "teacher-plan-p11-actions-11-15",
+          "teacher-plan-p53-committee",
+          "teacher-plan-p53-working-groups",
+          "teacher-plan-p09-strategy-4",
+          "teacher-plan-p08-teacher-quality-priority",
+          "teacher-plan-p08-cpd-modernization",
+          "teacher-plan-p08-teacher-qualifications",
+          "teacher-plan-p07-roadmap",
+          "teacher-plan-p53-monitoring",
+          "teacher-plan-p08-nla-2021",
+          "teacher-plan-p08-pisa-d-2019",
+          "teacher-plan-p55-learning-community"
+        ]
+      ]
+    }
+  },
+  "generation": {
+    "extract-lexical-gemma4-e2b": {
+      "model": "gemma4:e2b",
+      "method": "lexical",
+      "mode": "extract",
+      "context_size": 2,
+      "metrics": {
+        "char_f1": 0.4106,
+        "exact_match": 1,
+        "numeric_coverage": 5,
+        "all_gold_cited": 12,
+        "false_abstentions": 2,
+        "correct_abstentions": 3,
+        "unsupported_answers": 0,
+        "mean_generation_seconds": 0.661
+      },
+      "outputs": [
+        {
+          "question_id": "teacher-001",
+          "answer": "គោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៣ បានកំណត់វិធីសាស្ត្រក្នុងការអភិវឌ្ឍគ្រូបង្រៀនប្រកបដោយគុណភាព សមត្ថភាព និងគណនេយ្យភាព ស្របតាមក្រមសីលធម៌វិជ្ជាជីវៈគ្រូបង្រៀន ក៏ដូចជាផ្តល់ឱ្យគ្រូបង្រៀននូវបរិយាកាសការងារប្រកបដោយភាពជោគជ័យ ប្រសិទ្ធភាព និងការទទួលស្គាល់ពីសង្គម។",
+          "citations": [
+            "teacher-plan-p06-policy-2013"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p06-policy-2013"
+          ],
+          "abstained": false,
+          "seconds": 7.7563
+        },
+        {
+          "question_id": "teacher-002",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3847
+        },
+        {
+          "question_id": "teacher-003",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.3263
+        },
+        {
+          "question_id": "teacher-004",
+          "answer": "ផែនទីបង្ហាញផ្លូវឆ្នាំ២០៣០ របស់ប្រទេសកម្ពុជាបានទទួលស្គាល់ថា «ការអប់រំប្រកបដោយគុណភាព» ជាមធ្យោបាយចម្បងក្នុងការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសកម្ពុជា ដើម្បីក្លាយជាប្រទេសដែលមានចំណូលមធ្យមកម្រិតខ្ពស់នៅឆ្នាំ២០៣០ និងប្រទេសដែលមានចំណូលខ្ពស់នៅឆ្នាំ២០៥០។",
+          "citations": [
+            "teacher-plan-p07-roadmap"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-roadmap",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.32
+        },
+        {
+          "question_id": "teacher-005",
+          "answer": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p07-roadmap"
+          ],
+          "abstained": false,
+          "seconds": 0.3081
+        },
+        {
+          "question_id": "teacher-006",
+          "answer": "លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-nla-2021"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": false,
+          "seconds": 0.3194
+        },
+        {
+          "question_id": "teacher-007",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-008",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-009",
+          "answer": "បន្ថែមលើនេះ កម្មវិធីអប់រំគ្រូបង្រៀនត្រូវធ្វើបច្ចុប្បន្នភាពឱ្យស្របនឹងការអប់រំសតវត្សរ៍ទី២១។",
+          "citations": [
+            "teacher-plan-p08-cpd-modernization"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-cpd-modernization",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": false,
+          "seconds": 0.4107
+        },
+        {
+          "question_id": "teacher-010",
+          "answer": "គុណភាពគ្រូបង្រៀន ជាកត្តាសំខាន់បំផុតនៅកម្រិតសាលារៀន ដែលមានឥទ្ធិពលលើសមិទ្ធផលសិក្សារបស់សិស្ស។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 0.3541
+        },
+        {
+          "question_id": "teacher-011",
+          "answer": "[1] ក្រសួងអប់រំ យុវជន និងកីឡា ទទួលស្គាល់សារៈសំខាន់នៃគុណភាពគ្រូបង្រៀន និងកំណត់កំណែទម្រង់គ្រូបង្រៀន ជាអាទិភាពយុទ្ធសាស្ត្រចម្បងសម្រាប់វិស័យអប់រំ និងផែនការយុទ្ធសាស្ត្រវិស័យអប់រំនាពេលបច្ចុប្បន្ន និងអនាគត។\n\n[2] យុទ្ធសាស្ត្រទី៤៖ អត្តសញ្ញាណនិងការអភិវឌ្ឍគ្រូបង្រៀន ផ្តោតលើការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.7281
+        },
+        {
+          "question_id": "teacher-012",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3989
+        },
+        {
+          "question_id": "teacher-013",
+          "answer": "ដើម្បីធានាបាននូវភាពជោគជ័យ ប្រសិទ្ធភាព និងស័ក្តិសិទ្ធភាពក្នុងការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនស្របតាមបរិបទជាក់ស្តែង ចាំបាច់ត្រូវមានប្រព័ន្ធដែលអាចត្រួតពិនិត្យ តាមដាន និងវាយតម្លៃការងារដែលកំពុងធ្វើទាំងនៅថ្នាក់ជាតិ និងថ្នាក់ក្រោមជាតិដោយមានការចូលរួមពេញលេញពីគ្រប់ស្ថាប័ន និងអ្នកពាក់ព័ន្ធនានា។",
+          "citations": [
+            "teacher-plan-p53-monitoring"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-committee",
+            "teacher-plan-p53-monitoring"
+          ],
+          "abstained": false,
+          "seconds": 0.3915
+        },
+        {
+          "question_id": "teacher-014",
+          "answer": "ការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិ ផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន ស្របជាមួយការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិនៃផែនការយុទ្ធសាស្ត្រវិស័យអប់រំ — ២០២៦ — គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": false,
+          "seconds": 0.3777
+        },
+        {
+          "question_id": "teacher-015",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-working-groups",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 0.4213
+        },
+        {
+          "question_id": "teacher-016",
+          "answer": "ការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិ ផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន ស្របជាមួយការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិនៃផែនការយុទ្ធសាស្ត្រវិស័យអប់រំ — ២០២៦ — គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.3657
+        },
+        {
+          "question_id": "teacher-017",
+          "answer": "សហគមន៍សិក្សាវិជ្ជាជីវៈ៖ ក្រុមមិត្តរួមការងារដែលសហការគ្នាធ្វើការសិក្សាវិជ្ជាជីវៈ ផ្សារភ្ជាប់ទៅនឹងការអនុវត្តជាក់ស្តែងរបស់ខ្លួន។",
+          "citations": [
+            "teacher-plan-p55-learning-community"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p55-learning-community",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.3638
+        },
+        {
+          "question_id": "teacher-018",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p07-roadmap"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-019",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": true,
+          "seconds": 0.0
+        },
+        {
+          "question_id": "teacher-020",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p06-policy-2013"
+          ],
+          "abstained": true,
+          "seconds": 0.0
+        }
+      ]
+    },
+    "extract-bge-ollama-gemma4-e2b": {
+      "model": "gemma4:e2b",
+      "method": "bge-ollama",
+      "mode": "extract",
+      "context_size": 2,
+      "metrics": {
+        "char_f1": 0.4034,
+        "exact_match": 1,
+        "numeric_coverage": 4,
+        "all_gold_cited": 11,
+        "false_abstentions": 2,
+        "correct_abstentions": 3,
+        "unsupported_answers": 0,
+        "mean_generation_seconds": 0.268
+      },
+      "outputs": [
+        {
+          "question_id": "teacher-001",
+          "answer": "គោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៣ បានកំណត់វិធីសាស្ត្រក្នុងការអភិវឌ្ឍគ្រូបង្រៀនប្រកបដោយគុណភាព សមត្ថភាព និងគណនេយ្យភាព ស្របតាមក្រមសីលធម៌វិជ្ជាជីវៈគ្រូបង្រៀន ក៏ដូចជាផ្តល់ឱ្យគ្រូបង្រៀននូវបរិយាកាសការងារប្រកបដោយភាពជោគជ័យ ប្រសិទ្ធភាព និងការទទួលស្គាល់ពីសង្គម។",
+          "citations": [
+            "teacher-plan-p06-policy-2013"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.3386
+        },
+        {
+          "question_id": "teacher-002",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3529
+        },
+        {
+          "question_id": "teacher-003",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.3589
+        },
+        {
+          "question_id": "teacher-004",
+          "answer": "ផែនទីបង្ហាញផ្លូវឆ្នាំ២០៣០ របស់ប្រទេសកម្ពុជាបានទទួលស្គាល់ថា «ការអប់រំប្រកបដោយគុណភាព» ជាមធ្យោបាយចម្បងក្នុងការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសកម្ពុជា ដើម្បីក្លាយជាប្រទេសដែលមានចំណូលមធ្យមកម្រិតខ្ពស់នៅឆ្នាំ២០៣០ និងប្រទេសដែលមានចំណូលខ្ពស់នៅឆ្នាំ២០៥០។",
+          "citations": [
+            "teacher-plan-p07-roadmap"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-roadmap",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.32
+        },
+        {
+          "question_id": "teacher-005",
+          "answer": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 0.2771
+        },
+        {
+          "question_id": "teacher-006",
+          "answer": "លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-nla-2021"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": false,
+          "seconds": 0.3085
+        },
+        {
+          "question_id": "teacher-007",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-008",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": true,
+          "seconds": 0.0002
+        },
+        {
+          "question_id": "teacher-009",
+          "answer": "បន្ថែមលើនេះ កម្មវិធីអប់រំគ្រូបង្រៀនត្រូវធ្វើបច្ចុប្បន្នភាពឱ្យស្របនឹងការអប់រំសតវត្សរ៍ទី២១។",
+          "citations": [
+            "teacher-plan-p08-cpd-modernization"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-cpd-modernization",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.4088
+        },
+        {
+          "question_id": "teacher-010",
+          "answer": "គុណភាពគ្រូបង្រៀន ជាកត្តាសំខាន់បំផុតនៅកម្រិតសាលារៀន ដែលមានឥទ្ធិពលលើសមិទ្ធផលសិក្សារបស់សិស្ស។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p53-monitoring"
+          ],
+          "abstained": false,
+          "seconds": 0.3305
+        },
+        {
+          "question_id": "teacher-011",
+          "answer": "[1] យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។\n\n[2] យុទ្ធសាស្ត្រទី៤៖ អត្តសញ្ញាណនិងការអភិវឌ្ឍគ្រូបង្រៀន ផ្តោតលើការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.6282
+        },
+        {
+          "question_id": "teacher-012",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p06-policy-2013"
+          ],
+          "abstained": false,
+          "seconds": 0.3433
+        },
+        {
+          "question_id": "teacher-013",
+          "answer": "ដើម្បីធានាបាននូវភាពជោគជ័យ ប្រសិទ្ធភាព និងស័ក្តិសិទ្ធភាពក្នុងការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនស្របតាមបរិបទជាក់ស្តែង ចាំបាច់ត្រូវមានប្រព័ន្ធដែលអាចត្រួតពិនិត្យ តាមដាន និងវាយតម្លៃការងារដែលកំពុងធ្វើទាំងនៅថ្នាក់ជាតិ និងថ្នាក់ក្រោមជាតិដោយមានការចូលរួមពេញលេញពីគ្រប់ស្ថាប័ន និងអ្នកពាក់ព័ន្ធនានា។",
+          "citations": [
+            "teacher-plan-p53-monitoring"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-monitoring",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3668
+        },
+        {
+          "question_id": "teacher-014",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-committee",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3605
+        },
+        {
+          "question_id": "teacher-015",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-working-groups",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 0.3007
+        },
+        {
+          "question_id": "teacher-016",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.3449
+        },
+        {
+          "question_id": "teacher-017",
+          "answer": "សហគមន៍សិក្សាវិជ្ជាជីវៈ៖ ក្រុមមិត្តរួមការងារដែលសហការគ្នាធ្វើការសិក្សាវិជ្ជាជីវៈ ផ្សារភ្ជាប់ទៅនឹងការអនុវត្តជាក់ស្តែងរបស់ខ្លួន។",
+          "citations": [
+            "teacher-plan-p55-learning-community"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p55-learning-community",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.3154
+        },
+        {
+          "question_id": "teacher-018",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-019",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-020",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        }
+      ]
+    },
+    "extract-hybrid-gemma4-e2b": {
+      "model": "gemma4:e2b",
+      "method": "hybrid",
+      "mode": "extract",
+      "context_size": 2,
+      "metrics": {
+        "char_f1": 0.4069,
+        "exact_match": 1,
+        "numeric_coverage": 4,
+        "all_gold_cited": 10,
+        "false_abstentions": 2,
+        "correct_abstentions": 3,
+        "unsupported_answers": 0,
+        "mean_generation_seconds": 0.263
+      },
+      "outputs": [
+        {
+          "question_id": "teacher-001",
+          "answer": "គោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៣ បានកំណត់វិធីសាស្ត្រក្នុងការអភិវឌ្ឍគ្រូបង្រៀនប្រកបដោយគុណភាព សមត្ថភាព និងគណនេយ្យភាព ស្របតាមក្រមសីលធម៌វិជ្ជាជីវៈគ្រូបង្រៀន ក៏ដូចជាផ្តល់ឱ្យគ្រូបង្រៀននូវបរិយាកាសការងារប្រកបដោយភាពជោគជ័យ ប្រសិទ្ធភាព និងការទទួលស្គាល់ពីសង្គម។",
+          "citations": [
+            "teacher-plan-p06-policy-2013"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.27
+        },
+        {
+          "question_id": "teacher-002",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.2974
+        },
+        {
+          "question_id": "teacher-003",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.2664
+        },
+        {
+          "question_id": "teacher-004",
+          "answer": "ផែនទីបង្ហាញផ្លូវឆ្នាំ២០៣០ របស់ប្រទេសកម្ពុជាបានទទួលស្គាល់ថា «ការអប់រំប្រកបដោយគុណភាព» ជាមធ្យោបាយចម្បងក្នុងការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសកម្ពុជា ដើម្បីក្លាយជាប្រទេសដែលមានចំណូលមធ្យមកម្រិតខ្ពស់នៅឆ្នាំ២០៣០ និងប្រទេសដែលមានចំណូលខ្ពស់នៅឆ្នាំ២០៥០។",
+          "citations": [
+            "teacher-plan-p07-roadmap"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-roadmap",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.2675
+        },
+        {
+          "question_id": "teacher-005",
+          "answer": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 0.2878
+        },
+        {
+          "question_id": "teacher-006",
+          "answer": "លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-nla-2021"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": false,
+          "seconds": 0.2575
+        },
+        {
+          "question_id": "teacher-007",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-008",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": true,
+          "seconds": 0.0002
+        },
+        {
+          "question_id": "teacher-009",
+          "answer": "បន្ថែមលើនេះ កម្មវិធីអប់រំគ្រូបង្រៀនត្រូវធ្វើបច្ចុប្បន្នភាពឱ្យស្របនឹងការអប់រំសតវត្សរ៍ទី២១។",
+          "citations": [
+            "teacher-plan-p08-cpd-modernization"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-cpd-modernization",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": false,
+          "seconds": 0.4194
+        },
+        {
+          "question_id": "teacher-010",
+          "answer": "គុណភាពគ្រូបង្រៀន ជាកត្តាសំខាន់បំផុតនៅកម្រិតសាលារៀន ដែលមានឥទ្ធិពលលើសមិទ្ធផលសិក្សារបស់សិស្ស។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 0.3344
+        },
+        {
+          "question_id": "teacher-011",
+          "answer": "[1] ក្រសួងអប់រំ យុវជន និងកីឡា ទទួលស្គាល់សារៈសំខាន់នៃគុណភាពគ្រូបង្រៀន និងកំណត់កំណែទម្រង់គ្រូបង្រៀន ជាអាទិភាពយុទ្ធសាស្ត្រចម្បងសម្រាប់វិស័យអប់រំ និងផែនការយុទ្ធសាស្ត្រវិស័យអប់រំនាពេលបច្ចុប្បន្ន និងអនាគត។\n\n[2] យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": false,
+          "seconds": 0.6884
+        },
+        {
+          "question_id": "teacher-012",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3806
+        },
+        {
+          "question_id": "teacher-013",
+          "answer": "អង្គភាព/នាយកដ្ឋានដែលបានកំណត់ នឹងទទួលខុសត្រូវទាំងការអនុវត្ត និងការត្រួតពិនិត្យតាមដាន និងការវាយតម្លៃនៅថ្នាក់ជាតិ និងថ្នាក់ក្រោមជាតិ។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-monitoring",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 0.3425
+        },
+        {
+          "question_id": "teacher-014",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 0.443
+        },
+        {
+          "question_id": "teacher-015",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-working-groups",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 0.3321
+        },
+        {
+          "question_id": "teacher-016",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.3649
+        },
+        {
+          "question_id": "teacher-017",
+          "answer": "សហគមន៍សិក្សាវិជ្ជាជីវៈ៖ ក្រុមមិត្តរួមការងារដែលសហការគ្នាធ្វើការសិក្សាវិជ្ជាជីវៈ ផ្សារភ្ជាប់ទៅនឹងការអនុវត្តជាក់ស្តែងរបស់ខ្លួន។",
+          "citations": [
+            "teacher-plan-p55-learning-community"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p55-learning-community",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.3075
+        },
+        {
+          "question_id": "teacher-018",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-019",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-020",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p06-policy-2013"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        }
+      ]
+    },
+    "extract-hybrid-rerank-gemma4-e2b": {
+      "model": "gemma4:e2b",
+      "method": "hybrid-rerank",
+      "mode": "extract",
+      "context_size": 2,
+      "metrics": {
+        "char_f1": 0.4281,
+        "exact_match": 1,
+        "numeric_coverage": 4,
+        "all_gold_cited": 13,
+        "false_abstentions": 2,
+        "correct_abstentions": 3,
+        "unsupported_answers": 0,
+        "mean_generation_seconds": 0.275
+      },
+      "outputs": [
+        {
+          "question_id": "teacher-001",
+          "answer": "គោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៣ បានកំណត់វិធីសាស្ត្រក្នុងការអភិវឌ្ឍគ្រូបង្រៀនប្រកបដោយគុណភាព សមត្ថភាព និងគណនេយ្យភាព ស្របតាមក្រមសីលធម៌វិជ្ជាជីវៈគ្រូបង្រៀន ក៏ដូចជាផ្តល់ឱ្យគ្រូបង្រៀននូវបរិយាកាសការងារប្រកបដោយភាពជោគជ័យ ប្រសិទ្ធភាព និងការទទួលស្គាល់ពីសង្គម។",
+          "citations": [
+            "teacher-plan-p06-policy-2013"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": false,
+          "seconds": 0.2842
+        },
+        {
+          "question_id": "teacher-002",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3237
+        },
+        {
+          "question_id": "teacher-003",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ រួមមាន៖ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ និងការអភិវឌ្ឍគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.2719
+        },
+        {
+          "question_id": "teacher-004",
+          "answer": "ផែនទីបង្ហាញផ្លូវឆ្នាំ២០៣០ របស់ប្រទេសកម្ពុជាបានទទួលស្គាល់ថា «ការអប់រំប្រកបដោយគុណភាព» ជាមធ្យោបាយចម្បងក្នុងការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសកម្ពុជា ដើម្បីក្លាយជាប្រទេសដែលមានចំណូលមធ្យមកម្រិតខ្ពស់នៅឆ្នាំ២០៣០ និងប្រទេសដែលមានចំណូលខ្ពស់នៅឆ្នាំ២០៥០។",
+          "citations": [
+            "teacher-plan-p07-roadmap"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-roadmap",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.2695
+        },
+        {
+          "question_id": "teacher-005",
+          "answer": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 0.2834
+        },
+        {
+          "question_id": "teacher-006",
+          "answer": "លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-nla-2021"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": false,
+          "seconds": 0.2477
+        },
+        {
+          "question_id": "teacher-007",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-008",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": true,
+          "seconds": 0.0002
+        },
+        {
+          "question_id": "teacher-009",
+          "answer": "បន្ថែមលើនេះ កម្មវិធីអប់រំគ្រូបង្រៀនត្រូវធ្វើបច្ចុប្បន្នភាពឱ្យស្របនឹងការអប់រំសតវត្សរ៍ទី២១។",
+          "citations": [
+            "teacher-plan-p08-cpd-modernization"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-cpd-modernization",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": false,
+          "seconds": 0.3501
+        },
+        {
+          "question_id": "teacher-010",
+          "answer": "គុណភាពគ្រូបង្រៀន ជាកត្តាសំខាន់បំផុតនៅកម្រិតសាលារៀន ដែលមានឥទ្ធិពលលើសមិទ្ធផលសិក្សារបស់សិស្ស។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 0.2911
+        },
+        {
+          "question_id": "teacher-011",
+          "answer": "[1] ក្រសួងអប់រំ យុវជន និងកីឡា ទទួលស្គាល់សារៈសំខាន់នៃគុណភាពគ្រូបង្រៀន និងកំណត់កំណែទម្រង់គ្រូបង្រៀន ជាអាទិភាពយុទ្ធសាស្ត្រចម្បងសម្រាប់វិស័យអប់រំ និងផែនការយុទ្ធសាស្ត្រវិស័យអប់រំនាពេលបច្ចុប្បន្ន និងអនាគត។\n\n[2] យុទ្ធសាស្ត្រទី៤៖ អត្តសញ្ញាណនិងការអភិវឌ្ឍគ្រូបង្រៀន ផ្តោតលើការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.6595
+        },
+        {
+          "question_id": "teacher-012",
+          "answer": "១២. លើកកម្ពស់បរិយាកាសបង្រៀន និងរៀន នៅតាមគ្រឹះស្ថានអប់រំគ្រូបង្រៀន រួមទាំងវិទ្យាស្ថានជាតិអប់រំពិសេស។",
+          "citations": [
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p11-actions-11-15",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": false,
+          "seconds": 0.3563
+        },
+        {
+          "question_id": "teacher-013",
+          "answer": "ដើម្បីធានាបាននូវភាពជោគជ័យ ប្រសិទ្ធភាព និងស័ក្តិសិទ្ធភាពក្នុងការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនស្របតាមបរិបទជាក់ស្តែង ចាំបាច់ត្រូវមានប្រព័ន្ធដែលអាចត្រួតពិនិត្យ តាមដាន និងវាយតម្លៃការងារដែលកំពុងធ្វើទាំងនៅថ្នាក់ជាតិ និងថ្នាក់ក្រោមជាតិដោយមានការចូលរួមពេញលេញពីគ្រប់ស្ថាប័ន និងអ្នកពាក់ព័ន្ធនានា។",
+          "citations": [
+            "teacher-plan-p53-monitoring"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-monitoring",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3698
+        },
+        {
+          "question_id": "teacher-014",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-committee",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 0.3112
+        },
+        {
+          "question_id": "teacher-015",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀននៃក្រសួងអប់រំ យុវជន និងកីឡា ដែលមានក្រុមការងារកំណែទម្រង់គ្រូបង្រៀនចំនួនប្រាំមួយ នឹងធ្វើការត្រួតពិនិត្យជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន។",
+          "citations": [
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-working-groups",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 0.3414
+        },
+        {
+          "question_id": "teacher-016",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពនេះ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩ ដោយបានបង្ហាញពីបច្ចុប្បន្នភាពនៃវឌ្ឍនភាពផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ និងបានផ្តល់នូវទិដ្ឋភាពទូទៅរួមជាមួយនឹងអនុសាសន៍។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 0.3761
+        },
+        {
+          "question_id": "teacher-017",
+          "answer": "សហគមន៍សិក្សាវិជ្ជាជីវៈ៖ ក្រុមមិត្តរួមការងារដែលសហការគ្នាធ្វើការសិក្សាវិជ្ជាជីវៈ ផ្សារភ្ជាប់ទៅនឹងការអនុវត្តជាក់ស្តែងរបស់ខ្លួន។",
+          "citations": [
+            "teacher-plan-p55-learning-community"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p55-learning-community",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 0.3372
+        },
+        {
+          "question_id": "teacher-018",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": true,
+          "seconds": 0.4269
+        },
+        {
+          "question_id": "teacher-019",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p06-policy-2013"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        },
+        {
+          "question_id": "teacher-020",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": true,
+          "seconds": 0.0001
+        }
+      ]
+    },
+    "baseline-hybrid-qwen2.5-3b": {
+      "model": "qwen2.5:3b",
+      "method": "hybrid",
+      "mode": "baseline",
+      "context_size": 2,
+      "metrics": {
+        "char_f1": 0.4496,
+        "exact_match": 0,
+        "numeric_coverage": 5,
+        "all_gold_cited": 13,
+        "false_abstentions": 3,
+        "correct_abstentions": 1,
+        "unsupported_answers": 2,
+        "mean_generation_seconds": 3.53
+      },
+      "outputs": [
+        {
+          "question_id": "teacher-001",
+          "answer": "គោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៣ បានកំណត់វិធីសាស្ត្រក្នុងការអភិវឌ្ឍគ្រូបង្រៀនប្រកបដោយគុណភាព សមត្ថភាព និងគណនេយ្យភាព ស្របតាមក្រមសីលធម៌វិជ្ជាជីវៈគ្រូបង្រៀន ក៏ដូចជាផ្តល់ឱ្យគ្រូបង្រៀននូវបរិយាកាសការងារប្រកបដោយភាពជោគជ័យ ប្រសិទ្ធភាព និងការទទួលស្គាល់ពីសង្គម។",
+          "citations": [
+            "teacher-plan-p06-policy-2013"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 5.8125
+        },
+        {
+          "question_id": "teacher-002",
+          "answer": "ការពិនិត្យឡើងវិញនៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៥-២០២០ ត្រូវបានធ្វើឡើងនៅឆ្នាំ២០១៩។",
+          "citations": [
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": false,
+          "seconds": 1.8365
+        },
+        {
+          "question_id": "teacher-003",
+          "answer": "យុទ្ធសាស្ត្រទាំង៤ នៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០២៤-២០៣០ គឺ ១. ការគ្រប់គ្រងគ្រូបង្រៀន ២. បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ៣. ការអប់រំគ្រូបង្រៀន ៤. អត្តសញ្ញាណ។",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 2.4555
+        },
+        {
+          "question_id": "teacher-004",
+          "answer": "ក្រោមឆ្នាំ២០៣០ និងឆ្នាំ២០៥០ ប្រទេសកម្ពុជាត្រូវក្លាយជាប្រទេសមានចំណូលខ្ពស់នៅឆ្នាំ២០៣០ និងមានចំណូលកម្រិតខ្ពស់នៅឆ្នាំ២០៥០។",
+          "citations": [
+            "teacher-plan-p07-roadmap"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-roadmap",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 1.9804
+        },
+        {
+          "question_id": "teacher-005",
+          "answer": "ក្នុង PISA-D ឆ្នាំ២០១៩ មានកុមារអាយុ១៥ឆ្នាំ ៨% ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 1.6033
+        },
+        {
+          "question_id": "teacher-006",
+          "answer": "លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-nla-2021"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": false,
+          "seconds": 6.3784
+        },
+        {
+          "question_id": "teacher-007",
+          "answer": "លទ្ធផលអំណានរវាង PISA-D ឆ្នាំ២០១៩ និង NLA ឆ្នាំ២០២១ ខុសគ្នាដែរ ហើយមានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា ជាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ ដែលមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-nla-2021",
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "abstained": false,
+          "seconds": 3.4055
+        },
+        {
+          "question_id": "teacher-008",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-qualifications",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": true,
+          "seconds": 6.125
+        },
+        {
+          "question_id": "teacher-009",
+          "answer": "កម្មវិធីអប់រំគ្រូបង្រៀនត្រូវធ្វើបច្ចុប្បន្នភាពឱ្យស្របនឹងការអប់រំសតវត្សរ៍ទី២១។",
+          "citations": [
+            "teacher-plan-p08-cpd-modernization"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-cpd-modernization",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": false,
+          "seconds": 1.3942
+        },
+        {
+          "question_id": "teacher-010",
+          "answer": "គុណភាពគ្រូបង្រៀន ជាកត្តាសំខាន់បំផុតនៅកម្រិតសាលារៀន ដែលមានឥទ្ធិពលលើសមិទ្ធផលសិក្សារបស់សិស្ស។",
+          "citations": [
+            "teacher-plan-p08-teacher-quality-priority"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 1.4986
+        },
+        {
+          "question_id": "teacher-011",
+          "answer": "ក្រសួងអប់រំ យុវជន និងកីឡា កំណត់កំណែទម្រង់គ្រូបង្រៀនជាអ្វី ហើយយុទ្ធសាស្ត្រទី៤ ផ្តោតលើការគ្រូបង្រៀន ២០២៤-២០៣០",
+          "citations": [
+            "teacher-plan-p07-four-strategies"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-teacher-quality-priority",
+            "teacher-plan-p07-four-strategies"
+          ],
+          "abstained": false,
+          "seconds": 4.9338
+        },
+        {
+          "question_id": "teacher-012",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p07-four-strategies",
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "abstained": true,
+          "seconds": 2.3043
+        },
+        {
+          "question_id": "teacher-013",
+          "answer": "ជារួម និងដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំ ត្រួតពិនិត្យ និងវាយតម្លៃការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀន",
+          "citations": [
+            "teacher-plan-p53-monitoring",
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-monitoring",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 3.9141
+        },
+        {
+          "question_id": "teacher-014",
+          "answer": "គណៈកម្មការអភិវឌ្ឍន៍ធនធានគ្រូបង្រៀនទទួលបន្ទុកអ្វីក្រោមការអនុវត្តផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនដោយគ្រប់គ្រាន់ពីឆ្នាំ២០២៦ដល់ឆ្នាំ២០៣០។",
+          "citations": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p53-committee"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": false,
+          "seconds": 2.3938
+        },
+        {
+          "question_id": "teacher-015",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p53-working-groups",
+            "teacher-plan-p53-committee"
+          ],
+          "abstained": true,
+          "seconds": 5.3751
+        },
+        {
+          "question_id": "teacher-016",
+          "answer": "ការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិនៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនត្រូវបានកំណត់នៅឆ្នាំ២០២៦ ដែលជាការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិនៃផែនការសកម្មភាពគោលនយោបាយស្តីពីគ្រូបង្រៀនដែលស្របជាមួយការពិនិត្យឡើងវិញពាក់កណ្តាលអាណត្តិនៃផែនការយុទ្ធសាស្ត្រវិស័យអប់រំ។",
+          "citations": [
+            "teacher-plan-p54-evaluation-schedule"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p54-evaluation-schedule",
+            "teacher-plan-p06-policy-reviews"
+          ],
+          "abstained": false,
+          "seconds": 3.8197
+        },
+        {
+          "question_id": "teacher-017",
+          "answer": "សហគមន៍សិក្សាវិជ្ជាជីវៈ គឺក្រុមមិត្តរួមការងារដែលសហការគ្នាធ្វើការសិក្សាវិជ្ជាជីវៈ ផ្សារភ្ជារ៉ង់ទៅនឹងការអនុវត្តជាក់ស្តែងរបស់ខ្លួន។",
+          "citations": [
+            "teacher-plan-p55-learning-community"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p55-learning-community",
+            "teacher-plan-p09-strategy-4"
+          ],
+          "abstained": false,
+          "seconds": 2.0618
+        },
+        {
+          "question_id": "teacher-018",
+          "answer": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+          "citations": [
+            "teacher-plan-p08-pisa-d-2019"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p08-pisa-d-2019",
+            "teacher-plan-p08-nla-2021"
+          ],
+          "abstained": false,
+          "seconds": 3.3821
+        },
+        {
+          "question_id": "teacher-019",
+          "answer": "គោលនយោបាយស្តីពីគ្រូបង្រៀនឆ្នាំ២០១៣ បានកំណត់វិធីសាស្ត្រក្នុងការអភិវឌ្ឍគ្រូបង្រៀនប្រកបដោយគុណភាព សមត្ថភាព និងគណនេយ្យភាព ស្របតាមក្រមសីលធម៌វិជ្ជាជីវៈគ្រូបង្រៀន ក៏ដូចជាផ្តល់ឱ្យគ្រូបង្រៀននូវបរិយាកាសការងារប្រកបដោយភាពជោគជ័យ ប្រសិទ្ធភាព និងការទទួលស្គាល់ពីសង្គម។",
+          "citations": [
+            "teacher-plan-p06-policy-2013"
+          ],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-2013",
+            "teacher-plan-p11-actions-11-15"
+          ],
+          "abstained": false,
+          "seconds": 6.6995
+        },
+        {
+          "question_id": "teacher-020",
+          "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+          "citations": [],
+          "retrieved_passage_ids": [
+            "teacher-plan-p06-policy-reviews",
+            "teacher-plan-p06-policy-2013"
+          ],
+          "abstained": true,
+          "seconds": 3.2278
+        }
+      ]
+    }
+  }
+}

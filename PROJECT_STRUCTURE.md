@@ -111,7 +111,8 @@ project/
 │       ├── passages.jsonl                 Four page 12 reform headings
 │       ├── reviewed-page-12-passages.jsonl  Full descriptions for retrieved headings
 │       ├── reviewed-ocr-passages.jsonl    Reviewed OCR excerpts from pages 7–42
-│       └── heldout-ocr-passages.jsonl     Reviewed excerpts from pages 44–60
+│       ├── heldout-ocr-passages.jsonl     Reviewed excerpts from pages 44–60
+│       └── teacher-plan-reviewed-passages.jsonl  Reviewed teacher-plan excerpts (pages 6–11, 53–55)
 ├── src/
 │   ├── prepare.py                         Extract text and retain source page numbers
 │   ├── ocr.py                             Render pages and recognize Khmer text
@@ -124,15 +125,18 @@ project/
     ├── ocr-questions.jsonl                Questions about reviewed OCR excerpts
     ├── heldout-questions.jsonl            Additional regression questions
     ├── comparison-questions.jsonl         Fifty fresh comparison questions
+    ├── teacher-plan-questions.jsonl       Twenty independent teacher-plan questions
     ├── retrieval.py                       Compare rankings without generating answers
     ├── run.py                             Evaluate answers, citations and abstentions
     ├── compare.py                         Run the final retrieval and answer comparison
     ├── answer_comparison.py               Replay frozen rankings with extractive answers
+    ├── teacher_plan_comparison.py         Evaluate the independent teacher-plan split
     ├── dashboard.py                       Saved-results Streamlit evaluation dashboard
-    ├── validate_dataset.py                Validate comparison labels and evidence links
+    ├── validate_dataset.py                Validate frozen and teacher-plan labels and evidence
     ├── test_grounding.py                  Numeric and evidence validation tests
     ├── test_retrieval.py                  Ranking, scoring and embedding cache tests
     ├── test_comparison.py                 Comparison metrics and reranker tests
+    ├── test_teacher_plan.py               Independent split and saved-report tests
     ├── test_dashboard.py                  Dashboard load and question-review smoke test
     └── results/
         ├── pilot.json                     Original pilot report
@@ -140,6 +144,7 @@ project/
         ├── heldout-*.json                 Held-out runs
         ├── retrieval-bge-ollama.json      Lexical, BGE-M3 and hybrid rankings
         ├── final-comparison.json          Fifty-question rankings and generated answers
+        ├── teacher-plan-fresh.json        Independent teacher-plan retrieval and answer results
         └── comparison-review.csv          Question-by-question answer review
 ```
 
@@ -152,6 +157,7 @@ project/
 | [heldout-questions.jsonl](evaluation/heldout-questions.jsonl) | [heldout-ocr-passages.jsonl](data/pilot/heldout-ocr-passages.jsonl) · 7 | 9 | 1 |
 | **Pooled evaluation** | **24 passages** | **26** | **2** |
 | [comparison-questions.jsonl](evaluation/comparison-questions.jsonl) | **Pooled 24 passages** | **40** | **10** |
+| [teacher-plan-questions.jsonl](evaluation/teacher-plan-questions.jsonl) | [teacher-plan-reviewed-passages.jsonl](data/pilot/teacher-plan-reviewed-passages.jsonl) · 16 | 17 | 3 |
 
 The demo searches the first two passage files together. When it retrieves a page 12 heading, it looks up the full description in [reviewed-page-12-passages.jsonl](data/pilot/reviewed-page-12-passages.jsonl) using `parent_passage_id`. Those eight descriptions provide context after retrieval and are excluded from the 24 searchable passages.
 
@@ -190,6 +196,8 @@ flowchart LR
 [rerank.py](src/rerank.py) installs and verifies the tokenizer and ONNX model under `data/processed/bge-reranker/`. [compare.py](evaluation/compare.py) runs the comparison. [test_comparison.py](evaluation/test_comparison.py) covers multi-passage metrics, shortlist ordering, citation completeness and abstention punctuation. See [setup and scoring](README.md#fifty-question-comparison).
 
 Save each new report under a distinct name in [evaluation/results/](evaluation/results/) to preserve the earlier runs.
+
+The independent teacher-plan split adds 16 passages and 20 questions (6 factual, 3 paraphrased, 6 numerical, 2 multi-evidence, 3 unsupported) from the Teacher Policy Action Plan 2024–2030, pages 6–11 and 53–55. [validate_dataset.py](evaluation/validate_dataset.py) checks it through `teacher_plan_dataset()` for schema, counts, exact excerpts, echo-free reference answers, and disjoint IDs/texts from the frozen split. [teacher_plan_comparison.py](evaluation/teacher_plan_comparison.py) writes [teacher-plan-fresh.json](evaluation/results/teacher-plan-fresh.json) with retrieval and answer metrics plus raw outputs; [test_teacher_plan.py](evaluation/test_teacher_plan.py) verifies the split and saved-report fingerprints without calling Ollama. The frozen files and earlier reports are not modified.
 
 ## Saved results dashboard
 
