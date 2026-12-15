@@ -26,10 +26,10 @@ def echoes_question(answer, question):
 
 
 KHMER_DIGITS = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
-NUMBER_RE = re.compile(r"[0-9]+(?:[\s,.\u00a0]*[0-9]+)*")
+NUMBER_RE = re.compile(r"[0-9]{1,3}(?:[ ,.\u00a0\u202f][0-9]{3})+(?![0-9])(?:[,.][0-9]+)?|[0-9]+(?:[,.][0-9]+)?")
 NUMERIC_CUES = ("ប៉ុន្មាន", "ចំនួន", "ភាគរយ")
 NUMERIC_RETRY = (
-    "The passages state a number that answers this question. Do not set answerable to false. "
+    "Check whether the cited passage directly states the requested quantity and unit. If not, set answerable to false. Otherwise, "
     "Answer with that number and cite the passage that states it."
 )
 UNSUPPORTED_RETRY = (
@@ -41,13 +41,24 @@ RANGE_RETRY = (
 )
 
 
+def numeric_tokens(text, percentages=False):
+    """Parse Khmer grouping and decimal separators without losing decimal places."""
+    text = unicodedata.normalize("NFC", text).translate(KHMER_DIGITS).replace("\u200b", "")
+    for match in NUMBER_RE.finditer(text):
+        if percentages and not re.match(r"\s*(?:ភាគរយ|%)", text[match.end():]):
+            continue
+        token = re.sub(r"\s", "", match.group())
+        # The corpus uses three-digit groups for thousands and shorter decimal fractions.
+        token = re.sub(r"[,.](?=[0-9]{3}(?:[,.]|$))", "", token)
+        yield token.replace(",", ".")
+
+
 def numbers(text):
-    text = unicodedata.normalize("NFC", text).translate(KHMER_DIGITS)
-    return {re.sub(r"\D", "", token) for token in NUMBER_RE.findall(text)}
+    return set(numeric_tokens(text))
 
 
 def asks_for_range(question):
-    return "ប៉ុន្មាន" in question and "ពី" in question and ("មក" in question or "ទៅ" in question)
+    return bool(re.search(r"ពី\s*ប៉ុន្មាន.*(?:មក|ទៅ|ដល់).*ប៉ុន្មាន", question))
 
 
 def asks_for_number(question):
@@ -202,61 +213,81 @@ def direct_headcount(question, passages):
     return matches[0] if len(matches) == 1 else None
 
 
+def numeric_issue(question, answer, citations):
+    texts = [source["text"] for source in citations]
+    values = numbers(answer)
+    if values - set().union(*(numbers(text) for text in texts)):
+        return UNSUPPORTED_RETRY
+    if not asks_for_number(question):
+        return None
+    if not values or "ប៉ុន្មាន" in answer:
+        return NUMERIC_RETRY
+    if "ភាគរយ" in question or "%" in question:
+        rates = list(numeric_tokens(answer, percentages=True))
+        if asks_for_range(question) and len(rates) < 2:
+            return RANGE_RETRY
+        if not rates or not any(
+            rates == source[i:i + len(rates)]
+            for text in texts
+            for source in [list(numeric_tokens(text, percentages=True))]
+            for i in range(len(source))
+        ):
+            return UNSUPPORTED_RETRY
+    elif asks_for_range(question) and len(values) < 2:
+        return RANGE_RETRY
+    return None
+
+
+def percentage_sentence(question, passages):
+    """Use a unique source sentence when the question names its subject verbatim."""
+    if "ប៉ុន្មានភាគរយ" not in question:
+        return None
+    prefix = normalize(question).removeprefix("តើ").split("ប៉ុន្មានភាគរយ")[0]
+    subject = prefix.split("បាន")[0]
+    if len(subject) < 10:
+        return None
+    matches = []
+    for passage in passages:
+        for sentence in re.findall(r"[^។\n]+។", passage["text"]):
+            if not normalize(sentence).startswith(subject) or not numbers(question) <= numbers(sentence):
+                continue
+            if len(list(numeric_tokens(sentence, percentages=True))) != (2 if asks_for_range(question) else 1):
+                continue
+            if not asks_for_range(question):
+                tail = normalize(question).split("ប៉ុន្មានភាគរយ")[-1]
+                if not tail or tail not in normalize(sentence):
+                    continue
+            elif any(word in question and word not in sentence for word in ("កើន", "ថយ")):
+                continue
+            matches.append((sentence.strip(), [passage]))
+    return matches[0] if len(matches) == 1 else None
+
+
 def generate(model, question, passages):
     passages = matching_money_passages(question, passages)
     if not passages:
         return ABSTAIN, []
-    direct = direct_headcount(question, passages)
-    if direct:
+    direct = direct_headcount(question, passages) or percentage_sentence(question, passages)
+    if direct and not numeric_issue(question, *direct):
         return direct
     evidence = {passage["passage_id"]: passage for passage in passages}
-    evidence_numbers = set().union(*(numbers(passage["text"]) for passage in passages))
-    result = ask_model(model, question, evidence)
-    parsed = parse_result(result, evidence, question) if result is not None else None
-    if parsed is None:
-        if asks_for_number(question) and evidence_numbers:
-            result = ask_model(model, question, evidence, NUMERIC_RETRY)
-            parsed = parse_result(result, evidence, question) if result is not None else None
-        if parsed is None:
-            fallback = (
-                extract_answer(model, question, passages)
-                if asks_for_number(question) and evidence_numbers else None
-            )
-            if fallback:
-                return fallback
-            return ABSTAIN, []
-        answer, citations = parsed
-    else:
-        answer, citations = parsed
-        answer_numbers = numbers(answer)
-        unsupported = answer_numbers - evidence_numbers
-        incomplete_range = asks_for_range(question) and len(answer_numbers) < 2
-        if unsupported or incomplete_range:
-            instruction = UNSUPPORTED_RETRY if unsupported else RANGE_RETRY
-            result = ask_model(model, question, evidence, instruction)
-            parsed = parse_result(result, evidence, question) if result is not None else None
-            if parsed is None:
-                fallback = (
-                    extract_answer(model, question, passages)
-                    if asks_for_number(question) and evidence_numbers else None
-                )
-                if fallback:
-                    return fallback
-                return ABSTAIN, []
-            answer, citations = parsed
-    answer_numbers = numbers(answer)
-    if (
-        answer_numbers - evidence_numbers
-        or (asks_for_range(question) and len(answer_numbers) < 2)
-    ):
-        fallback = (
-            extract_answer(model, question, passages)
-            if asks_for_number(question) and evidence_numbers else None
-        )
-        if fallback:
+    numeric = asks_for_number(question) and any(numbers(p["text"]) for p in passages)
+    instruction = ""
+    for _ in range(2):
+        parsed = parse_result(ask_model(model, question, evidence, instruction), evidence, question)
+        if parsed:
+            instruction = numeric_issue(question, *parsed)
+            if not instruction:
+                return parsed
+        elif numeric:
+            instruction = NUMERIC_RETRY
+        else:
+            break
+    if numeric:
+        fallback = extract_answer(model, question, passages)
+        if fallback and not numeric_issue(question, *fallback):
             return fallback
-        return ABSTAIN, []
-    return answer, citations
+    return ABSTAIN, []
 
 
 def main():

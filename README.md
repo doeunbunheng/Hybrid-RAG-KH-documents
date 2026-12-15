@@ -359,6 +359,19 @@ Before calling Qwen, the system can copy a unique matching headcount sentence, p
 
 The new answer to `heldout-006` gives the same allowance of ៨ សែនរៀល in a longer sentence, so the exact match count dropped by one. These questions now serve as regression tests because they informed the changes. Run `python evaluation/test_grounding.py -v` for offline checks.
 
+#### Numeric answer validation
+
+The validator checks numbers against cited passages, preserves decimals, and checks percentage endpoints in source order. A year cannot substitute for a percentage. When the subject and requested percentages match a unique source sentence, the system can quote it with its school years. The parser treats groups of three digits after a separator as thousands, so three-place decimals can be ambiguous.
+
+For answerable numeric questions, `reference_numbers_present_count` counts answers containing every distinct reference number. The same check was applied to the saved grounding runs for comparison.
+
+| Dataset | Previous coverage | New coverage | Expected citation | Correct abstention |
+|---|---:|---:|---:|---:|
+| [Combined pilot](evaluation/results/combined-numeric-v2-top1.json) | 10/11 | 11/11 | 17/17 | 1/1 |
+| [Held-out regression set](evaluation/results/heldout-numeric-v2-top1.json) | 8/9 | 8/9 | 9/9 | 1/1 |
+
+The answer for `ocr-007` now includes both school years. The answer for `heldout-003` gives the count and lists all five standards but omits the numbered list labels. The metric counts those labels and does not penalize extra numbers. Review units, context, and factual accuracy separately.
+
 To test the current code with Ollama running and `qwen2.5:3b` installed, save the new output separately to preserve the baseline.
 
 ```powershell

@@ -38,6 +38,33 @@ class GroundingTests(unittest.TestCase):
         )]
         self.assertEqual(answer.matching_money_passages(question, rows), rows[2:])
 
+    def test_decimal_and_grouping(self):
+        self.assertEqual(answer.numbers("៧,៩ និង ៧៩"), {"7.9", "79"})
+        self.assertEqual(answer.numbers("១៤ ០០០ និង 1,441"), {"14000", "1441"})
+        self.assertEqual(answer.numbers("៣១,៨៦%"), {"31.86"})
+
+    def test_percentage_sentence_preserves_years(self):
+        question = "តើអត្រាគង់វង្សបានកើនឡើងពីប៉ុន្មានភាគរយ ទៅប៉ុន្មានភាគរយ?"
+        text = "អត្រាគង់វង្សកើនឡើងពី ១០ ភាគរយ នៅឆ្នាំ២០២០ ដល់ ២០ ភាគរយ នៅឆ្នាំ២០២១។"
+        rows = [{"text": text}]
+        self.assertEqual(answer.percentage_sentence(question, rows), (text, rows))
+
+    def test_percentage_order_and_years(self):
+        question = "តើអត្រាកើនពីប៉ុន្មានភាគរយ ដល់ប៉ុន្មានភាគរយ?"
+        sources = [{"text": "ឆ្នាំ២០២០ មាន ១០ ភាគរយ ដល់ ២០ ភាគរយ។"}]
+        self.assertIsNone(answer.numeric_issue(question, "១០% ដល់ ២០%", sources))
+        for bad in ("ឆ្នាំ២០២០ មាន ១០%", "២០% ដល់ ១០%", "១០% ដល់ ២០២០%"):
+            self.assertTrue(answer.numeric_issue(question, bad, sources))
+
+    @patch("answer.extract_answer", return_value=None)
+    @patch("answer.ask_model")
+    def test_uncited_number_rejected_on_both_attempts(self, model, extract):
+        rows = [{"passage_id": "a", "text": "មាន ៥ នាក់។"},
+                {"passage_id": "b", "text": "មាន ៨ នាក់។"}]
+        model.return_value = {"answerable": True, "answer": "មាន ៨ នាក់។", "citations": ["a"]}
+        self.assertEqual(answer.generate("offline", "តើមានប៉ុន្មាននាក់?", rows), (answer.ABSTAIN, []))
+        self.assertEqual(model.call_count, 2)
+
     def test_ambiguous_and_unrelated_counts(self):
         question = "តើសិស្សានុសិស្សប៉ុន្មាននាក់បានចូលរួមប្រឡង?"
         rows = [{"text": f"សិស្សានុសិស្ស {n} នាក់ បានចូលរួមប្រឡង។"} for n in (20, 30)]

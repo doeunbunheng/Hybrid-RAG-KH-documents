@@ -1,0 +1,237 @@
+{
+  "backend": "lexical",
+  "model": "qwen2.5:3b",
+  "passage_count": 7,
+  "top_k": 1,
+  "metrics": {
+    "numeric_questions": 9,
+    "reference_numbers_present_count": 8,
+    "answerable_questions": 9,
+    "unanswerable_questions": 1,
+    "hit_at_1_count": 9,
+    "mrr": 1.0,
+    "exact_answer_match_count": 0,
+    "cited_reference_evidence_count": 9,
+    "correct_abstention_count": 1
+  },
+  "questions": [
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-001",
+      "question": "តើសិស្សានុសិស្ស និងលោកគ្រូអ្នកគ្រូប៉ុន្មាននាក់ បានចូលរួមក្នុងវគ្គបណ្តុះបណ្តាលស្តីពីសុវត្ថិភាពសាលារៀន និងការត្រៀមរៀបចំសម្រាប់គ្រោះមហន្តរាយ?",
+      "answerable": true,
+      "reference_answer": "ជាង ១៤ ០០០ នាក់។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 44,
+      "supporting_excerpt": "សិស្សានុសិស្ស និងលោកគ្រូអ្នកគ្រូជាង ១៤ ០០០ នាក់ បានចូលរួមក្នុងវគ្គបណ្តុះបណ្តាលនេះ",
+      "passage_id": "education-strategic-plan-p44-safety-training",
+      "evidence_rank": 1,
+      "generated_answer": "សិស្សានុសិស្ស និងលោកគ្រូអ្នកគ្រូជាង ១៤ ០០០ នាក់ បានចូលរួមក្នុងវគ្គបណ្តុះបណ្តាលនេះ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-002",
+      "question": "តើក្រសួងអប់រំ យុវជន និងកីឡា បានកំណត់អាទិភាពចំនួនប៉ុន្មាន ដើម្បីសម្រេចការប្តេជ្ញាចិត្តនេះ?",
+      "answerable": true,
+      "reference_answer": "៨ អាទិភាព។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 46,
+      "supporting_excerpt": "ក្រសួងអប់រំ យុវជន និងកីឡា បានកំណត់អាទិភាពចំនួន៨",
+      "passage_id": "education-strategic-plan-p46-priorities",
+      "evidence_rank": 1,
+      "generated_answer": "ដើម្បីសម្រេចបានការប្តេជ្ញាចិត្តនេះ ក្រសួងអប់រំ យុវជន និងកីឡា បានកំណត់អាទិភាពចំនួន៨។ អាទិភាពទីមួយផ្តោតលើបរិបទក្រោយកូវីដ-១៩ ការបើកសាលារៀនឡើងវិញដោយសុវត្ថិភាព និងធានាការស្តារការសិក្សាឡើងវិញ និងការបន្តការសិក្សា និងអាទិភាពផ្សេងទៀតស្របតាមយុទ្ធសាស្ត្របញ្ចកោណ និងរបៀបវារៈកំណែទម្រង់ឆ្នាំ២០២៣-២០២៨។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p46-priorities"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "heldout-003",
+      "question": "តើស្តង់ដាសាលារៀនគំរូមានប៉ុន្មាន ហើយរួមមានអ្វីខ្លះ?",
+      "answerable": true,
+      "reference_answer": "៥ គឺ (១) លទ្ធផលសិក្សារបស់សិស្ស (២) ការបង្រៀននិងរៀន (៣) ការចូលរួមរបស់សហគមន៍ (៤) ដំណើរប្រតិបត្តិការនិងរដ្ឋបាលសាលារៀន និង (៥) គណនេយ្យភាពរបស់សាលារៀន។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 49,
+      "supporting_excerpt": "ស្តង់ដាសាលារៀនគំរូមាន ៥",
+      "passage_id": "education-strategic-plan-p49-model-school-standards",
+      "evidence_rank": 1,
+      "generated_answer": "ស្តង់ដាសាលារៀនគំរូមាន ៥ រួមមាន៖ លទ្ធផលសិក្សារបស់សិស្ស, ការបង្រៀននិងរៀន, ការចូលរួមរបស់សហគមន៍, ដំណើរប្រតិបត្តិការនិងរដ្ឋបាលសាលារៀន, គណនេយ្យភាពរបស់សាលារៀន។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-004",
+      "question": "តើបណ្តាញសាកលវិទ្យាល័យសាយប័រ មានគ្រឹះស្ថានឧត្តមសិក្សារដ្ឋ និងឯកជនចំនួនប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "គ្រឹះស្ថានឧត្តមសិក្សារដ្ឋ ៦ និងឯកជន ២។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 58,
+      "supporting_excerpt": "ដែលមានគ្រឹះស្ថានឧត្តមសិក្សារដ្ឋចំនួន ៦ និងគ្រឹះស្ថានឧត្តមសិក្សាឯកជនចំនួន ២",
+      "passage_id": "education-strategic-plan-p58-cyber-university-network",
+      "evidence_rank": 1,
+      "generated_answer": "បណ្តាញសាកលវិទ្យាល័យសាយប័រមានគ្រឹះស្ថានឧត្តមសិក្សារដ្ឋ ៦ និងគ្រឹះស្ថានឧត្តមសិក្សាឯកជន ២ ទាំងនៅក្នុងរាជធានីភ្នំពេញ និងនៅតាមបណ្តាខេត្តចូលរួម។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-005",
+      "question": "តើក្រសួងនឹងបន្តវិនិយោគលើវិទ្យាល័យអប់រំពិសេសចំនួនប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "៦ វិទ្យាល័យ។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 58,
+      "supporting_excerpt": "បន្តវិនិយោគលើវិទ្យាល័យអប់រំពិសេសចំនួន ៦",
+      "passage_id": "education-strategic-plan-p58-inclusive-education",
+      "evidence_rank": 1,
+      "generated_answer": "ក្រសួងនឹងបន្តវិនិយោគលើវិទ្យាល័យអប់រំពិសេសចំនួន ៦ ដែលត្រូវបានផ្តល់សេវាអប់រំពិសេសប្រកបដោយគុណភាព ដែលមានការអនុវត្តកម្មវិធីអប់រំដល់កុមារមានពិការភាពនៅទូទាំងប្រទេស។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-006",
+      "question": "តើប្រាក់ឧបត្ថម្ភពិសេសលើបៀវត្សគ្រូបង្រៀនមានចំនួនប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "៨ សែនរៀល។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 58,
+      "supporting_excerpt": "ប្រាក់ឧបត្ថម្ភពិសេសចំនួន ៨ សែនរៀល លើបៀវត្សគ្រូបង្រៀន",
+      "passage_id": "education-strategic-plan-p58-inclusive-education",
+      "evidence_rank": 1,
+      "generated_answer": "ប្រាក់ឧបត្ថម្ភពិសេសមានចំនួន ៨ សែនរៀល លើបៀវត្សគ្រូបង្រៀន។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-007",
+      "question": "តើគំរូស្ពានចម្លងភាសាជនជាតិភាគតិច ត្រូវបានប្រើដើម្បីឱ្យសិស្សអាចរៀនជាភាសាជាតិទាំងស្រុងនៅថ្នាក់ទីប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "ថ្នាក់ទី៤។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 59,
+      "supporting_excerpt": "ដើម្បីឱ្យពួកគេអាចរៀនជាភាសាជាតិទាំងស្រុង នៅថ្នាក់ទី៤",
+      "passage_id": "education-strategic-plan-p59-ethnic-education",
+      "evidence_rank": 1,
+      "generated_answer": "១) ការប្រើប្រាស់គំរូស្ពានចម្លង៖ ពីភាសាជនជាតិភាគតិច ដើម្បីឱ្យពួកគេអាចរៀនជាភាសាជាតិទាំងស្រុង នៅថ្នាក់ទី៤។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-008",
+      "question": "តើគ្រូជនជាតិដើមភាគតិចចំនួនប៉ុន្មាននាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ?",
+      "answerable": true,
+      "reference_answer": "៥០ នាក់។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 59,
+      "supporting_excerpt": "បញ្ចូលគ្រូជនជាតិដើមភាគតិចចំនួន ៥០នាក់ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ",
+      "passage_id": "education-strategic-plan-p59-ethnic-education",
+      "evidence_rank": 1,
+      "generated_answer": "តើគ្រូជនជាតិដើមភាគតិចចំនួន៥០នាក់ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "heldout-009",
+      "question": "តើគ្រឹះស្ថានសិក្សារដ្ឋប៉ុន្មានភាគរយ ដែលមានបង្គន់អនាម័យ?",
+      "answerable": true,
+      "reference_answer": "១០០ ភាគរយ។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 60,
+      "supporting_excerpt": "គ្រឹះស្ថានសិក្សារដ្ឋ ១០០ ភាគរយ មានបង្គន់អនាម័យ",
+      "passage_id": "education-strategic-plan-p60-school-sanitation",
+      "evidence_rank": 1,
+      "generated_answer": "គ្រឹះស្ថានសិក្សារដ្ឋ ១០០ ភាគរយ មានបង្គន់អនាម័យ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p60-school-sanitation"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p60-school-sanitation"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "heldout-010",
+      "question": "តើថវិកាជាតិសម្រាប់វិស័យអប់រំក្នុងឆ្នាំ២០២៥ មានចំនួនប៉ុន្មានដុល្លារ?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    }
+  ]
+}
