@@ -6,7 +6,7 @@ import re
 import unicodedata
 from urllib.request import Request, urlopen
 
-from retrieve import ROOT, rank, read_jsonl
+from retrieve import BACKENDS, ROOT, rank, read_jsonl
 
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
@@ -295,7 +295,7 @@ def main():
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("--question", help="Answer one Khmer question.")
     inputs.add_argument("--pilot", action="store_true", help="Run all five pilot questions.")
-    parser.add_argument("--backend", choices=("bge", "lexical"), default="lexical")
+    parser.add_argument("--backend", choices=BACKENDS, default="lexical")
     parser.add_argument("--model", default="qwen2.5:3b")
     args = parser.parse_args()
     question = args.question

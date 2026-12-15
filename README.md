@@ -4,7 +4,21 @@ Group 01 · Advanced Programming for Data Science
 
 The project answers Khmer questions about Cambodian education policies and strategic plans. Each answer should cite the document and PDF page that support it. When the retrieved passages provide insufficient evidence, the system should say so in Khmer.
 
-See the [project proposal](Group01_proposal.pdf) for the full scope. The [source list](data/sources.json) and [dataset builder](src/prepare.py) are already in the project. Steps 4–8 describe the implementation work that follows dataset preparation.
+See the [project proposal](Group01_proposal.pdf) for the full scope. The repository includes reviewed Khmer passages and questions, so you can try the demo without downloading PDFs or running OCR.
+
+## Quick start
+
+1. [Set up Python](#1-set-up-python) and start Ollama.
+2. From the project root in PowerShell, download the answer and embedding models once, then launch the demo.
+
+   ```powershell
+   ollama pull qwen2.5:3b
+   ollama pull bge-m3
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+   ```
+
+3. Try **តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?** with **Lexical** selected. Open the citation and check that it points to PDF page 12.
+4. Select **BGE-M3** or **Hybrid** in the sidebar and submit the same question again. Compare the cited passages. For results across all labeled questions, see the [retrieval comparison](#local-bge-m3-retrieval).
 
 ## Current progress
 
@@ -15,9 +29,9 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The [source
 | Khmer OCR | Tested PDF page 12 against four verified headings. Automatic full-page OCR matched three exactly and dropped reforms 6–8. The single-block layout recovered all three with minor errors, and it also completed truncated prose on pages 7, 11, and 13. A 50-page block-layout sample (PDF pages 1–50) produced 50 records with mean confidence 76.1; page 6 is blank, page 1 is the cover, and table/chart pages remain noisy. The output still needs review before indexing. See the [Khmer OCR check](#khmer-ocr-check) for commands and output paths. |
 | Pilot dataset | Transcribed four headings from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. All eight full page-12 descriptions (reforms 5–12) were also transcribed and checked against the page image for the demo. |
 | Reviewed OCR batch | Added eight checked excerpts from pages 18, 20, 31, 40, and 42, bringing the reviewed OCR set to 13 passages and 13 questions. Lexical retrieval ranked the reference evidence first for all 13 (Hit@1 13/13, MRR 1.000). |
-| Retrieval | Implemented BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 of 4/4 and MRR of 1.000), and for all 13 reviewed OCR questions (Hit@1 of 13/13). BGE-M3 still needs a run with its model weights available. |
+| Retrieval | [Local BGE-M3, lexical, and hybrid retrieval](#local-bge-m3-retrieval) all ranked the labeled passage first on each original set. Across the pooled corpus, lexical search and hybrid fusion scored 26/26; BGE-M3 scored 25/26 at rank one. |
 | Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. Numeric answers are checked against the passages; mismatches trigger one targeted retry, then an exact-sentence extractive fallback. The latest 18-question run over 17 passages ranked and cited the reference evidence for all 17 answerable questions, with 1/1 correct abstention and 0/17 exact wording matches. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so fluency review is still required. |
-| Demo | Implemented `app.py` with a Khmer question form, one-passage lexical retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
+| Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 
 The demo uses the reviewed pilot from selected pages 7–42. A separate [held-out evaluation](#held-out-evaluation) covers six pages beyond page 42. After two grounding fixes, the system cited the expected passage for all nine answerable questions and declined the unsupported question.
 
@@ -29,7 +43,7 @@ The demo uses the reviewed pilot from selected pages 7–42. A separate [held-ou
 4. **Sampled more OCR pages.** Ran `src/ocr.py` on PDF pages 7, 11, 13, and 25, saving page images, raw Khmer text, and an unreviewed JSONL report in `data/processed/ocr-review/`.
 5. **Reviewed OCR excerpts.** Corrected three excerpts from pages 11 and 13 and saved them in `data/pilot/reviewed-ocr-passages.jsonl` for retrieval and evaluation.
 6. **Built the pilot corpus.** Transcribed four concise headings from page 12 into `data/pilot/passages.jsonl` and wrote five pilot questions with reference answers, PDF pages, and supporting excerpts in `evaluation/questions.jsonl`.
-7. **Implemented retrieval.** Added BGE-M3 and a character-trigram baseline in `src/retrieve.py`. The lexical baseline ranked the correct evidence first for all four answerable pilot questions (Hit@1 4/4, MRR 1.000). BGE-M3 remains pending because its weights are not fully downloaded.
+7. **Implemented retrieval.** Tested BGE-M3 via Ollama and character trigrams on the same questions and passages. See the [retrieval report](evaluation/results/retrieval-bge-ollama.json).
 8. **Implemented answer generation.** Added `src/answer.py` with local Qwen via Ollama. The first five-question run produced two correct answers, two wrong answers with correct citations, and one correct abstention.
 9. **Built the demo.** Added `app.py` with a Khmer question form, lexical retrieval, Qwen generation, expandable citations with PDF links, and a Khmer insufficient-evidence message.
 10. **Ran the combined pilot.** Combined seven reviewed passages and eight questions. Lexical retrieval ranked the reference evidence first for all seven answerable questions. The one-passage run was better than the three-passage run, but the model still returned fragments or repeated the question.
@@ -68,25 +82,31 @@ project/
 │   ├── pilot/
 │   │   ├── passages.jsonl                   # Four manually transcribed headings
 │   │   ├── reviewed-ocr-passages.jsonl      # 13 reviewed excerpts from pages 7–42
+│   │   ├── heldout-ocr-passages.jsonl       # Seven excerpts from pages 44–60
 │   │   └── reviewed-page-12-passages.jsonl  # Eight full page-12 reform descriptions
 │   └── processed/
+│       ├── bge-m3/                         # Local embedding cache, excluded from Git
 │       ├── education-strategic-plan.jsonl   # Generated pilot passages
 │       ├── ocr-review-block/                # Five-page block OCR sample
 │       ├── ocr-review-block-50/             # Fifty-page block OCR sample
 │       └── passages.jsonl                  # Generated passages from all sources
 ├── src/
 │   ├── prepare.py                          # Extract passages and record PDF pages
-│   ├── retrieve.py                         # Embed, search, fuse, and rerank passages
+│   ├── retrieve.py                         # Rank by character trigrams, BGE-M3 vectors, or hybrid fusion
 │   └── answer.py                           # Generate Khmer answers and resolve citations
 ├── evaluation/
 │   ├── questions.jsonl                     # Pilot questions, reference answers, and evidence
 │   ├── ocr-questions.jsonl                 # 13 questions for the reviewed OCR passages
+│   ├── heldout-questions.jsonl             # Nine answerable questions and one unsupported case
+│   ├── retrieval.py                        # Compare retrieval without generating answers
+│   ├── test_retrieval.py                   # Ranking, scoring and vector cache tests
+│   ├── test_grounding.py                   # Numeric evidence and abstention tests
 │   ├── run.py                              # Compare retrieval and answer configurations
 │   └── results/                             # Metrics and reviewed answers
 └── app.py                                  # Streamlit demo
 ```
 
-The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runner writes to `evaluation/results/`. The full comparison and the hybrid retrieval stack are still planned.
+The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runner writes to `evaluation/results/`. The local lexical, BGE-M3, and hybrid comparison is in place; the Milvus/PostgreSQL production retrieval stack remains planned.
 
 ## Inputs and outputs
 
@@ -242,6 +262,38 @@ Start with [the five pilot questions](evaluation/questions.jsonl). The four answ
 
 ## 5. Build vector search and generate the first answer
 
+### Local BGE-M3 retrieval
+
+With Ollama running, install the embedding model once. From the project root, run the pilot and compare lexical, BGE-M3, and hybrid retrieval without invoking Qwen.
+
+```powershell
+ollama pull bge-m3
+.\.venv\Scripts\python.exe src/retrieve.py --backend bge-ollama --top-k 1
+.\.venv\Scripts\python.exe src/retrieve.py --backend hybrid --top-k 1
+.\.venv\Scripts\python.exe evaluation/retrieval.py
+.\.venv\Scripts\python.exe -m unittest discover -s evaluation
+```
+
+In the Streamlit sidebar, choose **Lexical**, **BGE-M3**, or **Hybrid** under **Retrieval method**. Lexical search remains the default. All options use the same 17 demo passages, page 12 expansion and Qwen answer model. Switching methods clears the previous answer. The command-line answer and evaluation scripts also accept `--backend bge-ollama` and `--backend hybrid`.
+
+The local backend normalizes 1,024-dimensional embeddings and ranks by cosine similarity. It caches passage vectors in `data/processed/bge-m3/`, keyed by the installed model digest and ordered passage texts. Changing either creates a new matrix. Each query is embedded at request time.
+
+Hybrid retrieval combines the lexical and BGE-M3 rankings. For each query, each ranking's scores are min-max normalized over the candidate passages, averaged with equal weight, and sorted. Lexical order breaks a fused tie. The hybrid backend uses the Ollama embedding model.
+
+The comparison uses the original combined and held-out candidate sets and a pooled set of 24 passages. Each answerable question has one labeled evidence target. A match requires the correct document, page and excerpt. With one target, Recall@5 equals Hit@5. The two unsupported questions are excluded because abstention requires answer generation. Scores on these regression questions do not estimate performance on unseen documents.
+
+| Method on 24 passages | Hit@1 | Hit@5 | MRR | nDCG@5 |
+|---|---:|---:|---:|---:|
+| Character trigrams | 26/26 | 26/26 | 1.000 | 1.000 |
+| BGE-M3 via Ollama (`790764642607`) | 25/26 | 26/26 | 0.981 | 0.986 |
+| Hybrid (lexical + BGE-M3) | 26/26 | 26/26 | 1.000 | 1.000 |
+
+All three methods scored 17/17 and 9/9 at rank one when the sets were searched separately. In the pooled [run](evaluation/results/retrieval-bge-ollama.json), BGE-M3 ranked the page 11 reform passage above the page 59 evidence for `heldout-008`; hybrid restored page 59 to rank one. These passages are genuinely ambiguous: page 11 says 20 ethnic teachers were included in the state framework, while page 59 says 50. The question does not specify the period or program, so the single target should be clarified in a future version rather than fitted to this held-out run. The demo still defaults to lexical search.
+
+### Hugging Face alternative
+
+The separate `bge` backend uses Sentence Transformers and its own model cache. Installing the Ollama model does not populate this cache. The reported vector scores use `bge-ollama`.
+
 `src/retrieve.py` runs the pilot retrieval check and reports Hit@1 and MRR for the answerable questions. With your Python environment set up, run:
 
 ```powershell
@@ -273,6 +325,8 @@ The cause was the combination of a short-answer prompt, heading-only context, an
 The combined eight-question run after the fix produced a complete sentence or a correct abstention for every question. Retrieval ranked the reference evidence first for all seven answerable questions (Hit@1 7/7), all seven answers cited the reference evidence, and the out-of-scope question was declined. Exact wording match was 0/7 because the answers are now complete sentences rather than reference fragments; a manual spot-check found the reference fact or entity in all seven answerable answers, although some answers were longer or less fluent than the reference. See [the expanded page-12 report](evaluation/results/combined-pilot-expanded-top1.json).
 
 ## 6. Add hybrid retrieval
+
+The local demo already fuses lexical and BGE-M3 scores in `src/retrieve.py` and selects **Hybrid** in the sidebar. The production version will:
 
 1. Store the vectors and passage IDs in Milvus.
 2. Apply the same Khmer word segmentation to passages and queries. Index the segmented text in PostgreSQL and return ranked passage IDs from keyword search.
@@ -386,8 +440,10 @@ To test the current code with Ollama running and `qwen2.5:3b` installed, save th
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The page takes a Khmer question, retrieves from the 17 reviewed pilot passages with the character-trigram backend, expands a retrieved page-12 heading to its full reviewed description, and asks Qwen for a cited Khmer answer. It supplies one passage to the model (`TOP_K = 1`) because the combined pilot scored higher with one passage than with three. The prompt requires one complete Khmer sentence or the Khmer insufficient-evidence message. Each answer lists the cited passages in expanders with the passage text, PDF page, and source link. Out-of-scope questions receive the Khmer insufficient-evidence message. Numeric answers are validated against the cited passage, with a targeted retry and an exact-sentence fallback; spot-check fluency before presenting.
+The demo searches 17 reviewed pilot passages using the selected retrieval method. It takes the top result (`TOP_K = 1`) and expands a page 12 heading to its reviewed description when available. The earlier combined pilot performed better with one passage than with three.
+
+For some numeric questions the system can quote a matching sentence directly. Otherwise it asks Qwen for a Khmer answer and checks the cited evidence. Open the citation to inspect the passage, PDF page and source link. Review factual accuracy and fluency separately from retrieval scores.
 
 The demo was smoke-tested after the batch: `app.py` loads 17 passages, the five sidebar examples route to PDF pages 12, 13, 13, 18, and 42, and the Python compile check passes.
 
-**Next milestone** Add fresh questions, including more unsupported cases. Compare lexical, vector, and hybrid retrieval on the same corpus and questions.
+**Next milestone** Add fresh questions, including more unsupported cases. Add the Milvus/PostgreSQL production indexes and BGE reranker, then compare reranked hybrid retrieval on the same corpus and questions.
