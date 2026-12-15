@@ -50,9 +50,13 @@ def expand(passage):
     return load_expansions().get(passage["passage_id"], passage)
 
 
-def ask(question):
+def clear_answer():
+    st.session_state.pop("result", None)
+
+
+def ask(question, backend="lexical"):
     passages = load_passages()
-    results = rank(passages, [question], "lexical")[0]
+    results = rank(passages, [question], backend)[0]
     retrieved = [expand(passage) for passage, _ in results[:TOP_K]]
     answer, sources = generate(MODEL, question, retrieved)
     return {
@@ -74,7 +78,16 @@ with st.sidebar:
     st.subheader("Demo details")
     st.markdown(f"**Corpus:** {len(passages)} reviewed passages")
     st.markdown("**Page-12 context:** full reviewed descriptions")
-    st.markdown("**Retrieval:** character trigrams")
+    method = st.segmented_control(
+        "Retrieval method", ["Lexical", "BGE-M3", "Hybrid"], default="Lexical", required=True,
+        key="retrieval", on_change=clear_answer,
+    )
+    backend = {"Lexical": "lexical", "BGE-M3": "bge-ollama", "Hybrid": "hybrid"}[method]
+    st.caption({
+        "Lexical": "Character trigram search",
+        "BGE-M3": "Local vector search via Ollama",
+        "Hybrid": "Lexical + BGE-M3 score fusion",
+    }[method])
     st.markdown(f"**Passages supplied to the model:** {TOP_K}")
     st.markdown(f"**Answer model:** `{MODEL}` via Ollama")
     st.caption("Scope: Education Strategic Plan 2024–2028, selected PDF pages 7–42.")
@@ -103,7 +116,7 @@ if submitted:
     else:
         with st.spinner("Generating answer…"):
             try:
-                st.session_state.result = ask(question.strip())
+                st.session_state.result = ask(question.strip(), backend)
             except (ImportError, OSError, ValueError, KeyError) as error:
                 st.session_state.result = None
                 st.error(

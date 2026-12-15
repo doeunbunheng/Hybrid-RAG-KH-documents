@@ -5,12 +5,13 @@ import json
 import sys
 import unicodedata
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from answer import ABSTAIN, generate
-from retrieve import evidence_rank, rank, read_jsonl
+from answer import ABSTAIN, generate, asks_for_number, numbers
+from retrieve import BACKENDS, evidence_rank, rank, read_jsonl
 
 
 def normalize(text):
@@ -19,7 +20,7 @@ def normalize(text):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=("lexical", "bge"), default="lexical")
+    parser.add_argument("--backend", choices=BACKENDS, default="lexical")
     parser.add_argument("--model", default="qwen2.5:3b")
     parser.add_argument("--output", type=Path, default=ROOT / "evaluation/results/pilot.json")
     parser.add_argument("--passages", type=Path, nargs="+", help="Reviewed passage JSONL files.")
@@ -44,7 +45,7 @@ def main():
         parser.error("Passage IDs must be unique across input files.")
     if len({row["question_id"] for row in questions}) != len(questions):
         parser.error("Question IDs must be unique across input files.")
-    records = []
+    records: list[dict[str, Any]] = []
     try:
         rankings = rank(passages, [item["question"] for item in questions], args.backend)
         for item, results in zip(questions, rankings):
@@ -54,7 +55,9 @@ def main():
             ]
             answer, citations = generate(args.model, item["question"], retrieved)
             answerable = item["answerable"]
+            expected = numbers(item["reference_answer"]) if answerable and asks_for_number(item["question"]) else set()
             records.append({
+                "reference_numbers_present": expected <= numbers(answer) if expected else None,
                 **item,
                 "evidence_rank": evidence_rank(item, results) if answerable else None,
                 "generated_answer": answer,
@@ -75,7 +78,10 @@ def main():
 
     supported = [row for row in records if row["answerable"]]
     unsupported = [row for row in records if not row["answerable"]]
+    numeric = [row for row in supported if row["reference_numbers_present"] is not None]
     metrics = {
+        "numeric_questions": len(numeric),
+        "reference_numbers_present_count": sum(row["reference_numbers_present"] for row in numeric),
         "answerable_questions": len(supported),
         "unanswerable_questions": len(unsupported),
         "hit_at_1_count": sum(row["evidence_rank"] == 1 for row in supported),
