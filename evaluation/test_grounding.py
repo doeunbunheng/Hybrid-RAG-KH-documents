@@ -10,6 +10,33 @@ import answer
 
 
 class GroundingTests(unittest.TestCase):
+    def test_units_location_and_grade(self):
+        self.assertFalse(answer.compatible("តើវគ្គមានប៉ុន្មានថ្ងៃ?", "មាន ៣០ នាក់។"))
+        self.assertTrue(answer.compatible("តើវគ្គមានប៉ុន្មានថ្ងៃ?", "មាន ៣ ថ្ងៃ។"))
+        self.assertTrue(answer.compatible("តើមានខេត្តចំនួនប៉ុន្មាន?", "ខេត្តចំនួន ៦។"))
+        self.assertFalse(answer.compatible("តើខេត្តកំពតមានប៉ុន្មានភាគរយ?", "ទូទាំងប្រទេស ៨ ភាគរយ។"))
+        self.assertFalse(answer.compatible("គណិតវិទ្យាថ្នាក់ទី២", "អំណានថ្នាក់ទី២។"))
+
+    @patch("answer.choose_sentence", return_value=0)
+    def test_comparison_requires_both_headings(self, choose):
+        question = "តើកំណែទម្រង់ទី១ និងទី២ ខុសគ្នាដូចម្តេច?"
+        rows = [{"passage_id": str(i), "text": f"កំណែទម្រង់ទី{i}៖ ការអប់រំ"} for i in (10, 2, 1)]
+        self.assertEqual(answer.generate("offline", question, rows[:2]), (answer.ABSTAIN, []))
+        choose.assert_not_called()
+        context = answer.demo_context(question, [(p, 1) for p in rows], 2)
+        text, sources = answer.generate("offline", question, context)
+        self.assertEqual(sources, [rows[2], rows[1]])
+        self.assertEqual(text, f"[1] {rows[2]['text']}\n\n[2] {rows[1]['text']}")
+
+    @patch("answer.urlopen")
+    def test_selector_rejects_invalid_indices(self, request):
+        import io
+        import json
+        for value in (0, -1, 2, True, "1", None):
+            payload = {"response": json.dumps({"sentence": value})}
+            request.return_value = io.BytesIO(json.dumps(payload).encode())
+            self.assertIsNone(answer.choose_sentence("offline", "q", ["a"]))
+
     @classmethod
     def setUpClass(cls):
         cls.questions = {
@@ -62,7 +89,7 @@ class GroundingTests(unittest.TestCase):
         rows = [{"passage_id": "a", "text": "មាន ៥ នាក់។"},
                 {"passage_id": "b", "text": "មាន ៨ នាក់។"}]
         model.return_value = {"answerable": True, "answer": "មាន ៨ នាក់។", "citations": ["a"]}
-        self.assertEqual(answer.generate("offline", "តើមានប៉ុន្មាននាក់?", rows), (answer.ABSTAIN, []))
+        self.assertEqual(answer.generate_baseline("offline", "តើមានប៉ុន្មាននាក់?", rows), (answer.ABSTAIN, []))
         self.assertEqual(model.call_count, 2)
 
     def test_ambiguous_and_unrelated_counts(self):

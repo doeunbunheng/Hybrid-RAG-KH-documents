@@ -9,7 +9,7 @@ from statistics import mean
 from time import perf_counter
 
 from validate_dataset import HERE, dataset, key
-from answer import ABSTAIN, ask_text, generate, numbers
+from answer import ABSTAIN, ask_text, generate_baseline, numbers
 from retrieve import rank
 
 MODEL = "qwen2.5:3b"
@@ -85,7 +85,7 @@ def rescore(report, passages, questions):
 def run_answer(q, context):
     start = perf_counter()
     if context:
-        answer, sources = generate(MODEL, q, context)
+        answer, sources = generate_baseline(MODEL, q, context)
     else:
         answer = ask_text(MODEL, "Answer in one Khmer sentence. If you lack sufficient information, "
                           f"return exactly {ABSTAIN}\nQuestion: {q}")

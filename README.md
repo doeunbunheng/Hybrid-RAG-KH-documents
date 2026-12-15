@@ -12,7 +12,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 2. From the project root in PowerShell, download the answer and embedding models once, then launch the demo.
 
    ```powershell
-   ollama pull qwen2.5:3b
+   ollama pull gemma4:e2b
    ollama pull bge-m3
    .\.venv\Scripts\python.exe -m streamlit run app.py
    ```
@@ -30,8 +30,8 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 | Pilot dataset | Transcribed four headings from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. All eight full page-12 descriptions (reforms 5–12) were also transcribed and checked against the page image for the demo. |
 | Reviewed OCR batch | Added eight checked excerpts from pages 18, 20, 31, 40, and 42, bringing the reviewed OCR set to 13 passages and 13 questions. Lexical retrieval ranked the reference evidence first for all 13 (Hit@1 13/13, MRR 1.000). |
 | Retrieval | [Local BGE-M3, lexical, and hybrid retrieval](#local-bge-m3-retrieval) all ranked the labeled passage first on each original set. Across the pooled corpus, lexical search and hybrid fusion scored 26/26; BGE-M3 scored 25/26 at rank one. |
-| Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. Numeric answers are checked against the passages; mismatches trigger one targeted retry, then an exact-sentence extractive fallback. The latest 18-question run over 17 passages ranked and cited the reference evidence for all 17 answerable questions, with 1/1 correct abstention and 0/17 exact wording matches. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so fluency review is still required. |
-| Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
+| Answer generation | [Evidence selection](#khmer-evidence-selection) uses Gemma by default. It returns source sentences with citations or declines when evidence is insufficient. |
+| Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Gemma or Qwen sentence selection, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 | Final comparison | Added 50 fresh questions (40 answerable, 10 unsupported), a dataset validator, a local BGE reranker, and a comparison runner. Retrieval ranked at least one required passage first on 37–39 of 40 questions. In a provisional answer review, hybrid search met the reference on 18/40 answerable questions; reranking did not improve the end-to-end result. See [comparison results](#comparison-results). |
 
 The demo uses the reviewed pilot from selected pages 7–42. A separate [held-out evaluation](#held-out-evaluation) covers six pages beyond page 42. After two grounding fixes, the system cited the expected passage for all nine answerable questions and declined the unsupported question.
@@ -84,13 +84,13 @@ flowchart LR
     Search --> Cache[("Passage vectors<br/>NumPy files")]
     subgraph Local["Ollama · 127.0.0.1:11434"]
         Embed["BGE-M3<br/>Embeddings"]
-        Generate["Qwen 2.5 3B<br/>Khmer answers"]
+        Generate["Gemma 4 E2B or Qwen 2.5 3B<br/>Sentence selection"]
     end
     Search -->|Vector or hybrid| Embed
     Answer -->|When generation is needed| Generate
 ```
 
-Streamlit passes the highest-ranked passage to the answer module. For a page 12 heading, it first loads the full reviewed description. The browser displays a Khmer answer with its source or an insufficient-evidence message.
+Streamlit passes up to two passages to the answer module. For a comparison of two numbered reforms, it looks up both headings across the ranked list. For a page 12 heading, it first loads the full reviewed description. The browser displays a Khmer answer with its source or an insufficient-evidence message.
 
 See the [detailed architecture](PROJECT_STRUCTURE.md#system-architecture) for the OCR pipeline, search algorithms, model calls, validation and evaluation.
 
@@ -148,7 +148,7 @@ The source list, dataset builder, pilot questions, retrieval and answer scripts,
 | --- | --- | --- |
 | Dataset preparation | Khmer policy PDFs and their source records | UTF-8 JSONL with one candidate passage per line and its document and page metadata |
 | Retrieval | A Khmer question and the indexed passages | Ranked passages with their source metadata |
-| Answer generation | The question and the top-ranked passages | A Khmer answer with citations, or an insufficient-evidence message |
+| Answer generation | [Evidence selection](#khmer-evidence-selection) uses Gemma by default. It returns source sentences with citations or declines when evidence is insufficient. |
 | Evaluation | Khmer questions with verified answers and excerpts, plus unanswerable questions | Retrieval and answer-quality scores for each configuration |
 
 ## 1. Set up Python
@@ -343,7 +343,7 @@ Review the top-ranked passage for each answerable question. Then run the answer 
 .\.venv\Scripts\python.exe src\answer.py --pilot
 ```
 
-Run `src/answer.py` without arguments to enter a question interactively. The script defaults to the lexical pilot backend. Pass `--backend bge` to use BGE-M3 when its weights are available. The model receives up to three passages. The script resolves cited IDs to the retrieved passages and prints the title, page, excerpt, and link. Check the substance of each answer against the cited excerpt and check whether the receipt question produces the insufficient-evidence message.
+Run `src/answer.py` without arguments to enter a question interactively. The script defaults to lexical retrieval and `gemma4:e2b`. Pass `--backend bge` to use BGE-M3 when its weights are available. The model receives up to three passages. The script maps selected sentences back to the retrieved passages and prints the title, page, excerpt, and link. Check the substance of each answer against the cited excerpt and check whether the receipt question produces the insufficient-evidence message.
 
 ### First answer test: problem and solution
 
@@ -516,17 +516,40 @@ To test the current code with Ollama running and `qwen2.5:3b` installed, save th
 .\.venv\Scripts\python.exe evaluation/run.py --backend lexical --model qwen2.5:3b --top-k 1 --passages data/pilot/heldout-ocr-passages.jsonl --questions evaluation/heldout-questions.jsonl --output evaluation/results/heldout-rerun.json
 ```
 
+### Khmer evidence selection
+
+The demo and `src/answer.py` now default to Gemma 4 E2B. The selector receives numbered Khmer sentences. It can return a sentence number or zero to decline. The application copies the source text and resolves citations. It checks explicit units, grades, dates and other constraints before selection. Two-source comparisons require a selection from each passage. The result presents the two quotes side by side in reading order, without generating a new factual claim.
+
+To compare the installed models on the same saved hybrid top two, run the following from the project root. This reuses the question and passage fingerprints in [the original run](evaluation/results/final-comparison.json). The original `evaluation/compare.py` keeps the earlier free-form Qwen pipeline for reproducibility.
+
+```powershell
+ollama pull gemma4:e2b
+ollama pull qwen2.5:3b
+.\.venv\Scripts\python.exe evaluation/answer_comparison.py
+.\.venv\Scripts\python.exe -m unittest discover -s evaluation
+```
+
+| Hybrid answer pipeline | All required sources cited /40 | False refusals /40 | Correct refusals /10 | Reference numbers present /10 |
+|---|---:|---:|---:|---:|
+| Original Qwen generation | 35 | 3 | 2 | 5 |
+| [Qwen sentence selection](evaluation/results/extract-hybrid-qwen2.5-3b.json) | 18 | 18 | 10 | 9 |
+| [Gemma sentence selection](evaluation/results/extract-hybrid-gemma4-e2b.json) | 39 | 1 | 10 | 10 |
+
+Gemma selected both required sources for five of six comparisons. For `final-037`, the saved top two omit reform 14, so the system declined. The demo can look up both reform numbers in its full ranking. Separate lexical top-one checks retained all expected citations in the [combined pilot](evaluation/results/combined-extract-gemma.json) and [held-out regression run](evaluation/results/heldout-extract-gemma.json).
+
+These are development results. The same questions informed the filters, and some cases are handled by rules before the model runs. Citation and number coverage do not measure factual correctness. A quote can include several statistics or require context from the preceding sentence. Gemma's character F1 was 0.269, compared with 0.331 for the original hybrid run. Review the new answers independently before claiming an accuracy improvement.
+
 ## 8. Run the demo
 
-`app.py` implements the demo. Start Ollama with `qwen2.5:3b` available, then run:
+`app.py` implements the demo. Start Ollama with `gemma4:e2b` available, then run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The demo searches 17 reviewed pilot passages using the selected retrieval method. It takes the top result (`TOP_K = 1`) and expands a page 12 heading to its reviewed description when available. The earlier combined pilot performed better with one passage than with three.
+The demo searches 17 passages and uses up to two results. For a numbered reform pair, it looks up both headings across the ranked list and expands page 12 descriptions. Try **តើកំណែទម្រង់ទី១០ និងទី១១ ខុសគ្នាត្រង់ណា?** and open the two numbered citations.
 
-For some numeric questions the system can quote a matching sentence directly. Otherwise it asks Qwen for a Khmer answer and checks the cited evidence. Open the citation to inspect the passage, PDF page and source link. Review factual accuracy and fluency separately from retrieval scores.
+For some numeric questions the system can quote a matching sentence directly. Otherwise the selected model chooses a sentence number or declines. The application copies the original Khmer text and links it to its source. Open the citation to inspect the passage, PDF page and source link. Review factual accuracy and fluency separately from retrieval scores.
 
 The demo was smoke-tested after the batch: `app.py` loads 17 passages, the five sidebar examples route to PDF pages 12, 13, 13, 18, and 42, and the Python compile check passes.
 

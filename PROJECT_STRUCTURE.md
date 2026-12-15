@@ -11,10 +11,10 @@ The [architecture overview](README.md#architecture) shows the running services. 
 | Component | Interface | Responsibility |
 |---|---|---|
 | Browser | Streamlit page | Submit a Khmer question, choose a search method and inspect citations. |
-| [Streamlit](app.py) | Python function `ask()` | Load the reviewed corpus, call the ranker, expand the top result and display the response. |
+| [Streamlit](app.py) | Python function `ask()` | Load the reviewed corpus, call the ranker, expand selected headings and display the response. |
 | [Retrieval](src/retrieve.py) | `rank()` | Return passages and scores in descending order for each question. |
 | [Answer generation](src/answer.py) | `generate()` | Return answer text and cited passage records, or the Khmer abstention message and an empty list. |
-| Ollama | Local HTTP on `127.0.0.1:11434` | Serve BGE-M3 and Qwen independently. |
+| Ollama | Local HTTP on `127.0.0.1:11434` | Serve BGE-M3, Gemma and Qwen locally. |
 | Local files | JSONL, NumPy and JSON | Store reviewed evidence, reusable embeddings and evaluation reports. |
 
 The Python modules run in the Streamlit process. The demo requires no FastAPI server or external database. Milvus and PostgreSQL are proposed extensions. The command-line `bge` backend can also load BGE-M3 through Sentence Transformers. The demo uses `bge-ollama` for vector search. The comparison runner additionally supports local BGE reranking.
@@ -43,7 +43,7 @@ flowchart TD
     Input["Khmer question + 17 reviewed passages"] --> Mode{"Search method"}
     Mode -->|Lexical or hybrid| L["Count character trigrams<br/>and compute cosine similarity"]
     Mode -->|BGE-M3 or hybrid| V["Embed question and load passage vectors<br/>then compute cosine similarity"]
-    L -->|Lexical only| Top["Select top passage"]
+    L -->|Lexical only| Top["Select up to two passages<br/>Resolve numbered reform pairs"]
     V -->|Vector only| Top
     L -->|Hybrid| F["Normalize each score list<br/>and average with equal weights"]
     V -->|Hybrid| F
@@ -65,17 +65,15 @@ flowchart TD
     Filter -->|No| Stop["Return Khmer abstention<br/>and no citations"]
     Filter -->|Yes| Direct{"Unique validated headcount<br/>or percentage sentence?"}
     Direct -->|Yes| Return["Return answer and cited passages"]
-    Direct -->|No| Model["Qwen 2.5 3B<br/>POST /api/generate"]
-    Model --> Parse{"Valid Khmer answer, citation IDs<br/>and numeric evidence?"}
-    Parse -->|Yes| Return
-    Parse -->|No| Retry{"Eligible for one retry?"}
-    Retry -->|Yes| Model
-    Retry -->|No| Extract{"Numeric fallback available<br/>and source quote verified?"}
-    Extract -->|Yes| Return
-    Extract -->|No| Stop
+    Direct -->|No| Model["Gemma or Qwen selects a sentence ID<br/>POST /api/generate"]
+    Model --> Parse{"Valid selection for every required source?"}
+    Parse -->|Yes| Copy["Copy source text and check numeric evidence"]
+    Parse -->|No| Stop
+    Copy -->|Valid| Return
+    Copy -->|Invalid| Stop
 ```
 
-The model returns JSON with `answer`, `citations` and `answerable`. The parser resolves IDs against the supplied evidence. Numeric checks compare values with cited text and check percentage endpoints in order. These checks cannot establish that every claim is correct. Readers can expand a citation to inspect the passage, PDF page and link.
+The selector receives numbered Khmer sentences after compatibility checks. It returns a sentence number or zero to decline. The application resolves citations itself. For comparisons, each source supplies one numbered quote. If a required reform is missing, the system declines. The [paired model comparison](evaluation/answer_comparison.py) uses frozen hybrid rankings, while the live demo can search the full ranking for an explicitly named pair. The earlier free-form Qwen pipeline remains available in `generate_baseline()` for the original benchmark.
 
 ### 4. Evaluation outside the demo
 
