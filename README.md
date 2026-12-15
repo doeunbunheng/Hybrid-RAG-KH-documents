@@ -19,7 +19,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The [source
 | Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. Numeric answers are checked against the passages; mismatches trigger one targeted retry, then an exact-sentence extractive fallback. The latest 18-question run over 17 passages ranked and cited the reference evidence for all 17 answerable questions, with 1/1 correct abstention and 0/17 exact wording matches. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so fluency review is still required. |
 | Demo | Implemented `app.py` with a Khmer question form, one-passage lexical retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 
-The reviewed pilot covers selected pages 7–42, with full descriptions for page 12. Numeric answer grounding, false abstentions, and number mismatches are now handled by validation, a targeted retry, and an exact-sentence extractive fallback. The remaining work is to expand the reviewed corpus beyond page 42, review more of the 50-page OCR sample, and run the vector and hybrid retrieval comparisons.
+The demo uses the reviewed pilot from selected pages 7–42. A separate [held-out evaluation](#held-out-evaluation) covers six pages beyond page 42. After two grounding fixes, the system cited the expected passage for all nine answerable questions and declined the unsupported question.
 
 ## Work completed step by step
 
@@ -46,7 +46,7 @@ The reviewed pilot covers selected pages 7–42, with full descriptions for page
 
 ## Build flow
 
-The 50-page OCR sample, the 13-passage reviewed set, lexical retrieval, the combined pilot, and the demo have been run. Numeric answer grounding now has validation, retry, and an extractive fallback. The next build step is to expand the reviewed corpus beyond page 42, review more of the 50-page OCR sample, and add held-out questions for the vector and hybrid retrieval comparison.
+The 50-page OCR sample, combined pilot, demo, and held-out lexical evaluation are complete. Numeric answers use validation, a targeted retry, and an extractive fallback. Reserve fresh questions for the final retrieval comparison.
 
 1. [Set up Python and download a source PDF](#1-set-up-python). Start with the Education Strategic Plan so you can repeat the existing pilot.
 2. [Verify Khmer OCR on selected pages](#ocr-selected-pages). Compare the text with the page image and correct Khmer characters, numbers, and reading order before using an excerpt.
@@ -332,6 +332,39 @@ The first Qwen run, before numeric validation, cited the reference evidence on 1
 
 The rerun cited the reference evidence for all 17 answerable questions (17/17), correctly declined the out-of-scope question (1/1), and kept exact wording match at 0/17 because answers are full sentences. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so manual fluency review is still required. See [combined-pilot-numeric-top1.json](evaluation/results/combined-pilot-numeric-top1.json).
 
+### Held-out evaluation
+
+Block-layout OCR covered PDF pages 43–60 of the Education Strategic Plan. The [seven passages](data/pilot/heldout-ocr-passages.jsonl) come from pages 44, 46, 49, 58, 59, and 60. The [ten questions](evaluation/heldout-questions.jsonl) include nine with supporting excerpts and one without supporting evidence. Character-trigram retrieval searched only these seven passages and supplied the top result to Qwen 2.5 3B.
+
+| Measure | [Saved run](evaluation/results/heldout-qwen-top1.json) |
+|---|---:|
+| Expected passage ranked first (Hit@1) | 9/9 |
+| Mean reciprocal rank | 1.00 |
+| Answer cited the expected passage | 8/9 |
+| Answer matched the reference wording exactly | 1/9 |
+| Correct abstention on unsupported questions | 0/1 |
+
+Qwen declined `heldout-001` despite receiving the correct page 44 passage. For `heldout-010`, it answered a question about the 2025 education budget without supporting evidence. Exact matching misses valid wording differences. For example, `heldout-002` gives the expected count of eight priorities in a longer answer. Check each claim against the excerpt before scoring factual accuracy.
+
+This small, single-document test includes only one unsupported question. It cannot establish how reliably the model abstains or how retrieval performs across the full corpus.
+
+#### Grounding changes and regression results
+
+Before calling Qwen, the system can copy a unique matching headcount sentence, preserving qualifiers such as “more than” in the page 44 answer. For numeric questions specifying dollars or riel, it filters out passages missing the currency or an explicitly requested year. These checks resolved both observed errors. A matching currency and year alone cannot establish that a passage describes the right budget.
+
+| Run | Hit@1 | Expected citation | Correct abstention | Exact wording |
+|---|---:|---:|---:|---:|
+| [Held-out rerun](evaluation/results/heldout-grounding-top1.json) | 9/9 | 9/9 | 1/1 | 0/9 |
+| [Combined pilot rerun](evaluation/results/combined-grounding-top1.json) | 17/17 | 17/17 | 1/1 | 0/17 |
+
+The new answer to `heldout-006` gives the same allowance of ៨ សែនរៀល in a longer sentence, so the exact match count dropped by one. These questions now serve as regression tests because they informed the changes. Run `python evaluation/test_grounding.py -v` for offline checks.
+
+To test the current code with Ollama running and `qwen2.5:3b` installed, save the new output separately to preserve the baseline.
+
+```powershell
+.\.venv\Scripts\python.exe evaluation/run.py --backend lexical --model qwen2.5:3b --top-k 1 --passages data/pilot/heldout-ocr-passages.jsonl --questions evaluation/heldout-questions.jsonl --output evaluation/results/heldout-rerun.json
+```
+
 ## 8. Run the demo
 
 `app.py` implements the demo. Start Ollama with `qwen2.5:3b` available, then run:
@@ -344,4 +377,4 @@ The page takes a Khmer question, retrieves from the 17 reviewed pilot passages w
 
 The demo was smoke-tested after the batch: `app.py` loads 17 passages, the five sidebar examples route to PDF pages 12, 13, 13, 18, and 42, and the Python compile check passes.
 
-**Next milestone:** Expand the reviewed corpus beyond page 42, add held-out questions to test the numeric retry and extractive fallback, and run the vector and hybrid retrieval comparison before the final demo.
+**Next milestone** Add fresh questions, including more unsupported cases. Compare lexical, vector, and hybrid retrieval on the same corpus and questions.

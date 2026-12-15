@@ -160,7 +160,55 @@ def parse_result(result, evidence, question):
     return answer, [evidence[key] for key in dict.fromkeys(citations)]
 
 
+MONEY_UNITS = {
+    "ដុល្លារ": r"ដុល្លារ|USD|\$",
+    "រៀល": r"រៀល|KHR|៛",
+}
+
+
+def matching_money_passages(question, passages):
+    """Require the requested currency and explicit years in the same passage."""
+    units = [pattern for pattern in MONEY_UNITS.values() if re.search(pattern, question, re.I)]
+    if not units or not asks_for_number(question):
+        return passages
+    years = re.findall(r"ឆ្នាំ(?:សិក្សា)?\s*([0-9]{4})", question.translate(KHMER_DIGITS))
+    return [
+        passage for passage in passages
+        if all(re.search(pattern, passage["text"], re.I) for pattern in units)
+        and set(years) <= numbers(passage["text"])
+    ]
+
+
+def direct_headcount(question, passages):
+    """Copy a unique source sentence when the question fills a single count slot."""
+    parts = normalize(question).removeprefix("តើ").split("ប៉ុន្មាននាក់")
+    if len(parts) != 2 or min(map(len, parts)) < 6 or numbers(question):
+        return None
+    subject, action = parts
+    pattern = re.compile(re.escape(subject) + r"(?:ជាង|ប្រមាណ|ចំនួន)?[០-៩0-9,]+នាក់")
+    matches = []
+    for passage in passages:
+        context = normalize(passage["text"])
+        for sentence in re.findall(r"[^។\n]+។", passage["text"]):
+            text = normalize(sentence)
+            match = pattern.match(text)
+            if not match:
+                continue
+            predicate = text[match.end():].removesuffix("នេះ")
+            if len(predicate) >= 6 and action.startswith(predicate):
+                detail = action[len(predicate):]
+                if detail in context:
+                    matches.append((sentence.strip(), [passage]))
+    return matches[0] if len(matches) == 1 else None
+
+
 def generate(model, question, passages):
+    passages = matching_money_passages(question, passages)
+    if not passages:
+        return ABSTAIN, []
+    direct = direct_headcount(question, passages)
+    if direct:
+        return direct
     evidence = {passage["passage_id"]: passage for passage in passages}
     evidence_numbers = set().union(*(numbers(passage["text"]) for passage in passages))
     result = ask_model(model, question, evidence)
