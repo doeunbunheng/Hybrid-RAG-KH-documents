@@ -1,0 +1,403 @@
+{
+  "backend": "lexical",
+  "model": "gemma4:e2b",
+  "passage_count": 17,
+  "top_k": 1,
+  "metrics": {
+    "numeric_questions": 11,
+    "reference_numbers_present_count": 11,
+    "answerable_questions": 17,
+    "unanswerable_questions": 1,
+    "hit_at_1_count": 17,
+    "mrr": 1.0,
+    "exact_answer_match_count": 0,
+    "cited_reference_evidence_count": 17,
+    "correct_abstention_count": 1
+  },
+  "questions": [
+    {
+      "reference_numbers_present": null,
+      "question_id": "pilot-001",
+      "question": "តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការងារអធិការកិច្ច។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការងារអធិការកិច្ច",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី៥៖ ការងារអធិការកិច្ច៖ បានអនុម័តបញ្ញត្តិនៃការធានាគុណភាពអប់រំកម្រិតមត្តេយ្យសិក្សា និងអប់រំចំណេះទូទៅនៅកម្ពុជា និងសេចក្តីណែនាំស្តីពីការអនុវត្តការងារអធិការកិច្ចធានាគុណភាពអប់រំសម្រាប់រាជធានី-ខេត្ត។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-5-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-5-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "pilot-002",
+      "question": "តើការកែលម្អកម្មវិធីសិក្សានិងសៀវភៅសិក្សា ជាកំណែទម្រង់ទីប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "កំណែទម្រង់ទី៨។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "កំណែទម្រង់ទី៨",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី៨៖ កំណែទម្រង់កម្មវិធីសិក្សានិងសៀវភៅសិក្សា៖ បានអនុម័តក្របខ័ណ្ឌកម្មវិធីសិក្សាអប់រំចំណេះទូទៅ និងអប់រំបច្ចេកទេស ពីមត្តេយ្យសិក្សាដល់មធ្យមសិក្សា និងកម្មវិធីសិក្សាលម្អិតបឋមសិក្សា មធ្យមសិក្សាបឋមភូមិ និងមធ្យមសិក្សាទុតិយភូមិ គ្រប់មុខវិជ្ជាគ្រប់កម្រិតថ្នាក់",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-8-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-8-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "pilot-003",
+      "question": "តើកំណែទម្រង់ទី១០ វាយតម្លៃស្ថាប័នប្រភេទណា?",
+      "answerable": true,
+      "reference_answer": "គ្រឹះស្ថានឧត្តមសិក្សា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការវាយតម្លៃគ្រឹះស្ថានឧត្តមសិក្សា",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១០៖ ការវាយតម្លៃគ្រឹះស្ថានឧត្តមសិក្សា៖ បានវាយតម្លៃការទទួលស្គាល់គុណភាពអប់រំឧត្តមសិក្សា និងបានអនុវត្តការធានាគុណភាពអប់រំ តាមស្តង់ដាធានាគុណភាពអប់រំផ្ទៃក្នុងសម្រាប់គ្រឹះស្ថានឧត្តមសិក្សា",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-10-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-10-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "pilot-004",
+      "question": "តើកំណែទម្រង់ទី១១ លើកកម្ពស់វិស័យអ្វី?",
+      "answerable": true,
+      "reference_answer": "វិស័យកីឡា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 12,
+      "supporting_excerpt": "ការលើកកម្ពស់វិស័យកីឡា",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១១៖ ការលើកកម្ពស់វិស័យកីឡា៖ បានបង្កើនការវិនិយោគលើការហ្វឹកហ្វឺនក្រុមជម្រើសជាតិ និងផ្តល់រង្វាន់ដល់ម្ចាស់ជ័យលាភី កំណត់គោលការណ៍រៀបចំប្រកួតកីឡាជាតិដោយប្រព្រឹត្តទៅរៀងរាល់ពីរឆ្នាំម្តង ធ្វើវិមជ្ឈការថវិកាដល់សហព័ន្ធកីឡាជាតិ និងជួសជុលពហុកីឡដ្ឋានជាតិអូឡាំពិក អនុម័តកម្មវិធីសិក្សាអប់រំកាយនៅកម្រិតមធ្យមសិក្សាបឋមភូមិ និងកសាងហេដ្ឋារចនាសម្ព័ន្ធកីឡានៅក្នុងគ្រឹះស្ថានសិក្សា។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-11-full"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p12-reform-11-full"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "pilot-005",
+      "question": "តើលេខវិក្កយបត្រសម្រាប់ការទិញសៀវភៅរបស់ខ្ញុំកាលពីម្សិលមិញជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "ocr-001",
+      "question": "តើក្រសួងបានបង្កើតអ្វីខ្លះ ក្នុងការបង្កើតធនាគារខួរក្បាលសម្រាប់វិស័យអប់រំ?",
+      "answerable": true,
+      "reference_answer": "ក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋាន។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 11,
+      "supporting_excerpt": "ក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋាន",
+      "evidence_rank": 1,
+      "generated_answer": "ការបង្កើតធនាគារខួរក្បាលសម្រាប់វិស័យអប់រំ៖ ក្រសួងអប់រំ យុវជន និងកីឡា បានបង្កើតក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋាន។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "ocr-002",
+      "question": "តើកំណែទម្រង់ទី១៣ និយាយអំពីការអប់រំប្រភេទណា?",
+      "answerable": true,
+      "reference_answer": "ការអប់រំបច្ចេកទេស។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 13,
+      "supporting_excerpt": "កំណែទម្រង់ទី១៣៖ ការអប់រំបច្ចេកទេស",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១៣៖ ការអប់រំបច្ចេកទេស",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-13"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p13-reform-13"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-003",
+      "question": "តើកំណែទម្រង់ទី១៤ បានបង្កើតសាលារៀនជំនាន់ថ្មីសរុបចំនួនប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "១១ សាលា។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 13,
+      "supporting_excerpt": "សាលារៀនជំនាន់ថ្មីចំនួន ១១",
+      "evidence_rank": 1,
+      "generated_answer": "កំណែទម្រង់ទី១៤៖ ការបង្កើតសាលារៀនជំនាន់ថ្មី៖ បានបង្កើតសាលារៀនជំនាន់ថ្មីចំនួន ១១ រួមមាន សាលាបឋមសិក្សាចំនួន ៤ និងមធ្យមសិក្សាចំនួន ៧។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-004",
+      "question": "តើគ្រូបង្រៀនខ្មែរឥស្លាមចំនួនប៉ុន្មាននាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិចចំនួនប៉ុន្មាននាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ?",
+      "answerable": true,
+      "reference_answer": "គ្រូបង្រៀនខ្មែរឥស្លាម ១,៤៤១នាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិច ២០នាក់។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 11,
+      "supporting_excerpt": "គ្រូបង្រៀនខ្មែរឥស្លាមចំនួន ១,៤៤១នាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិចចំនួន ២០នាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ",
+      "evidence_rank": 1,
+      "generated_answer": "គ្រូបង្រៀនខ្មែរឥស្លាមចំនួន ១,៤៤១នាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិចចំនួន ២០នាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-005",
+      "question": "តើវិស័យឧស្សាហកម្មនៅកម្ពុជាបានកើនឡើងពីប៉ុន្មានភាគរយ នៅឆ្នាំ២០០០ ដល់ប៉ុន្មានភាគរយ នៅឆ្នាំ២០២២?",
+      "answerable": true,
+      "reference_answer": "វិស័យឧស្សាហកម្មបានកើនពី ២២,០ ភាគរយ នៅឆ្នាំ២០០០ ដល់ ៤១,០ ភាគរយ នៅឆ្នាំ២០២២។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 7,
+      "supporting_excerpt": "វិស័យឧស្សាហកម្មបានកើនយ៉ាងឆាប់រហ័សពី ២២,០ ភាគរយ នៃផលិតផលក្នុងស្រុកសរុបក្នុងឆ្នាំ២០០០ ដល់ ៤១,០ ភាគរយ ក្នុងឆ្នាំ២០២២។",
+      "evidence_rank": 1,
+      "generated_answer": "វិស័យឧស្សាហកម្មបានកើនយ៉ាងឆាប់រហ័សពី ២២,០ ភាគរយ នៃផលិតផលក្នុងស្រុកសរុបក្នុងឆ្នាំ២០០០ ដល់ ៤១,០ ភាគរយ ក្នុងឆ្នាំ២០២២។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p7-economic-context"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p7-economic-context"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-006",
+      "question": "តើអត្រាពិតនៃការសិក្សានៅបឋមសិក្សាបានថយចុះពីប៉ុន្មានភាគរយ មកនៅត្រឹមប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "ពី ៩៨,២ ភាគរយ នៅឆ្នាំសិក្សា ២០១៣-២០១៤ មកនៅ ៩៥,៨ ភាគរយ នៅឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 18,
+      "supporting_excerpt": "អត្រាពិតនៃការសិក្សានៅបឋមសិក្សា បានថយចុះជាបន្តបន្ទាប់ពី ៩៨,២ ភាគរយ ក្នុងឆ្នាំសិក្សា ២០១៣-២០១៤ មកនៅត្រឹម ៩៥,៨ ភាគរយ ក្នុងឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "passage_id": "education-strategic-plan-p18-primary-enrollment",
+      "evidence_rank": 1,
+      "generated_answer": "អត្រាពិតនៃការសិក្សានៅបឋមសិក្សា បានថយចុះជាបន្តបន្ទាប់ពី ៩៨,២ ភាគរយ ក្នុងឆ្នាំសិក្សា ២០១៣-២០១៤ មកនៅត្រឹម ៩៥,៨ ភាគរយ ក្នុងឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-007",
+      "question": "តើអត្រាគង់វង្សនៃការសិក្សានៅបឋមសិក្សាបានកើនឡើងពីប៉ុន្មានភាគរយ ទៅប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "ពី ៥៥,៦ ភាគរយ នៅឆ្នាំសិក្សា ២០១៣-២០១៤ ដល់ ៧៧,៥ ភាគរយ នៅឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 18,
+      "supporting_excerpt": "អត្រាគង់វង្សនៃការសិក្សានៅបឋមសិក្សាកើនឡើងពី ៥៥,៦ ភាគរយ នៅឆ្នាំសិក្សា ២០១៣-២០១៤ ដល់ ៧៧,៥ ភាគរយ នៅឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "passage_id": "education-strategic-plan-p18-primary-survival",
+      "evidence_rank": 1,
+      "generated_answer": "អត្រាគង់វង្សនៃការសិក្សានៅបឋមសិក្សាកើនឡើងពី ៥៥,៦ ភាគរយ នៅឆ្នាំសិក្សា ២០១៣-២០១៤ ដល់ ៧៧,៥ ភាគរយ នៅឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-survival"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p18-primary-survival"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-008",
+      "question": "តើអត្រាត្រួតថ្នាក់នៅបឋមសិក្សាបានកើនឡើងដល់ប៉ុន្មានភាគរយ នៅឆ្នាំសិក្សា ២០២០-២០២១?",
+      "answerable": true,
+      "reference_answer": "៧,៩ ភាគរយ។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 20,
+      "supporting_excerpt": "ទៅ ៧,៩ ភាគរយ នៅឆ្នាំសិក្សា ២០២០-២០២១",
+      "passage_id": "education-strategic-plan-p20-primary-repetition",
+      "evidence_rank": 1,
+      "generated_answer": "ក្នុងអំឡុងពេលកូវីដ-១៩ អត្រាត្រួតថ្នាក់ បានកើនឡើងបន្តិចពី ៦,៣ ភាគរយ នៅឆ្នាំសិក្សា ២០១៨-២០១៩ ទៅ ៧,៩ ភាគរយ នៅឆ្នាំសិក្សា ២០២០-២០២១ (គួរឱ្យចាប់អារម្មណ៍ សិស្សប្រុសបោះបង់ការសិក្សាច្រើនជាងសិស្សស្រី ដែលបានកើនឡើងដល់ ៩,៧ ភាគរយ) ប៉ុន្តែត្រលប់មកប្រសើរឡើងវិញក្រោយវិបត្តិកូវីដ-១៩។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-009",
+      "question": "តើកម្មវិធីអំណានថ្នាក់ដំបូងត្រូវបានអនុវត្តនៅក្នុងរាជធានីខេត្តចំនួនប៉ុន្មាន?",
+      "answerable": true,
+      "reference_answer": "២២ រាជធានីខេត្ត។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 20,
+      "supporting_excerpt": "អំណានថ្នាក់ដំបូងនៅសាលាបឋមសិក្សា នៅក្នុងរាជធានីខេត្តចំនួន២២",
+      "passage_id": "education-strategic-plan-p20-early-grade-reading",
+      "evidence_rank": 1,
+      "generated_answer": "ក្រសួងបានសហការជាមួយដៃគូអភិវឌ្ឍ ដើម្បីអនុវត្តកម្មវិធីអំណានថ្នាក់ដំបូងនៅសាលាបឋមសិក្សា នៅក្នុងរាជធានីខេត្តចំនួន២២ អំណានថ្នាក់ទី២ នៅក្នុងខេត្តចំនួន១៩ និងអំណានថ្នាក់ទី៣ នៅក្នុងខេត្តកំពង់ឆ្នាំង។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-010",
+      "question": "តើក្រសួងបានបញ្ជូននិស្សិតខ្មែរទៅសិក្សានៅបរទេសចំនួនប៉ុន្មាននាក់ ហើយក្នុងនោះស្រីប៉ុន្មាននាក់?",
+      "answerable": true,
+      "reference_answer": "៦ ២៥៣ នាក់ ក្នុងនោះស្រី ១ ៩៩២ នាក់ (៣១,៨៦ ភាគរយ)។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 31,
+      "supporting_excerpt": "អាហារូបករណ៍ចំនួន ៦ ២៥៣ នាក់ ស្រី ១ ៩៩២ នាក់ ស្មើនឹង ៣១,៨៦ ភាគរយ",
+      "passage_id": "education-strategic-plan-p31-scholarships-abroad",
+      "evidence_rank": 1,
+      "generated_answer": "ក្នុងរយៈពេល ជាង ១០ ឆ្នាំ កន្លងមក ក្រសួងបានបញ្ជូននិស្សិតខ្មែរទៅសិក្សានៅបរទេសក្នុងរូបភាពអាហារូបករណ៍ចំនួន ៦ ២៥៣ នាក់ ស្រី ១ ៩៩២ នាក់ ស្មើនឹង ៣១,៨៦ ភាគរយ ក្នុងនោះ នៅប្រទេសថៃ ចំនួន ១ ៦០៧ នាក់ ស្រី ៦៣៨ នាក់។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-011",
+      "question": "តើមុខងារ និងមុខងាររងចំនួនប៉ុន្មាន ត្រូវបានវិភាគ និងពិនិត្យឡើងវិញ?",
+      "answerable": true,
+      "reference_answer": "មុខងារ និងមុខងាររងចំនួន ៥៧៣។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 40,
+      "supporting_excerpt": "មុខងារ និងមុខងាររងចំនួន ៥៧៣",
+      "passage_id": "education-strategic-plan-p40-decentralization-review",
+      "evidence_rank": 1,
+      "generated_answer": "ការវិភាគមុខងារ និងការពិនិត្យឡើងវិញមុខងារ ត្រូវបានរៀបចំឡើងសម្រាប់មុខងារ និងមុខងាររងចំនួន ៥៧៣ និងគោលនយោបាយស្តីពីកំណែទម្រង់វិមជ្ឈការ និងវិសហមជ្ឈការ ក្នុងវិស័យអប់រំ យុវជន និងកីឡា ត្រូវបានរៀបចំឡើង។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-decentralization-review"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p40-decentralization-review"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "ocr-012",
+      "question": "តើរដ្ឋបាលក្រុង ស្រុក ខណ្ឌ ត្រូវបានប្រគល់មុខងារអ្វីខ្លះក្នុងវិស័យអប់រំ?",
+      "answerable": true,
+      "reference_answer": "មុខងារគ្រប់គ្រងការអប់រំកុមារតូច ការអប់រំបឋម និងការអប់រំក្រៅប្រព័ន្ធ។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 40,
+      "supporting_excerpt": "មុខងារគ្រប់គ្រងការអប់រំកុមារតូច ២) មុខងារគ្រប់គ្រងការអប់រំបឋម និង ៣) មុខងារគ្រប់គ្រងការអប់រំក្រៅប្រព័ន្ធ",
+      "passage_id": "education-strategic-plan-p40-subdecree-213",
+      "evidence_rank": 1,
+      "generated_answer": "រដ្ឋបាលក្រុង ស្រុក ខណ្ឌ ត្រូវបានប្រគល់មុខងារបីក្នុងវិស័យអប់រំ រួមមាន ១) មុខងារគ្រប់គ្រងការអប់រំកុមារតូច ២) មុខងារគ្រប់គ្រងការអប់រំបឋម និង ៣) មុខងារគ្រប់គ្រងការអប់រំក្រៅប្រព័ន្ធ។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "ocr-013",
+      "question": "តើថវិការដ្ឋាភិបាលដែលបានផ្តល់ឱ្យវិស័យអប់រំក្នុងឆ្នាំ២០២២ មានប៉ុន្មានភាគរយនៃផលិតផលក្នុងស្រុកសរុប?",
+      "answerable": true,
+      "reference_answer": "២,៦ ភាគរយ។",
+      "document_id": "education-strategic-plan",
+      "pdf_page": 42,
+      "supporting_excerpt": "ថវិការដ្ឋាភិបាលដែលបានផ្តល់ឱ្យវិស័យអប់រំគឺ ២,៦ ភាគរយ នៃផលិតផលក្នុងស្រុកសរុប",
+      "passage_id": "education-strategic-plan-p42-education-budget",
+      "evidence_rank": 1,
+      "generated_answer": "នៅឆ្នាំ២០២២ ថវិការដ្ឋាភិបាលដែលបានផ្តល់ឱ្យវិស័យអប់រំគឺ ២,៦ ភាគរយ នៃផលិតផលក្នុងស្រុកសរុប។",
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p42-education-budget"
+      ],
+      "cited_passage_ids": [
+        "education-strategic-plan-p42-education-budget"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    }
+  ]
+}

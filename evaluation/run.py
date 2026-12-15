@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from answer import ABSTAIN, generate, asks_for_number, numbers
-from retrieve import BACKENDS, evidence_rank, rank, read_jsonl
+from retrieve import BACKENDS, evidence_rank, rank, read_jsonl, select_context
 
 
 def normalize(text):
@@ -51,7 +51,7 @@ def main():
         for item, results in zip(questions, rankings):
             retrieved = [
                 expansions.get(passage["passage_id"], passage)
-                for passage, _ in results[:args.top_k]
+                for passage in select_context(item["question"], results, args.top_k)
             ]
             answer, citations = generate(args.model, item["question"], retrieved)
             answerable = item["answerable"]

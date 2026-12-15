@@ -1,0 +1,655 @@
+{
+  "model": "gemma4:e2b",
+  "method": "hybrid",
+  "context_size": 2,
+  "metrics": {
+    "char_f1": 0.2818,
+    "exact_match": 0,
+    "numeric_coverage": 10,
+    "all_gold_cited": 40,
+    "false_abstentions": 0,
+    "correct_abstentions": 10,
+    "unsupported_answers": 0,
+    "mean_generation_seconds": 0.522
+  },
+  "outputs": [
+    {
+      "question_id": "final-001",
+      "answer": "នៅឆ្នាំ២០១៩ កម្មវិធីអភិវឌ្ឍអង្គការសហប្រជាជាតិ បានគាំទ្រអង្គភាពគ្រប់គ្រងគ្រោះមហន្តរាយនៃក្រសួងអប់រំ យុវជន និងកីឡា ដើម្បីរៀបចំកម្មវិធីបណ្តុះបណ្តាលគ្រូបង្គោលស្តីពីសុវត្ថិភាពសាលារៀន និងការត្រៀមរៀបចំសម្រាប់គ្រោះមហន្តរាយ។",
+      "citations": [
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training",
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "abstained": false,
+      "seconds": 10.9442
+    },
+    {
+      "question_id": "final-002",
+      "answer": "អាទិភាពទីមួយផ្តោតលើបរិបទក្រោយកូវីដ-១៩ ការបើកសាលារៀនឡើងវិញដោយសុវត្ថិភាព និងធានាការស្តារការសិក្សាឡើងវិញ និងការបន្តការសិក្សា និងអាទិភាពផ្សេងទៀតស្របតាមយុទ្ធសាស្ត្របញ្ចកោណ និងរបៀបវារៈកំណែទម្រង់ឆ្នាំ២០២៣-២០២៨។",
+      "citations": [
+        "education-strategic-plan-p46-priorities"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "abstained": false,
+      "seconds": 0.3102
+    },
+    {
+      "question_id": "final-003",
+      "answer": "ស្តង់ដាសាលារៀនគំរូមាន ៥ រួមមាន៖ (១) លទ្ធផលសិក្សារបស់សិស្ស (២) ការបង្រៀននិងរៀន (៣) ការចូលរួមរបស់សហគមន៍ (៤) ដំណើរប្រតិបត្តិការនិងរដ្ឋបាលសាលារៀន (៥) គណនេយ្យភាពរបស់សាលារៀន។",
+      "citations": [
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p49-model-school-standards",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "abstained": false,
+      "seconds": 0.3555
+    },
+    {
+      "question_id": "final-004",
+      "answer": "ដើម្បីគាំទ្រដល់ការអប់រំឌីជីថលនៅកម្រិតឧត្តមសិក្សា ក្រសួងនឹងអភិវឌ្ឍបណ្តាញសាកលវិទ្យាល័យសាយប័រ ដែលមានគ្រឹះស្ថានឧត្តមសិក្សារដ្ឋចំនួន ៦ និងគ្រឹះស្ថានឧត្តមសិក្សាឯកជនចំនួន ២ ទាំងនៅក្នុងរាជធានីភ្នំពេញ និងនៅតាមបណ្តាខេត្តចូលរួម ដើម្បីពង្រឹងសមត្ថភាពសាស្ត្រាចារ្យសម្រាប់ការអនុវត្តការបង្រៀននិងរៀនតាមប្រព័ន្ធអនឡាញ។",
+      "citations": [
+        "education-strategic-plan-p58-cyber-university-network"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "abstained": false,
+      "seconds": 0.3004
+    },
+    {
+      "question_id": "final-005",
+      "answer": "ដើម្បីធានាបាននូវការផ្តល់សេវាអប់រំពិសេសប្រកបដោយគុណភាព ក្រសួងនឹងបន្តវិនិយោគលើវិទ្យាល័យអប់រំពិសេសចំនួន ៦ ដើម្បីអនុវត្តកម្មវិធីអប់រំដល់កុមារមានពិការភាពនៅទូទាំងប្រទេស។",
+      "citations": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "abstained": false,
+      "seconds": 0.3434
+    },
+    {
+      "question_id": "final-006",
+      "answer": "៣) ការបញ្ចូលសាលាសហគមន៍ចូលជាគ្រឹះស្ថានសិក្សាសាធារណៈ៖ ផ្តល់ថវិកាដំណើរការសាលារៀន និងបញ្ចូលគ្រូជនជាតិដើមភាគតិចចំនួន ៥០នាក់ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ ដើម្បីធានាឱ្យកុមារជនជាតិដើមភាគតិចទទួលបានការអប់រំប្រកបដោយសមធម៌ បរិយាបន្ន និងឱកាសសិក្សាពេញមួយជីវិត។",
+      "citations": [
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education",
+        "education-strategic-plan-p12-reform-10"
+      ],
+      "abstained": false,
+      "seconds": 0.389
+    },
+    {
+      "question_id": "final-007",
+      "answer": "២) ការលើកកម្ពស់ការផ្គត់ផ្គង់ទឹកស្អាតនិងអនាម័យ៖ បរិក្ខារលាងសម្អាតដៃ បង្គន់អនាម័យ និងការគ្រប់គ្រងកាកសំណល់។",
+      "citations": [
+        "education-strategic-plan-p60-school-sanitation"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p60-school-sanitation",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "abstained": false,
+      "seconds": 0.3293
+    },
+    {
+      "question_id": "final-008",
+      "answer": "ក្រសួងបានសហការជាមួយដៃគូអភិវឌ្ឍ ដើម្បីអនុវត្តកម្មវិធីអំណានថ្នាក់ដំបូងនៅសាលាបឋមសិក្សា នៅក្នុងរាជធានីខេត្តចំនួន២២ អំណានថ្នាក់ទី២ នៅក្នុងខេត្តចំនួន១៩ និងអំណានថ្នាក់ទី៣ នៅក្នុងខេត្តកំពង់ឆ្នាំង។",
+      "citations": [
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "abstained": false,
+      "seconds": 0.3058
+    },
+    {
+      "question_id": "final-009",
+      "answer": "រាជរដ្ឋាភិបាលកម្ពុជា បានចេញអនុក្រឹត្យលេខ ២១៣ អនក្រ.បក ចុះថ្ងៃទី២៨ ខែកក្កដា ឆ្នាំ២០២៣ ស្តីពី «ការផ្ទេរមុខងារក្នុងវិស័យអប់រំ យុវជន និងកីឡា ទៅឱ្យរដ្ឋបាលក្រុង ស្រុក ខណ្ឌ» ដើម្បីផ្ទេរមុខងារ ក្នុងវិស័យអប់រំ យុវជន និងកីឡា ទៅឱ្យរដ្ឋបាលក្រុង ស្រុក ខណ្ឌ នៅទូទាំងប្រទេស។",
+      "citations": [
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213",
+        "education-strategic-plan-p12-reform-10"
+      ],
+      "abstained": false,
+      "seconds": 0.32
+    },
+    {
+      "question_id": "final-010",
+      "answer": "ក្នុងរយៈពេល ជាង ១០ ឆ្នាំ កន្លងមក ក្រសួងបានបញ្ជូននិស្សិតខ្មែរទៅសិក្សានៅបរទេសក្នុងរូបភាពអាហារូបករណ៍ចំនួន ៦ ២៥៣ នាក់ ស្រី ១ ៩៩២ នាក់ ស្មើនឹង ៣១,៨៦ ភាគរយ ក្នុងនោះ នៅប្រទេសថៃ ចំនួន ១ ៦០៧ នាក់ ស្រី ៦៣៨ នាក់។",
+      "citations": [
+        "education-strategic-plan-p31-scholarships-abroad"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad",
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "abstained": false,
+      "seconds": 0.3402
+    },
+    {
+      "question_id": "final-011",
+      "answer": "កំណែទម្រង់ទី២៖ ការពង្រាយគ្រូបង្រៀន៖ គោលការណ៍ស្តីពីការគ្រប់គ្រងធនធានមនុស្ស ត្រូវបានរៀបចំឡើង និងគោលការណ៍ណែនាំស្តីពី នីតិវិធីប្រើប្រាស់បុគ្គលិកបានចាប់ផ្តើមអនុវត្ត ដែលធ្វើឱ្យការពង្រាយគ្រូបង្រៀនមានការកែលម្អ ដើម្បីដោះស្រាយបញ្ហាលើសនិងខ្វះគ្រូបង្រៀន។",
+      "citations": [
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "abstained": false,
+      "seconds": 0.3239
+    },
+    {
+      "question_id": "final-012",
+      "answer": "ការធ្លាក់ចុះនេះ ដោយសារទទួលរងផលប៉ះពាល់ពីជំងឺកូវីដ-១៩ ដែលនាំឱ្យសាលារៀនត្រូវផ្អាកដំណើរការជាបណ្តោះអាសន្ន។",
+      "citations": [
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-enrollment",
+        "education-strategic-plan-p18-primary-survival"
+      ],
+      "abstained": false,
+      "seconds": 0.3097
+    },
+    {
+      "question_id": "final-013",
+      "answer": "ក្នុងរយៈពេលពីរទសវត្សរ៍ចុងក្រោយនេះ សេដ្ឋកិច្ចកម្ពុជា បានផ្លាស់ប្តូរគួរឱ្យកត់សម្គាល់ពីសេដ្ឋកិច្ចដែលពឹងផ្អែកខ្លាំងលើកសិកម្មទៅជាសេដ្ឋកិច្ចឧស្សាហកម្ម និងការនាំចេញ។",
+      "citations": [
+        "education-strategic-plan-p7-economic-context"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p7-economic-context",
+        "education-strategic-plan-p12-reform-5"
+      ],
+      "abstained": false,
+      "seconds": 0.3046
+    },
+    {
+      "question_id": "final-014",
+      "answer": "នៅឆ្នាំ២០១៩ កម្មវិធីអភិវឌ្ឍអង្គការសហប្រជាជាតិ បានគាំទ្រអង្គភាពគ្រប់គ្រងគ្រោះមហន្តរាយនៃក្រសួងអប់រំ យុវជន និងកីឡា ដើម្បីរៀបចំកម្មវិធីបណ្តុះបណ្តាលគ្រូបង្គោលស្តីពីសុវត្ថិភាពសាលារៀន និងការត្រៀមរៀបចំសម្រាប់គ្រោះមហន្តរាយ។",
+      "citations": [
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "abstained": false,
+      "seconds": 0.3014
+    },
+    {
+      "question_id": "final-015",
+      "answer": "អាទិភាពទីមួយផ្តោតលើបរិបទក្រោយកូវីដ-១៩ ការបើកសាលារៀនឡើងវិញដោយសុវត្ថិភាព និងធានាការស្តារការសិក្សាឡើងវិញ និងការបន្តការសិក្សា និងអាទិភាពផ្សេងទៀតស្របតាមយុទ្ធសាស្ត្របញ្ចកោណ និងរបៀបវារៈកំណែទម្រង់ឆ្នាំ២០២៣-២០២៨។",
+      "citations": [
+        "education-strategic-plan-p46-priorities"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities",
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "abstained": false,
+      "seconds": 0.3703
+    },
+    {
+      "question_id": "final-016",
+      "answer": "ការអនុវត្តស្តង់ដាសាលារៀនគំរូ៖ កិច្ចខិតខំប្រឹងប្រែងឆ្ពោះទៅរកការផ្តល់សិទ្ធិអំណាចដល់ការគ្រប់គ្រងសាលារៀន ដើម្បីដឹកនាំនិងគ្រប់គ្រងសាលារៀនប្រកបដោយប្រសិទ្ធភាព។",
+      "citations": [
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p49-model-school-standards",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "abstained": false,
+      "seconds": 0.3706
+    },
+    {
+      "question_id": "final-017",
+      "answer": "ដើម្បីគាំទ្រដល់ការអប់រំឌីជីថលនៅកម្រិតឧត្តមសិក្សា ក្រសួងនឹងអភិវឌ្ឍបណ្តាញសាកលវិទ្យាល័យសាយប័រ ដែលមានគ្រឹះស្ថានឧត្តមសិក្សារដ្ឋចំនួន ៦ និងគ្រឹះស្ថានឧត្តមសិក្សាឯកជនចំនួន ២ ទាំងនៅក្នុងរាជធានីភ្នំពេញ និងនៅតាមបណ្តាខេត្តចូលរួម ដើម្បីពង្រឹងសមត្ថភាពសាស្ត្រាចារ្យសម្រាប់ការអនុវត្តការបង្រៀននិងរៀនតាមប្រព័ន្ធអនឡាញ។",
+      "citations": [
+        "education-strategic-plan-p58-cyber-university-network"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p12-reform-5"
+      ],
+      "abstained": false,
+      "seconds": 0.368
+    },
+    {
+      "question_id": "final-018",
+      "answer": "ក្រសួងក៏ផ្តល់ប្រាក់ឧបត្ថម្ភពិសេសចំនួន ៨ សែនរៀល លើបៀវត្សគ្រូបង្រៀន ដើម្បីថែរក្សាអ្នកឯកទេសខាងផ្នែកអប់រំពិសេស។",
+      "citations": [
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education",
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "abstained": false,
+      "seconds": 0.367
+    },
+    {
+      "question_id": "final-019",
+      "answer": "១) ការប្រើប្រាស់គំរូស្ពានចម្លង៖ ពីភាសាជនជាតិភាគតិច ដើម្បីឱ្យពួកគេអាចរៀនជាភាសាជាតិទាំងស្រុង នៅថ្នាក់ទី៤។",
+      "citations": [
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "abstained": false,
+      "seconds": 0.3767
+    },
+    {
+      "question_id": "final-020",
+      "answer": "ការកើនឡើងនេះបង្ហាញអំពីភាពល្អប្រសើរនៃការកែលម្អប្រសិទ្ធភាពរបស់ប្រព័ន្ធអប់រំនៅបឋមសិក្សា ដែលផ្តល់លទ្ធភាពដល់សិស្សបានចូលរៀន និងអាចបន្តការសិក្សារហូតបញ្ចប់ការសិក្សានៅបឋមសិក្សា ដោយកាត់បន្ថយការរៀនត្រួតថ្នាក់។",
+      "citations": [
+        "education-strategic-plan-p18-primary-survival"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-survival",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "abstained": false,
+      "seconds": 0.338
+    },
+    {
+      "question_id": "final-021",
+      "answer": "អំណាន និងគណិតវិទ្យាថ្នាក់ដំបូង គឺជាមូលដ្ឋានគ្រឹះដ៏សំខាន់សម្រាប់សិស្សរៀននៅសាលាបឋមសិក្សា។",
+      "citations": [
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "abstained": false,
+      "seconds": 0.383
+    },
+    {
+      "question_id": "final-022",
+      "answer": "ក្នុងអំឡុងពេលកូវីដ-១៩ អត្រាត្រួតថ្នាក់ បានកើនឡើងបន្តិចពី ៦,៣ ភាគរយ នៅឆ្នាំសិក្សា ២០១៨-២០១៩ ទៅ ៧,៩ ភាគរយ នៅឆ្នាំសិក្សា ២០២០-២០២១ (គួរឱ្យចាប់អារម្មណ៍ សិស្សប្រុសបោះបង់ការសិក្សាច្រើនជាងសិស្សស្រី ដែលបានកើនឡើងដល់ ៩,៧ ភាគរយ) ប៉ុន្តែត្រលប់មកប្រសើរឡើងវិញក្រោយវិបត្តិកូវីដ-១៩។",
+      "citations": [
+        "education-strategic-plan-p20-primary-repetition"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "abstained": false,
+      "seconds": 0.339
+    },
+    {
+      "question_id": "final-023",
+      "answer": "ការវិភាគមុខងារ និងការពិនិត្យឡើងវិញមុខងារ ត្រូវបានរៀបចំឡើងសម្រាប់មុខងារ និងមុខងាររងចំនួន ៥៧៣ និងគោលនយោបាយស្តីពីកំណែទម្រង់វិមជ្ឈការ និងវិសហមជ្ឈការ ក្នុងវិស័យអប់រំ យុវជន និងកីឡា ត្រូវបានរៀបចំឡើង។",
+      "citations": [
+        "education-strategic-plan-p40-decentralization-review"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-decentralization-review",
+        "education-strategic-plan-p12-reform-5"
+      ],
+      "abstained": false,
+      "seconds": 0.3666
+    },
+    {
+      "question_id": "final-024",
+      "answer": "ការបង្កើតធនាគារខួរក្បាលសម្រាប់វិស័យអប់រំ៖ ក្រសួងអប់រំ យុវជន និងកីឡា បានបង្កើតក្រុមប្រឹក្សាស្រាវជ្រាវអប់រំ និងលេខាធិការដ្ឋាន។",
+      "citations": [
+        "education-strategic-plan-p11-education-brain-bank"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "abstained": false,
+      "seconds": 0.3514
+    },
+    {
+      "question_id": "final-025",
+      "answer": "នៅឆ្នាំ២០១៩ កម្មវិធីអភិវឌ្ឍអង្គការសហប្រជាជាតិ បានគាំទ្រអង្គភាពគ្រប់គ្រងគ្រោះមហន្តរាយនៃក្រសួងអប់រំ យុវជន និងកីឡា ដើម្បីរៀបចំកម្មវិធីបណ្តុះបណ្តាលគ្រូបង្គោលស្តីពីសុវត្ថិភាពសាលារៀន និងការត្រៀមរៀបចំសម្រាប់គ្រោះមហន្តរាយ។",
+      "citations": [
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training",
+        "education-strategic-plan-p46-priorities"
+      ],
+      "abstained": false,
+      "seconds": 0.3432
+    },
+    {
+      "question_id": "final-026",
+      "answer": "អាទិភាពទីមួយផ្តោតលើបរិបទក្រោយកូវីដ-១៩ ការបើកសាលារៀនឡើងវិញដោយសុវត្ថិភាព និងធានាការស្តារការសិក្សាឡើងវិញ និងការបន្តការសិក្សា និងអាទិភាពផ្សេងទៀតស្របតាមយុទ្ធសាស្ត្របញ្ចកោណ និងរបៀបវារៈកំណែទម្រង់ឆ្នាំ២០២៣-២០២៨។",
+      "citations": [
+        "education-strategic-plan-p46-priorities"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities",
+        "education-strategic-plan-p12-reform-8"
+      ],
+      "abstained": false,
+      "seconds": 0.3018
+    },
+    {
+      "question_id": "final-027",
+      "answer": "កំណែទម្រង់ទី១៤៖ ការបង្កើតសាលារៀនជំនាន់ថ្មី៖ បានបង្កើតសាលារៀនជំនាន់ថ្មីចំនួន ១១ រួមមាន សាលាបឋមសិក្សាចំនួន ៤ និងមធ្យមសិក្សាចំនួន ៧។",
+      "citations": [
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-14",
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "abstained": false,
+      "seconds": 0.3471
+    },
+    {
+      "question_id": "final-028",
+      "answer": "ទន្ទឹមនឹងនេះ វិស័យកសិកម្មបានធ្លាក់ចុះពី ៣៦,០ ភាគរយ នៃផលិតផលក្នុងស្រុកសរុបក្នុងឆ្នាំ២០០០ មកនៅត្រឹម ១៧,០ ភាគរយ នៃផលិតផលក្នុងស្រុកសរុបក្នុងឆ្នាំ២០២២។",
+      "citations": [
+        "education-strategic-plan-p7-economic-context"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p7-economic-context",
+        "education-strategic-plan-p42-education-budget"
+      ],
+      "abstained": false,
+      "seconds": 0.3652
+    },
+    {
+      "question_id": "final-029",
+      "answer": "ក្នុងអំឡុងពេលកូវីដ-១៩ អត្រាត្រួតថ្នាក់ បានកើនឡើងបន្តិចពី ៦,៣ ភាគរយ នៅឆ្នាំសិក្សា ២០១៨-២០១៩ ទៅ ៧,៩ ភាគរយ នៅឆ្នាំសិក្សា ២០២០-២០២១ (គួរឱ្យចាប់អារម្មណ៍ សិស្សប្រុសបោះបង់ការសិក្សាច្រើនជាងសិស្សស្រី ដែលបានកើនឡើងដល់ ៩,៧ ភាគរយ) ប៉ុន្តែត្រលប់មកប្រសើរឡើងវិញក្រោយវិបត្តិកូវីដ-១៩។",
+      "citations": [
+        "education-strategic-plan-p20-primary-repetition"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "abstained": false,
+      "seconds": 0.2785
+    },
+    {
+      "question_id": "final-030",
+      "answer": "កញ្ចប់គណិតវិទ្យាថ្នាក់ដំបូង បានអនុវត្តនៅក្នុងខេត្ត៨ ហើយកញ្ចប់គណិតវិទ្យាថ្នាក់ទី២ បានអនុវត្តនៅក្នុងខេត្ត៦។",
+      "citations": [
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p11-reform-2"
+      ],
+      "abstained": false,
+      "seconds": 0.3135
+    },
+    {
+      "question_id": "final-031",
+      "answer": "ក្នុងរយៈពេល ជាង ១០ ឆ្នាំ កន្លងមក ក្រសួងបានបញ្ជូននិស្សិតខ្មែរទៅសិក្សានៅបរទេសក្នុងរូបភាពអាហារូបករណ៍ចំនួន ៦ ២៥៣ នាក់ ស្រី ១ ៩៩២ នាក់ ស្មើនឹង ៣១,៨៦ ភាគរយ ក្នុងនោះ នៅប្រទេសថៃ ចំនួន ១ ៦០៧ នាក់ ស្រី ៦៣៨ នាក់។",
+      "citations": [
+        "education-strategic-plan-p31-scholarships-abroad"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad",
+        "education-strategic-plan-p18-primary-survival"
+      ],
+      "abstained": false,
+      "seconds": 0.3128
+    },
+    {
+      "question_id": "final-032",
+      "answer": "រាជរដ្ឋាភិបាលកម្ពុជា បានចេញអនុក្រឹត្យលេខ ២១៣ អនក្រ.បក ចុះថ្ងៃទី២៨ ខែកក្កដា ឆ្នាំ២០២៣ ស្តីពី «ការផ្ទេរមុខងារក្នុងវិស័យអប់រំ យុវជន និងកីឡា ទៅឱ្យរដ្ឋបាលក្រុង ស្រុក ខណ្ឌ» ដើម្បីផ្ទេរមុខងារ ក្នុងវិស័យអប់រំ យុវជន និងកីឡា ទៅឱ្យរដ្ឋបាលក្រុង ស្រុក ខណ្ឌ នៅទូទាំងប្រទេស។",
+      "citations": [
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213",
+        "education-strategic-plan-p42-education-budget"
+      ],
+      "abstained": false,
+      "seconds": 0.3444
+    },
+    {
+      "question_id": "final-033",
+      "answer": "ទាក់ទងនឹងកិច្ចខិតខំប្រឹងប្រែងរបស់វិស័យសាធារណៈ ថវិកាអប់រំក្នុងឆ្នាំ២០២២ ជិតស្មើ ១២ ភាគរយ នៃការចំណាយសាធារណៈសរុប ដោយឡែកការចំណាយបច្ចុប្បន្ននៃវិស័យអប់រំជិតស្មើ ១៥ ភាគរយ។",
+      "citations": [
+        "education-strategic-plan-p42-education-budget"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p42-education-budget",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "abstained": false,
+      "seconds": 0.3089
+    },
+    {
+      "question_id": "final-034",
+      "answer": "ក្រសួងបានសហការជាមួយដៃគូអភិវឌ្ឍ ដើម្បីអនុវត្តកម្មវិធីអំណានថ្នាក់ដំបូងនៅសាលាបឋមសិក្សា នៅក្នុងរាជធានីខេត្តចំនួន២២ អំណានថ្នាក់ទី២ នៅក្នុងខេត្តចំនួន១៩ និងអំណានថ្នាក់ទី៣ នៅក្នុងខេត្តកំពង់ឆ្នាំង។",
+      "citations": [
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "abstained": false,
+      "seconds": 0.3281
+    },
+    {
+      "question_id": "final-035",
+      "answer": "[1] កំណែទម្រង់ទី៥៖ ការងារអធិការកិច្ច\n\n[2] កំណែទម្រង់ទី៨៖ កំណែទម្រង់កម្មវិធីសិក្សានិងសៀវភៅសិក្សា",
+      "citations": [
+        "education-strategic-plan-p12-reform-5",
+        "education-strategic-plan-p12-reform-8"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-5",
+        "education-strategic-plan-p12-reform-8"
+      ],
+      "abstained": false,
+      "seconds": 0.6512
+    },
+    {
+      "question_id": "final-036",
+      "answer": "[1] កំណែទម្រង់ទី១០៖ ការវាយតម្លៃគ្រឹះស្ថានឧត្តមសិក្សា\n\n[2] កំណែទម្រង់ទី១១៖ ការលើកកម្ពស់វិស័យកីឡា",
+      "citations": [
+        "education-strategic-plan-p12-reform-10",
+        "education-strategic-plan-p12-reform-11"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-10",
+        "education-strategic-plan-p12-reform-11"
+      ],
+      "abstained": false,
+      "seconds": 0.6163
+    },
+    {
+      "question_id": "final-037",
+      "answer": "[1] កំណែទម្រង់ទី១៣៖ ការអប់រំបច្ចេកទេស\n\n[2] កំណែទម្រង់ទី១៤៖ ការបង្កើតសាលារៀនជំនាន់ថ្មី៖ បានបង្កើតសាលារៀនជំនាន់ថ្មីចំនួន ១១ រួមមាន សាលាបឋមសិក្សាចំនួន ៤ និងមធ្យមសិក្សាចំនួន ៧។",
+      "citations": [
+        "education-strategic-plan-p13-reform-13",
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-13",
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "abstained": false,
+      "seconds": 0.6442
+    },
+    {
+      "question_id": "final-038",
+      "answer": "[1] អត្រាគង់វង្សនៃការសិក្សានៅបឋមសិក្សាកើនឡើងពី ៥៥,៦ ភាគរយ នៅឆ្នាំសិក្សា ២០១៣-២០១៤ ដល់ ៧៧,៥ ភាគរយ នៅឆ្នាំសិក្សា ២០២២-២០២៣។\n\n[2] អត្រាពិតនៃការសិក្សានៅបឋមសិក្សា បានថយចុះជាបន្តបន្ទាប់ពី ៩៨,២ ភាគរយ ក្នុងឆ្នាំសិក្សា ២០១៣-២០១៤ មកនៅត្រឹម ៩៥,៨ ភាគរយ ក្នុងឆ្នាំសិក្សា ២០២២-២០២៣។",
+      "citations": [
+        "education-strategic-plan-p18-primary-survival",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-survival",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
+      "abstained": false,
+      "seconds": 0.6992
+    },
+    {
+      "question_id": "final-039",
+      "answer": "[1] ដើម្បីគាំទ្រដល់ការអប់រំឌីជីថលនៅកម្រិតឧត្តមសិក្សា ក្រសួងនឹងអភិវឌ្ឍបណ្តាញសាកលវិទ្យាល័យសាយប័រ ដែលមានគ្រឹះស្ថានឧត្តមសិក្សារដ្ឋចំនួន ៦ និងគ្រឹះស្ថានឧត្តមសិក្សាឯកជនចំនួន ២ ទាំងនៅក្នុងរាជធានីភ្នំពេញ និងនៅតាមបណ្តាខេត្តចូលរួម ដើម្បីពង្រឹងសមត្ថភាពសាស្ត្រាចារ្យសម្រាប់ការអនុវត្តការបង្រៀននិងរៀនតាមប្រព័ន្ធអនឡាញ។\n\n[2] ក្រសួងក៏ផ្តល់ប្រាក់ឧបត្ថម្ភពិសេសចំនួន ៨ សែនរៀល លើបៀវត្សគ្រូបង្រៀន ដើម្បីថែរក្សាអ្នកឯកទេសខាងផ្នែកអប់រំពិសេស។",
+      "citations": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "abstained": false,
+      "seconds": 0.6438
+    },
+    {
+      "question_id": "final-040",
+      "answer": "[1] គ្រូបង្រៀនខ្មែរឥស្លាមចំនួន ១,៤៤១នាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិចចំនួន ២០នាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ\n\n[2] ៣) ការបញ្ចូលសាលាសហគមន៍ចូលជាគ្រឹះស្ថានសិក្សាសាធារណៈ៖ ផ្តល់ថវិកាដំណើរការសាលារៀន និងបញ្ចូលគ្រូជនជាតិដើមភាគតិចចំនួន ៥០នាក់ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ ដើម្បីធានាឱ្យកុមារជនជាតិដើមភាគតិចទទួលបានការអប់រំប្រកបដោយសមធម៌ បរិយាបន្ន និងឱកាសសិក្សាពេញមួយជីវិត។",
+      "citations": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "abstained": false,
+      "seconds": 0.7692
+    },
+    {
+      "question_id": "final-041",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "abstained": true,
+      "seconds": 0.0002
+    },
+    {
+      "question_id": "final-042",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p44-safety-training"
+      ],
+      "abstained": true,
+      "seconds": 0.0001
+    },
+    {
+      "question_id": "final-043",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
+      "abstained": true,
+      "seconds": 0.0001
+    },
+    {
+      "question_id": "final-044",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-14",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
+      "abstained": true,
+      "seconds": 0.0
+    },
+    {
+      "question_id": "final-045",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "abstained": true,
+      "seconds": 0.0
+    },
+    {
+      "question_id": "final-046",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition",
+        "education-strategic-plan-p18-primary-survival"
+      ],
+      "abstained": true,
+      "seconds": 0.0002
+    },
+    {
+      "question_id": "final-047",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p60-school-sanitation",
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "abstained": true,
+      "seconds": 0.0001
+    },
+    {
+      "question_id": "final-048",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
+      "abstained": true,
+      "seconds": 0.0001
+    },
+    {
+      "question_id": "final-049",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p42-education-budget",
+        "education-strategic-plan-p7-economic-context"
+      ],
+      "abstained": true,
+      "seconds": 0.0001
+    },
+    {
+      "question_id": "final-050",
+      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213",
+        "education-strategic-plan-p7-economic-context"
+      ],
+      "abstained": true,
+      "seconds": 0.0001
+    }
+  ],
+  "questions_sha256": "da005edb76df202c3274b85a6f39635e726abec7b2e1152949a96f01e7975834",
+  "corpus_sha256": "85c502bbd9714a7801378c86945a7ebf0ea67531bfa2f0a7b2ec592838e40d2f"
+}

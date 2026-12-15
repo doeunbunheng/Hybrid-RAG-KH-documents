@@ -9,10 +9,10 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from answer import ABSTAIN, generate
-from retrieve import rank, read_jsonl
+from retrieve import rank, read_jsonl, select_context
 
-MODEL = "qwen2.5:3b"
-TOP_K = 1
+MODEL = "gemma4:e2b"
+TOP_K = 2
 PASSAGE_FILES = [
     ROOT / "data/pilot/passages.jsonl",
     ROOT / "data/pilot/reviewed-ocr-passages.jsonl",
@@ -54,11 +54,11 @@ def clear_answer():
     st.session_state.pop("result", None)
 
 
-def ask(question, backend="lexical"):
+def ask(question, backend="lexical", model=MODEL):
     passages = load_passages()
     results = rank(passages, [question], backend)[0]
-    retrieved = [expand(passage) for passage, _ in results[:TOP_K]]
-    answer, sources = generate(MODEL, question, retrieved)
+    retrieved = [expand(passage) for passage in select_context(question, results, TOP_K)]
+    answer, sources = generate(model, question, retrieved)
     return {
         "question": question,
         "answer": answer,
@@ -89,7 +89,11 @@ with st.sidebar:
         "Hybrid": "Lexical + BGE-M3 score fusion",
     }[method])
     st.markdown(f"**Passages supplied to the model:** {TOP_K}")
-    st.markdown(f"**Answer model:** `{MODEL}` via Ollama")
+    model = st.segmented_control(
+        "Evidence selector", [MODEL, "qwen2.5:3b"], default=MODEL, required=True,
+        key="selector", on_change=clear_answer,
+    )
+    st.caption("Answers quote the selected Khmer sentences. Check the cited context below.")
     st.caption("Scope: Education Strategic Plan 2024–2028, selected PDF pages 7–42.")
     with st.expander("Example questions"):
         for example in EXAMPLES:
@@ -116,7 +120,7 @@ if submitted:
     else:
         with st.spinner("Generating answer…"):
             try:
-                st.session_state.result = ask(question.strip(), backend)
+                st.session_state.result = ask(question.strip(), backend, model)
             except (ImportError, OSError, ValueError, KeyError) as error:
                 st.session_state.result = None
                 st.error(
@@ -138,9 +142,9 @@ if result is not None:
 
     if result["sources"]:
         st.subheader("Cited passages")
-        for passage in result["sources"]:
+        for index, passage in enumerate(result["sources"], 1):
             with st.expander(
-                f"{passage['document_title']} — PDF page {passage['pdf_page']}"
+                f"[{index}] {passage['document_title']} — PDF page {passage['pdf_page']}"
             ):
                 st.markdown(passage["text"])
                 st.caption(

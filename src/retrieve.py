@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKENDS = ("bge", "bge-ollama", "hybrid", "lexical")
+BACKENDS = ("bge", "bge-ollama", "hybrid", "hybrid-rerank", "lexical")
 
 
 def ollama_vectors(texts, batch_size=8):
@@ -102,6 +102,51 @@ def read_jsonl(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 
+KHMER_DIGITS = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
+
+
+def requested_reforms(question):
+    """Return distinct numbered reform references in question order."""
+    q = unicodedata.normalize("NFC", question).translate(KHMER_DIGITS)
+    if "កំណែទម្រង់" not in q:
+        return []
+    return list(dict.fromkeys(re.findall(
+        r"(?:កំណែទម្រង់|និង|នឹង|,|និងកំណែទម្រង់)ទី\s*(\d+)", q
+    )))
+
+
+def select_context(question, ranked, limit):
+    """Choose answer passages and resolve explicitly named numbered reforms."""
+    ranked = list(ranked)
+    if limit < 1:
+        return []
+    ids = requested_reforms(question)
+    if not ids:
+        return [passage for passage, _ in ranked[:limit]]
+    chosen = []
+    for ident in ids[:limit]:
+        pattern = re.compile(r"កំណែទម្រង់ទី\s*" + re.escape(ident) + r"(?!\d)")
+        match = None
+        for passage, _ in ranked:
+            if (
+                all(passage is not other for other in chosen)
+                and pattern.search(
+                    unicodedata.normalize("NFC", passage["text"]).translate(KHMER_DIGITS)
+                )
+            ):
+                match = passage
+                break
+        if match is None:
+            return []
+        chosen.append(match)
+    for passage, _ in ranked:
+        if len(chosen) >= limit:
+            break
+        if all(passage is not other for other in chosen):
+            chosen.append(passage)
+    return chosen[:limit]
+
+
 def rank(passages, questions, backend="bge", local_only=False):
     import numpy as np
 
@@ -113,6 +158,11 @@ def rank(passages, questions, backend="bge", local_only=False):
         vectors = model.encode(texts, normalize_embeddings=True)
     elif backend == "bge-ollama":
         vectors = np.vstack((passage_vectors(texts[:len(passages)]), ollama_vectors(questions)))
+    elif backend == "hybrid-rerank":
+        from rerank import rerank
+
+        candidates = rank(passages, questions, "hybrid", local_only)
+        return [rerank(q, rows) for q, rows in zip(questions, candidates, strict=True)]
     elif backend == "hybrid":
         lexical = rank(passages, questions, "lexical", local_only)
         dense = rank(passages, questions, "bge-ollama", local_only)
