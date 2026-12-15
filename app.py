@@ -22,6 +22,8 @@ EXAMPLES = [
     "តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?",
     "តើកំណែទម្រង់ទី១៣ និយាយអំពីការអប់រំប្រភេទណា?",
     "តើកំណែទម្រង់ទី១៤ បានបង្កើតសាលារៀនជំនាន់ថ្មីសរុបចំនួនប៉ុន្មាន?",
+    "តើអត្រាគង់វង្សនៃការសិក្សានៅបឋមសិក្សាបានកើនឡើងពីប៉ុន្មានទៅប៉ុន្មាន?",
+    "តើថវិការដ្ឋាភិបាលដែលបានផ្តល់ឱ្យវិស័យអប់រំក្នុងឆ្នាំ២០២២ មានប៉ុន្មានភាគរយនៃផលិតផលក្នុងស្រុកសរុប?",
 ]
 
 st.set_page_config(
@@ -63,12 +65,11 @@ def ask(question):
 
 
 st.title("Khmer education policy Q&A")
+passages = load_passages()
 st.caption(
     "Ask about the Cambodian Education Strategic Plan 2024–2028. "
-    "The demo searches seven reviewed pilot passages and cites the evidence it uses."
+    f"The demo searches {len(passages)} reviewed pilot passages and cites the evidence it uses."
 )
-
-passages = load_passages()
 with st.sidebar:
     st.subheader("Demo details")
     st.markdown(f"**Corpus:** {len(passages)} reviewed passages")
@@ -76,7 +77,7 @@ with st.sidebar:
     st.markdown("**Retrieval:** character trigrams")
     st.markdown(f"**Passages supplied to the model:** {TOP_K}")
     st.markdown(f"**Answer model:** `{MODEL}` via Ollama")
-    st.caption("Scope: Education Strategic Plan 2024–2028, PDF pages 11–13.")
+    st.caption("Scope: Education Strategic Plan 2024–2028, selected PDF pages 7–42.")
     with st.expander("Example questions"):
         for example in EXAMPLES:
             st.markdown(f"- {example}")
