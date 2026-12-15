@@ -14,6 +14,7 @@ The [architecture overview](README.md#architecture) shows the running services. 
 | [Streamlit](app.py) | Python function `ask()` | Load the reviewed corpus, call the ranker, expand selected headings and display the response. |
 | [Retrieval](src/retrieve.py) | `rank()` and `select_context()` | Return ranked passages and choose answer context, resolving requested numbered reforms. |
 | [Answer generation](src/answer.py) | `generate()` | Return answer text and cited passage records, or the Khmer abstention message and an empty list. |
+| [Evaluation dashboard](evaluation/dashboard.py) | Streamlit tabs | Read saved reports and display aggregate charts and per-question evidence, answers and citations. |
 | Ollama | Local HTTP on `127.0.0.1:11434` | Serve BGE-M3, Gemma and Qwen locally. |
 | Local files | JSONL, NumPy and JSON | Store reviewed evidence, reusable embeddings and evaluation reports. |
 
@@ -85,9 +86,10 @@ flowchart LR
     A --> Checks["Citation, numeric coverage<br/>and abstention checks"]
     Metrics --> Reports[("evaluation/results/<br/>JSON reports")]
     Checks --> Reports
+    Reports --> Dashboard["dashboard.py<br/>Charts, tables and question review"]
 ```
 
-The [retrieval benchmark](evaluation/retrieval.py) searches 24 pooled passages and scores 26 answerable questions. It also reports ranks restricted to each original subset. The [answer evaluator](evaluation/run.py) accepts selected passage and question files and can score the two unsupported questions. The demo searches 17 passages.
+The [retrieval benchmark](evaluation/retrieval.py) searches 24 pooled passages and scores 26 answerable questions. It also reports ranks restricted to each original subset. The [answer evaluator](evaluation/run.py) accepts selected passage and question files and can score the two unsupported questions. The demo searches 17 passages. The dashboard reads the saved reports and does not call Ollama.
 
 **Example trace.** For `pilot-001`, the user asks “តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?” The expected result is the reform 5 heading on PDF page 12. Streamlit uses its passage ID to look up the full description, then sends that evidence to the answer module. The citation should support the answer “ការងារអធិការកិច្ច” (inspection work).
 
@@ -125,10 +127,13 @@ project/
     ├── retrieval.py                       Compare rankings without generating answers
     ├── run.py                             Evaluate answers, citations and abstentions
     ├── compare.py                         Run the final retrieval and answer comparison
+    ├── answer_comparison.py               Replay frozen rankings with extractive answers
+    ├── dashboard.py                       Saved-results Streamlit evaluation dashboard
     ├── validate_dataset.py                Validate comparison labels and evidence links
     ├── test_grounding.py                  Numeric and evidence validation tests
     ├── test_retrieval.py                  Ranking, scoring and embedding cache tests
     ├── test_comparison.py                 Comparison metrics and reranker tests
+    ├── test_dashboard.py                  Dashboard load and question-review smoke test
     └── results/
         ├── pilot.json                     Original pilot report
         ├── combined-*.json                Combined pilot runs
@@ -185,3 +190,13 @@ flowchart LR
 [rerank.py](src/rerank.py) installs and verifies the tokenizer and ONNX model under `data/processed/bge-reranker/`. [compare.py](evaluation/compare.py) runs the comparison. [test_comparison.py](evaluation/test_comparison.py) covers multi-passage metrics, shortlist ordering, citation completeness and abstention punctuation. See [setup and scoring](README.md#fifty-question-comparison).
 
 Save each new report under a distinct name in [evaluation/results/](evaluation/results/) to preserve the earlier runs.
+
+## Saved results dashboard
+
+[evaluation/dashboard.py](evaluation/dashboard.py) is a Streamlit app for inspecting the saved comparison reports. It reads `final-comparison.json`, `extract-hybrid-qwen2.5-3b.json`, and `extract-hybrid-gemma4-e2b.json`, validates the pooled dataset through `validate_dataset.dataset()`, and never calls Ollama or reruns retrieval.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run evaluation/dashboard.py
+```
+
+The **Retrieval comparison** tab charts Hit@1, MRR, nDCG@5, all-evidence coverage and question-type counts. The **Answer pipelines** tab compares citation, refusal, numeric coverage, character F1 and latency metrics. The **Question review** tab shows per-method ranks for the labeled evidence, expected excerpts, and each saved answer with expandable cited passages. Original generation outputs align with the question split by position because they do not carry a `question_id` field. Charts use Streamlit's built-in Vega-Lite support, requiring no additional plotting package. [test_dashboard.py](evaluation/test_dashboard.py) smoke-tests page loading, a multi-evidence question, and an unsupported question.

@@ -19,6 +19,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 
 3. Try **តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?** with **Lexical** selected. Open the citation and check that it points to PDF page 12.
 4. Select **BGE-M3** or **Hybrid** in the sidebar and submit the same question again. Compare the cited passages. For results across all labeled questions, see the [retrieval comparison](#local-bge-m3-retrieval).
+5. To inspect the saved retrieval and answer comparisons without Ollama, run `.\.venv\Scripts\python.exe -m streamlit run evaluation/dashboard.py`.
 
 ## Current progress
 
@@ -32,6 +33,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 | Retrieval | [Local BGE-M3, lexical, and hybrid retrieval](#local-bge-m3-retrieval) all ranked the labeled passage first on each original set. Across the pooled corpus, lexical search and hybrid fusion scored 26/26; BGE-M3 scored 25/26 at rank one. |
 | Answer generation | [Evidence selection](#khmer-evidence-selection) uses Gemma by default. It returns source sentences with citations or declines when evidence is insufficient. Heading-aware context resolves explicitly named numbered reforms from the full ranking; the hybrid replay cites all required sources on 40/40 answerable questions. |
 | Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Gemma or Qwen sentence selection, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
+| Evaluation dashboard | Added `evaluation/dashboard.py`, a Streamlit dashboard that reads the saved reports for retrieval charts, answer-pipeline tables, evidence ranks, citations, and Khmer answer review without rerunning models. |
 | Final comparison | Added 50 fresh questions (40 answerable, 10 unsupported), a dataset validator, a local BGE reranker, and a comparison runner. Retrieval ranked at least one required passage first on 37–39 of 40 questions. In a provisional answer review, hybrid search met the reference on 18/40 answerable questions; reranking did not improve the end-to-end result. See [comparison results](#comparison-results). |
 
 The demo uses the reviewed pilot from selected pages 7–42. A separate [held-out evaluation](#held-out-evaluation) covers six pages beyond page 42. After two grounding fixes, the system cited the expected passage for all nine answerable questions and declined the unsupported question.
@@ -60,6 +62,7 @@ The demo uses the reviewed pilot from selected pages 7–42. A separate [held-ou
 20. **Fixed numeric grounding and false abstentions.** Added Khmer/Arabic number normalization and exact-number validation, a targeted retry for missing or unsupported numbers, and an exact-sentence extractive fallback in `src/answer.py`. The rerun cited the reference evidence for all 17 answerable questions (17/17), correctly declined the out-of-scope question (1/1), and returned the source's 6,253 for `ocr-010`. Exact wording match remained 0/17 because the answers are full sentences.
 21. **Evaluated a fresh comparison set with reranking.** Added `evaluation/comparison-questions.jsonl`, `evaluation/validate_dataset.py`, `evaluation/compare.py`, `src/rerank.py`, and local tests. The 50-question run compares lexical, BGE-M3, hybrid, and hybrid + BGE reranker retrieval with Qwen answers. See [comparison results](#comparison-results) for metrics and failure cases.
 22. **Selected multi-evidence context before answering.** Added `select_context()` in `src/retrieve.py` to resolve explicitly named numbered reform headings from the full ranking without changing raw retrieval metrics. The demo, evaluation runner, and frozen-ranking answer comparison use it. Hybrid Gemma replay then cited all required sources for 40/40 answerable questions, falsely refused 0/40, and correctly refused 10/10 unsupported questions; held-out and combined extractive checks kept all expected citations.
+23. **Added the evaluation dashboard.** Added `evaluation/dashboard.py` and `evaluation/test_dashboard.py`. The dashboard visualizes the saved retrieval comparison, answer-pipeline scores, question-type counts, and per-question expected evidence ranks and answers. Its review tab covers multi-evidence, answerable, and unsupported cases.
 
 ## Build flow
 
@@ -91,7 +94,7 @@ flowchart LR
     Answer -->|When generation is needed| Generate
 ```
 
-Streamlit passes up to two passages to the answer module. It resolves explicitly named numbered reform headings across the ranked list and, for a page 12 heading, loads the full reviewed description first. The browser displays a Khmer answer with its source or an insufficient-evidence message.
+Streamlit passes up to two passages to the answer module. It resolves explicitly named numbered reform headings across the ranked list and, for a page 12 heading, loads the full reviewed description first. The browser displays a Khmer answer with its source or an insufficient-evidence message. A separate dashboard reads saved evaluation reports and charts them without calling Ollama.
 
 See the [detailed architecture](PROJECT_STRUCTURE.md#system-architecture) for the OCR pipeline, search algorithms, model calls, validation and evaluation.
 
@@ -132,16 +135,19 @@ project/
 │   ├── comparison-questions.jsonl           # 50 fresh questions for the final comparison
 │   ├── retrieval.py                        # Compare retrieval without generating answers
 │   ├── compare.py                          # Run retrieval and answer comparisons
+│   ├── answer_comparison.py                # Replay frozen rankings with extractive answers
+│   ├── dashboard.py                        # Saved-results evaluation dashboard
 │   ├── validate_dataset.py                 # Validate comparison labels and evidence
 │   ├── test_retrieval.py                   # Ranking, scoring and vector cache tests
 │   ├── test_grounding.py                   # Numeric evidence and abstention tests
 │   ├── test_comparison.py                  # Comparison metrics and reranker tests
+│   ├── test_dashboard.py                   # Dashboard load and question-review smoke test
 │   ├── run.py                              # Compare retrieval and answer configurations
 │   └── results/                             # Metrics and reviewed answers
 └── app.py                                  # Streamlit demo
 ```
 
-The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runners write to `evaluation/results/`. The local lexical, BGE-M3, hybrid, and reranked comparison is in place; the Milvus/PostgreSQL production retrieval stack remains planned.
+The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, saved-results dashboard, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runners write to `evaluation/results/`. The local lexical, BGE-M3, hybrid, and reranked comparison is in place; the Milvus/PostgreSQL production retrieval stack remains planned.
 
 ## Inputs and outputs
 
@@ -519,7 +525,7 @@ To test the current code with Ollama running and `qwen2.5:3b` installed, save th
 
 ### Khmer evidence selection
 
-The demo and `src/answer.py` now default to Gemma 4 E2B. Before selection, `select_context()` in `src/retrieve.py` resolves explicitly named numbered reforms across the full ranking, so requested headings are supplied even when one lies below the raw top two. The selector receives numbered Khmer sentences. It can return a sentence number or zero to decline. The application copies the source text and resolves citations. It checks explicit units, grades, dates and other constraints before selection. Two-source comparisons require a selection from each passage. The result presents the two quotes side by side in reading order, without generating a new factual claim.
+The demo and `src/answer.py` now default to Gemma 4 E2B. Before selection, `select_context()` in `src/retrieve.py` resolves explicitly named numbered reforms across the full ranking, so requested headings are supplied even when one lies below the raw top two. The selector receives numbered Khmer sentences. It can return a sentence number or zero to decline. The application copies the source text and resolves citations. It checks explicit units, grades, dates and other constraints before selection. Two-source comparisons require a selection from each passage. The result presents the two quotes in the order resolved from the ranking and any requested reform numbers, without generating a new factual claim.
 
 To compare the installed models on the same saved hybrid rankings, run the following from the project root. This reuses the question and passage fingerprints in [the original run](evaluation/results/final-comparison.json). The original `evaluation/compare.py` keeps the earlier free-form Qwen pipeline for reproducibility.
 
@@ -539,6 +545,18 @@ ollama pull qwen2.5:3b
 In the frozen hybrid rankings, `final-037` places reform 14 sixth, outside the raw top two. `select_context()` looked up both requested reform headings across the full ranking and supplied them to Gemma, which cited both. Gemma thus selected both required sources for all six comparisons. The hybrid replay met all 40 evidence requirements without a false refusal; Qwen improved slightly but remained unreliable. Separate lexical top-one checks retained all expected citations in the [combined pilot](evaluation/results/combined-extract-gemma.json) and [held-out regression run](evaluation/results/heldout-extract-gemma.json).
 
 These are development results. The same questions informed the filters, and some cases are handled by rules before the model runs. Citation and number coverage do not measure factual correctness. A quote can include several statistics or require context from the preceding sentence. Gemma's character F1 was 0.282, compared with 0.331 for the original hybrid run. Review the new answers independently before claiming an accuracy improvement.
+
+A quick Khmer review of the saved Gemma outputs found direct source sentences rather than generated paraphrases, with all ten unsupported questions declined. Five of the six two-source answers present the quotes in the question's order; `final-038` lists survival before enrollment because that is the hybrid context order, opposite to the question. The longest saved answer is 416 characters (`final-039`) and includes extra detail from the source. This is a presentation and concision limitation, not an unsupported claim.
+
+### Evaluation dashboard
+
+The [dashboard](evaluation/dashboard.py) reads the saved JSON reports and the pooled corpus without invoking Ollama. Run it from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run evaluation/dashboard.py
+```
+
+It has three tabs: **Retrieval comparison** shows method metrics and a chart plus the question-type distribution; **Answer pipelines** compares the original Qwen run with Qwen and Gemma sentence selection; **Question review** selects any of the 50 questions and shows the expected evidence, each method's ranks for those passages, the saved Khmer answer, and expandable cited passages. The charts use Streamlit's built-in Vega-Lite support, so no plotting dependency is added. `evaluation/test_dashboard.py` smoke-tests loading, multi-evidence review (`final-038`), and unsupported-question review (`final-041`).
 
 ## 8. Run the demo
 
