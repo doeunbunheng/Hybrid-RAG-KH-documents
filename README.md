@@ -32,6 +32,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 | Retrieval | [Local BGE-M3, lexical, and hybrid retrieval](#local-bge-m3-retrieval) all ranked the labeled passage first on each original set. Across the pooled corpus, lexical search and hybrid fusion scored 26/26; BGE-M3 scored 25/26 at rank one. |
 | Answer generation | Implemented `src/answer.py` using local Qwen through Ollama. The prompt requests one complete Khmer sentence, an `answerable` flag, and a Khmer abstention when the passages lack the requested detail. Validation rejects empty answers, unknown citations, answers without Khmer text, and answers that only repeat the question. Numeric answers are checked against the passages; mismatches trigger one targeted retry, then an exact-sentence extractive fallback. The latest 18-question run over 17 passages ranked and cited the reference evidence for all 17 answerable questions, with 1/1 correct abstention and 0/17 exact wording matches. The requested fact or number appeared in all 17 answerable answers, though some are awkward, so fluency review is still required. |
 | Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Qwen answer generation, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
+| Final comparison | Added 50 fresh questions (40 answerable, 10 unsupported), a dataset validator, a local BGE reranker, and a comparison runner. Retrieval ranked at least one required passage first on 37–39 of 40 questions. In a provisional answer review, hybrid search met the reference on 18/40 answerable questions; reranking did not improve the end-to-end result. See [comparison results](#comparison-results). |
 
 The demo uses the reviewed pilot from selected pages 7–42. A separate [held-out evaluation](#held-out-evaluation) covers six pages beyond page 42. After two grounding fixes, the system cited the expected passage for all nine answerable questions and declined the unsupported question.
 
@@ -57,10 +58,11 @@ The demo uses the reviewed pilot from selected pages 7–42. A separate [held-ou
 18. **Reviewed a focused prose batch.** Checked pages 18, 20, 31, 40, and 42 against the page renders and added eight excerpts plus eight matching questions. The reviewed OCR set now has 13 passages and 13 questions; lexical retrieval ranked the reference evidence first for all 13 (Hit@1 13/13, MRR 1.000).
 19. **Reran the combined pilot.** The set now has 17 passages and 18 questions (17 answerable plus the out-of-scope pilot question). Lexical retrieval ranked the reference evidence first for all 17 answerable questions. The first Qwen run cited the reference evidence on 15/17 and declined the out-of-scope question, but it incorrectly declined `ocr-009` and `ocr-011`, omitted the starting rate in `ocr-006`, and wrote 6,283 instead of 6,253 in `ocr-010`.
 20. **Fixed numeric grounding and false abstentions.** Added Khmer/Arabic number normalization and exact-number validation, a targeted retry for missing or unsupported numbers, and an exact-sentence extractive fallback in `src/answer.py`. The rerun cited the reference evidence for all 17 answerable questions (17/17), correctly declined the out-of-scope question (1/1), and returned the source's 6,253 for `ocr-010`. Exact wording match remained 0/17 because the answers are full sentences.
+21. **Evaluated a fresh comparison set with reranking.** Added `evaluation/comparison-questions.jsonl`, `evaluation/validate_dataset.py`, `evaluation/compare.py`, `src/rerank.py`, and local tests. The 50-question run compares lexical, BGE-M3, hybrid, and hybrid + BGE reranker retrieval with Qwen answers. See [comparison results](#comparison-results) for metrics and failure cases.
 
 ## Build flow
 
-The 50-page OCR sample, combined pilot, demo, and held-out lexical evaluation are complete. Numeric answers use validation, a targeted retry, and an extractive fallback. Reserve fresh questions for the final retrieval comparison.
+The 50-page OCR sample, combined pilot, demo, and held-out lexical evaluation are complete. Numeric answers use validation, a targeted retry, and an extractive fallback. The [50-question comparison](#fifty-question-comparison) adds fresh questions and local BGE reranking.
 
 1. [Set up Python and download a source PDF](#1-set-up-python). Start with the Education Strategic Plan so you can repeat the existing pilot.
 2. [Verify Khmer OCR on selected pages](#ocr-selected-pages). Compare the text with the page image and correct Khmer characters, numbers, and reading order before using an excerpt.
@@ -69,11 +71,37 @@ The 50-page OCR sample, combined pilot, demo, and held-out lexical evaluation ar
 5. [Add hybrid retrieval](#6-add-hybrid-retrieval) and [evaluate the configurations](#7-run-the-final-evaluation). Use the same held-out questions to compare vector search, hybrid search, and reranking. Review answer accuracy and citation accuracy separately.
 6. [Run the demo](#8-run-the-demo). Connect the question form to retrieval and answer generation, then check that a reviewer can open the cited PDF and locate the evidence.
 
+## Architecture
+
+The browser connects to Streamlit. The app calls Python modules directly and uses a local Ollama server for embeddings and answer generation. The arrows show which components each part of the demo uses.
+
+```mermaid
+flowchart LR
+    Web["Browser<br/>Khmer question"] <--> UI["Streamlit<br/>app.py"]
+    UI --> Search["Search and ranking<br/>retrieve.py"]
+    UI --> Answer["Answer and citations<br/>answer.py"]
+    UI --> Files[("Reviewed passages<br/>JSONL")]
+    Search --> Cache[("Passage vectors<br/>NumPy files")]
+    subgraph Local["Ollama · 127.0.0.1:11434"]
+        Embed["BGE-M3<br/>Embeddings"]
+        Generate["Qwen 2.5 3B<br/>Khmer answers"]
+    end
+    Search -->|Vector or hybrid| Embed
+    Answer -->|When generation is needed| Generate
+```
+
+Streamlit passes the highest-ranked passage to the answer module. For a page 12 heading, it first loads the full reviewed description. The browser displays a Khmer answer with its source or an insufficient-evidence message.
+
+See the [detailed architecture](PROJECT_STRUCTURE.md#system-architecture) for the OCR pipeline, search algorithms, model calls, validation and evaluation.
+
 ## Project structure
+
+The [file map](PROJECT_STRUCTURE.md#repository-layout) covers source files, datasets and evaluation outputs.
 
 ```text
 project/
 ├── README.md
+├── PROJECT_STRUCTURE.md                    # Architecture and file map
 ├── Group01_proposal.pdf
 ├── requirements.txt                        # Pinned Python dependencies
 ├── data/
@@ -86,27 +114,33 @@ project/
 │   │   └── reviewed-page-12-passages.jsonl  # Eight full page-12 reform descriptions
 │   └── processed/
 │       ├── bge-m3/                         # Local embedding cache, excluded from Git
+│       ├── bge-reranker/                   # Verified ONNX reranker, excluded from Git
 │       ├── education-strategic-plan.jsonl   # Generated pilot passages
 │       ├── ocr-review-block/                # Five-page block OCR sample
 │       ├── ocr-review-block-50/             # Fifty-page block OCR sample
 │       └── passages.jsonl                  # Generated passages from all sources
 ├── src/
 │   ├── prepare.py                          # Extract passages and record PDF pages
-│   ├── retrieve.py                         # Rank by character trigrams, BGE-M3 vectors, or hybrid fusion
+│   ├── retrieve.py                         # Lexical, BGE-M3, hybrid, and reranked retrieval
+│   ├── rerank.py                           # Download and run the local BGE cross-encoder
 │   └── answer.py                           # Generate Khmer answers and resolve citations
 ├── evaluation/
 │   ├── questions.jsonl                     # Pilot questions, reference answers, and evidence
 │   ├── ocr-questions.jsonl                 # 13 questions for the reviewed OCR passages
 │   ├── heldout-questions.jsonl             # Nine answerable questions and one unsupported case
+│   ├── comparison-questions.jsonl           # 50 fresh questions for the final comparison
 │   ├── retrieval.py                        # Compare retrieval without generating answers
+│   ├── compare.py                          # Run retrieval and answer comparisons
+│   ├── validate_dataset.py                 # Validate comparison labels and evidence
 │   ├── test_retrieval.py                   # Ranking, scoring and vector cache tests
 │   ├── test_grounding.py                   # Numeric evidence and abstention tests
+│   ├── test_comparison.py                  # Comparison metrics and reranker tests
 │   ├── run.py                              # Compare retrieval and answer configurations
 │   └── results/                             # Metrics and reviewed answers
 └── app.py                                  # Streamlit demo
 ```
 
-The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runner writes to `evaluation/results/`. The local lexical, BGE-M3, and hybrid comparison is in place; the Milvus/PostgreSQL production retrieval stack remains planned.
+The source list, dataset builder, pilot questions, retrieval and answer scripts, pilot evaluation runner, and demo are in place. The dataset builder writes to `data/processed/`, and the evaluation runners write to `evaluation/results/`. The local lexical, BGE-M3, hybrid, and reranked comparison is in place; the Milvus/PostgreSQL production retrieval stack remains planned.
 
 ## Inputs and outputs
 
@@ -335,6 +369,56 @@ The local demo already fuses lexical and BGE-M3 scores in `src/retrieve.py` and 
 
 ## 7. Run the final evaluation
 
+### Fifty-question comparison
+
+Use the [comparison split](evaluation/comparison-questions.jsonl) with [compare.py](evaluation/compare.py). Each question has an evidence list so comparisons can require two distinct passages. The split contains 12 factual, 12 paraphrased, 10 numerical, 6 multi-evidence and 10 unsupported questions. All 50 are new prompts about the same 24 reviewed passages. The original pilot and regression files remain separate.
+
+With the project dependencies installed, start Ollama and run these commands in PowerShell. The first three commands install the models. The reranker installer checks the SHA-256 digests of the pinned tokenizer and INT8 model.
+
+```powershell
+ollama pull bge-m3
+ollama pull qwen2.5:3b
+.\.venv\Scripts\python.exe src/rerank.py
+.\.venv\Scripts\python.exe evaluation/validate_dataset.py
+.\.venv\Scripts\python.exe -m unittest discover -s evaluation
+.\.venv\Scripts\python.exe evaluation/compare.py --answers
+```
+
+Omit `--answers` to run only retrieval. The default rerun files are `comparison-rerun.json` and `retrieval-rerun.json` in `evaluation/results/`. The [saved comparison](evaluation/results/final-comparison.json) contains rankings and generated answers in question ID order. `--rescore final-comparison.json --output <name>` recomputes metrics from a saved report only after its question and corpus fingerprints match; specify `--output` to choose where the rescored copy is written.
+
+The CLI backend `hybrid-rerank` uses a [quantized BGE reranker](https://huggingface.co/onnx-community/bge-reranker-v2-m3-ONNX/tree/6f5ff65298512715a1e669753bc754d2bc8f367b) on CPU. It reads each question together with each of the top five hybrid passages, then reorders those five by the model's score. Candidates below rank five retain their original order. This design can change Hit@1 and nDCG@5 but cannot change Recall@5. The Streamlit demo retains its three original search options.
+
+Retrieval uses 40 answerable questions. Hit@1 counts any relevant first result. Recall@5 averages the fraction of required passages found for each question. MRR uses the first relevant rank. nDCG@5 credits all labeled passages with a discount for lower positions. The answer comparison supplies two passages per question, including for unsupported cases. It uses raw passages without page 12 expansion. When methods retrieve the same ordered pair for the same question, the runner reuses the generated answer and its timing.
+
+### Comparison results
+
+The [saved rankings and answers](evaluation/results/final-comparison.json) and [question-by-question review](evaluation/results/comparison-review.csv) cover one document and one run. The question IDs below refer to [comparison-questions.jsonl](evaluation/comparison-questions.jsonl). Other datasets can reuse the same IDs.
+
+| Retrieval | Hit@1 | Hit@5 | Recall@5 | MRR | nDCG@5 | All evidence in top 2 | Batch seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Lexical | 37/40 | 40/40 | 98.75% | 0.963 | 0.961 | 37/40 | 1.41 |
+| BGE-M3 | 39/40 | 40/40 | 100% | 0.988 | 0.989 | 39/40 | 2.93 |
+| Hybrid | 39/40 | 40/40 | 98.75% | 0.988 | 0.981 | 39/40 | 1.39 |
+| Hybrid + BGE reranker | 39/40 | 40/40 | 98.75% | 0.988 | 0.983 | 38/40 | 39.26 |
+
+The batch times cover 50 queries and include model initialization and cache effects. For `final-037`, hybrid put the second required passage sixth, outside the reranker shortlist. For `final-038`, reranking moved one required passage to third place. The answer model then received only one of the two required passages.
+
+| Qwen configuration | Meets reference /40 | All sources cited /40 | Numeric coverage /10 | Correct refusals /10 | False refusals /40 | Character F1 | Mean answer seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No passages | 0 | — | 0 | 10 | 40 | 0.000 | 0.85 |
+| Lexical | 16 | 33 | 6 | 4 | 4 | 0.311 | 2.55 |
+| BGE-M3 | 13 | 35 | 4 | 2 | 4 | 0.297 | 2.75 |
+| Hybrid | 18 | 35 | 5 | 2 | 3 | 0.331 | 2.56 |
+| Hybrid + BGE reranker | 14 | 34 | 5 | 2 | 3 | 0.316 | 2.66 |
+
+“Meets reference” is a provisional AI review of this run. It credits answers that convey the requested facts without material unsupported additions, allowing awkward phrasing. These labels need independent Khmer review and are **not** recomputed on a rerun. All other columns are calculated from the saved outputs. Numeric coverage checks for the presence of the reference values. Character F1 measures overlap after whitespace and punctuation normalization. Exact wording matches were zero for all methods.
+
+The no-passage prompt produced the same refusal on all 50 questions, with two different final punctuation marks. Both count as abstentions. This baseline is sensitive to the prompt. For unsupported cases, the rate of answering without evidence was 6/10 for lexical and 8/10 for each vector-based method. This measures failures to abstain on those ten cases only.
+
+**Main finding.** Hybrid produced the most answers meeting the reference in this review, but only 18 of 40 passed. In `final-041` the hybrid answer used a participant count as a course duration. In `final-045` it mixed a teacher allowance with a scholarship question. Improve evidence checks for units and entities before adopting a slower reranker. Use a fresh document for the next independent test.
+
+### Original five-question pilot
+
 Run the five-question pilot with Ollama and `qwen2.5:3b` available:
 
 ```powershell
@@ -446,4 +530,4 @@ For some numeric questions the system can quote a matching sentence directly. Ot
 
 The demo was smoke-tested after the batch: `app.py` loads 17 passages, the five sidebar examples route to PDF pages 12, 13, 13, 18, and 42, and the Python compile check passes.
 
-**Next milestone** Add fresh questions, including more unsupported cases. Add the Milvus/PostgreSQL production indexes and BGE reranker, then compare reranked hybrid retrieval on the same corpus and questions.
+**Next milestone** Review incorrect answers against the cited text, improve abstention and test generalization on another document.

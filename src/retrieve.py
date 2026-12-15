@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKENDS = ("bge", "bge-ollama", "hybrid", "lexical")
+BACKENDS = ("bge", "bge-ollama", "hybrid", "hybrid-rerank", "lexical")
 
 
 def ollama_vectors(texts, batch_size=8):
@@ -113,6 +113,11 @@ def rank(passages, questions, backend="bge", local_only=False):
         vectors = model.encode(texts, normalize_embeddings=True)
     elif backend == "bge-ollama":
         vectors = np.vstack((passage_vectors(texts[:len(passages)]), ollama_vectors(questions)))
+    elif backend == "hybrid-rerank":
+        from rerank import rerank
+
+        candidates = rank(passages, questions, "hybrid", local_only)
+        return [rerank(q, rows) for q, rows in zip(questions, candidates, strict=True)]
     elif backend == "hybrid":
         lexical = rank(passages, questions, "lexical", local_only)
         dense = rank(passages, questions, "bge-ollama", local_only)
