@@ -3,14 +3,14 @@
   "method": "hybrid",
   "context_size": 2,
   "metrics": {
-    "char_f1": 0.269,
+    "char_f1": 0.2818,
     "exact_match": 0,
     "numeric_coverage": 10,
-    "all_gold_cited": 39,
-    "false_abstentions": 1,
+    "all_gold_cited": 40,
+    "false_abstentions": 0,
     "correct_abstentions": 10,
     "unsupported_answers": 0,
-    "mean_generation_seconds": 0.384
+    "mean_generation_seconds": 0.522
   },
   "outputs": [
     {
@@ -19,8 +19,12 @@
       "citations": [
         "education-strategic-plan-p44-safety-training"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training",
+        "education-strategic-plan-p11-reform-2"
+      ],
       "abstained": false,
-      "seconds": 0.5041
+      "seconds": 10.9442
     },
     {
       "question_id": "final-002",
@@ -28,8 +32,12 @@
       "citations": [
         "education-strategic-plan-p46-priorities"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
       "abstained": false,
-      "seconds": 0.6217
+      "seconds": 0.3102
     },
     {
       "question_id": "final-003",
@@ -37,8 +45,12 @@
       "citations": [
         "education-strategic-plan-p49-model-school-standards"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p49-model-school-standards",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
       "abstained": false,
-      "seconds": 0.5883
+      "seconds": 0.3555
     },
     {
       "question_id": "final-004",
@@ -46,8 +58,12 @@
       "citations": [
         "education-strategic-plan-p58-cyber-university-network"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
       "abstained": false,
-      "seconds": 0.4932
+      "seconds": 0.3004
     },
     {
       "question_id": "final-005",
@@ -55,8 +71,12 @@
       "citations": [
         "education-strategic-plan-p58-inclusive-education"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
       "abstained": false,
-      "seconds": 0.5721
+      "seconds": 0.3434
     },
     {
       "question_id": "final-006",
@@ -64,8 +84,12 @@
       "citations": [
         "education-strategic-plan-p59-ethnic-education"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education",
+        "education-strategic-plan-p12-reform-10"
+      ],
       "abstained": false,
-      "seconds": 0.6183
+      "seconds": 0.389
     },
     {
       "question_id": "final-007",
@@ -73,8 +97,12 @@
       "citations": [
         "education-strategic-plan-p60-school-sanitation"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p60-school-sanitation",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
       "abstained": false,
-      "seconds": 0.5535
+      "seconds": 0.3293
     },
     {
       "question_id": "final-008",
@@ -82,8 +110,12 @@
       "citations": [
         "education-strategic-plan-p20-early-grade-reading"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
       "abstained": false,
-      "seconds": 0.5558
+      "seconds": 0.3058
     },
     {
       "question_id": "final-009",
@@ -91,8 +123,12 @@
       "citations": [
         "education-strategic-plan-p40-subdecree-213"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213",
+        "education-strategic-plan-p12-reform-10"
+      ],
       "abstained": false,
-      "seconds": 0.5559
+      "seconds": 0.32
     },
     {
       "question_id": "final-010",
@@ -100,8 +136,12 @@
       "citations": [
         "education-strategic-plan-p31-scholarships-abroad"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad",
+        "education-strategic-plan-p11-reform-2"
+      ],
       "abstained": false,
-      "seconds": 0.5554
+      "seconds": 0.3402
     },
     {
       "question_id": "final-011",
@@ -109,8 +149,12 @@
       "citations": [
         "education-strategic-plan-p11-reform-2"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p44-safety-training"
+      ],
       "abstained": false,
-      "seconds": 0.55
+      "seconds": 0.3239
     },
     {
       "question_id": "final-012",
@@ -118,8 +162,12 @@
       "citations": [
         "education-strategic-plan-p18-primary-enrollment"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-enrollment",
+        "education-strategic-plan-p18-primary-survival"
+      ],
       "abstained": false,
-      "seconds": 0.565
+      "seconds": 0.3097
     },
     {
       "question_id": "final-013",
@@ -127,8 +175,12 @@
       "citations": [
         "education-strategic-plan-p7-economic-context"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p7-economic-context",
+        "education-strategic-plan-p12-reform-5"
+      ],
       "abstained": false,
-      "seconds": 0.5839
+      "seconds": 0.3046
     },
     {
       "question_id": "final-014",
@@ -136,8 +188,12 @@
       "citations": [
         "education-strategic-plan-p44-safety-training"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p44-safety-training"
+      ],
       "abstained": false,
-      "seconds": 0.6308
+      "seconds": 0.3014
     },
     {
       "question_id": "final-015",
@@ -145,8 +201,12 @@
       "citations": [
         "education-strategic-plan-p46-priorities"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities",
+        "education-strategic-plan-p44-safety-training"
+      ],
       "abstained": false,
-      "seconds": 0.431
+      "seconds": 0.3703
     },
     {
       "question_id": "final-016",
@@ -154,8 +214,12 @@
       "citations": [
         "education-strategic-plan-p49-model-school-standards"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p49-model-school-standards",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
       "abstained": false,
-      "seconds": 0.4118
+      "seconds": 0.3706
     },
     {
       "question_id": "final-017",
@@ -163,8 +227,12 @@
       "citations": [
         "education-strategic-plan-p58-cyber-university-network"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p12-reform-5"
+      ],
       "abstained": false,
-      "seconds": 0.7592
+      "seconds": 0.368
     },
     {
       "question_id": "final-018",
@@ -172,8 +240,12 @@
       "citations": [
         "education-strategic-plan-p58-inclusive-education"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-inclusive-education",
+        "education-strategic-plan-p11-reform-2"
+      ],
       "abstained": false,
-      "seconds": 0.3395
+      "seconds": 0.367
     },
     {
       "question_id": "final-019",
@@ -181,8 +253,12 @@
       "citations": [
         "education-strategic-plan-p59-ethnic-education"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p59-ethnic-education",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
       "abstained": false,
-      "seconds": 0.5912
+      "seconds": 0.3767
     },
     {
       "question_id": "final-020",
@@ -190,8 +266,12 @@
       "citations": [
         "education-strategic-plan-p18-primary-survival"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-survival",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
       "abstained": false,
-      "seconds": 0.5915
+      "seconds": 0.338
     },
     {
       "question_id": "final-021",
@@ -199,8 +279,12 @@
       "citations": [
         "education-strategic-plan-p20-early-grade-reading"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
       "abstained": false,
-      "seconds": 0.3447
+      "seconds": 0.383
     },
     {
       "question_id": "final-022",
@@ -208,8 +292,12 @@
       "citations": [
         "education-strategic-plan-p20-primary-repetition"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
       "abstained": false,
-      "seconds": 0.3525
+      "seconds": 0.339
     },
     {
       "question_id": "final-023",
@@ -217,8 +305,12 @@
       "citations": [
         "education-strategic-plan-p40-decentralization-review"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-decentralization-review",
+        "education-strategic-plan-p12-reform-5"
+      ],
       "abstained": false,
-      "seconds": 0.3693
+      "seconds": 0.3666
     },
     {
       "question_id": "final-024",
@@ -226,8 +318,12 @@
       "citations": [
         "education-strategic-plan-p11-education-brain-bank"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
       "abstained": false,
-      "seconds": 0.3591
+      "seconds": 0.3514
     },
     {
       "question_id": "final-025",
@@ -235,8 +331,12 @@
       "citations": [
         "education-strategic-plan-p44-safety-training"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training",
+        "education-strategic-plan-p46-priorities"
+      ],
       "abstained": false,
-      "seconds": 0.2958
+      "seconds": 0.3432
     },
     {
       "question_id": "final-026",
@@ -244,8 +344,12 @@
       "citations": [
         "education-strategic-plan-p46-priorities"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p46-priorities",
+        "education-strategic-plan-p12-reform-8"
+      ],
       "abstained": false,
-      "seconds": 0.3003
+      "seconds": 0.3018
     },
     {
       "question_id": "final-027",
@@ -253,8 +357,12 @@
       "citations": [
         "education-strategic-plan-p13-reform-14"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-14",
+        "education-strategic-plan-p20-early-grade-reading"
+      ],
       "abstained": false,
-      "seconds": 0.2907
+      "seconds": 0.3471
     },
     {
       "question_id": "final-028",
@@ -262,8 +370,12 @@
       "citations": [
         "education-strategic-plan-p7-economic-context"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p7-economic-context",
+        "education-strategic-plan-p42-education-budget"
+      ],
       "abstained": false,
-      "seconds": 0.4399
+      "seconds": 0.3652
     },
     {
       "question_id": "final-029",
@@ -271,8 +383,12 @@
       "citations": [
         "education-strategic-plan-p20-primary-repetition"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
       "abstained": false,
-      "seconds": 0.2668
+      "seconds": 0.2785
     },
     {
       "question_id": "final-030",
@@ -280,8 +396,12 @@
       "citations": [
         "education-strategic-plan-p20-early-grade-reading"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p11-reform-2"
+      ],
       "abstained": false,
-      "seconds": 0.3939
+      "seconds": 0.3135
     },
     {
       "question_id": "final-031",
@@ -289,8 +409,12 @@
       "citations": [
         "education-strategic-plan-p31-scholarships-abroad"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad",
+        "education-strategic-plan-p18-primary-survival"
+      ],
       "abstained": false,
-      "seconds": 0.287
+      "seconds": 0.3128
     },
     {
       "question_id": "final-032",
@@ -298,8 +422,12 @@
       "citations": [
         "education-strategic-plan-p40-subdecree-213"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213",
+        "education-strategic-plan-p42-education-budget"
+      ],
       "abstained": false,
-      "seconds": 0.2821
+      "seconds": 0.3444
     },
     {
       "question_id": "final-033",
@@ -307,8 +435,12 @@
       "citations": [
         "education-strategic-plan-p42-education-budget"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p42-education-budget",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
       "abstained": false,
-      "seconds": 0.3207
+      "seconds": 0.3089
     },
     {
       "question_id": "final-034",
@@ -316,8 +448,12 @@
       "citations": [
         "education-strategic-plan-p20-early-grade-reading"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
       "abstained": false,
-      "seconds": 0.3136
+      "seconds": 0.3281
     },
     {
       "question_id": "final-035",
@@ -326,8 +462,12 @@
         "education-strategic-plan-p12-reform-5",
         "education-strategic-plan-p12-reform-8"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-5",
+        "education-strategic-plan-p12-reform-8"
+      ],
       "abstained": false,
-      "seconds": 0.6597
+      "seconds": 0.6512
     },
     {
       "question_id": "final-036",
@@ -336,15 +476,26 @@
         "education-strategic-plan-p12-reform-10",
         "education-strategic-plan-p12-reform-11"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p12-reform-10",
+        "education-strategic-plan-p12-reform-11"
+      ],
       "abstained": false,
-      "seconds": 0.648
+      "seconds": 0.6163
     },
     {
       "question_id": "final-037",
-      "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
-      "citations": [],
-      "abstained": true,
-      "seconds": 0.0001
+      "answer": "[1] កំណែទម្រង់ទី១៣៖ ការអប់រំបច្ចេកទេស\n\n[2] កំណែទម្រង់ទី១៤៖ ការបង្កើតសាលារៀនជំនាន់ថ្មី៖ បានបង្កើតសាលារៀនជំនាន់ថ្មីចំនួន ១១ រួមមាន សាលាបឋមសិក្សាចំនួន ៤ និងមធ្យមសិក្សាចំនួន ៧។",
+      "citations": [
+        "education-strategic-plan-p13-reform-13",
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-13",
+        "education-strategic-plan-p13-reform-14"
+      ],
+      "abstained": false,
+      "seconds": 0.6442
     },
     {
       "question_id": "final-038",
@@ -353,8 +504,12 @@
         "education-strategic-plan-p18-primary-survival",
         "education-strategic-plan-p18-primary-enrollment"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p18-primary-survival",
+        "education-strategic-plan-p18-primary-enrollment"
+      ],
       "abstained": false,
-      "seconds": 0.6835
+      "seconds": 0.6992
     },
     {
       "question_id": "final-039",
@@ -363,23 +518,35 @@
         "education-strategic-plan-p58-cyber-university-network",
         "education-strategic-plan-p58-inclusive-education"
       ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
       "abstained": false,
-      "seconds": 0.7201
+      "seconds": 0.6438
     },
     {
       "question_id": "final-040",
-      "answer": "[1] ៣) ការបញ្ចូលសាលាសហគមន៍ចូលជាគ្រឹះស្ថានសិក្សាសាធារណៈ៖ ផ្តល់ថវិកាដំណើរការសាលារៀន និងបញ្ចូលគ្រូជនជាតិដើមភាគតិចចំនួន ៥០នាក់ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ ដើម្បីធានាឱ្យកុមារជនជាតិដើមភាគតិចទទួលបានការអប់រំប្រកបដោយសមធម៌ បរិយាបន្ន និងឱកាសសិក្សាពេញមួយជីវិត។\n\n[2] គ្រូបង្រៀនខ្មែរឥស្លាមចំនួន ១,៤៤១នាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិចចំនួន ២០នាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ",
+      "answer": "[1] គ្រូបង្រៀនខ្មែរឥស្លាមចំនួន ១,៤៤១នាក់ និងគ្រូបង្រៀនជនជាតិដើមភាគតិចចំនួន ២០នាក់ ត្រូវបានបញ្ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ\n\n[2] ៣) ការបញ្ចូលសាលាសហគមន៍ចូលជាគ្រឹះស្ថានសិក្សាសាធារណៈ៖ ផ្តល់ថវិកាដំណើរការសាលារៀន និងបញ្ចូលគ្រូជនជាតិដើមភាគតិចចំនួន ៥០នាក់ចូលក្នុងក្របខ័ណ្ឌរដ្ឋ ដើម្បីធានាឱ្យកុមារជនជាតិដើមភាគតិចទទួលបានការអប់រំប្រកបដោយសមធម៌ បរិយាបន្ន និងឱកាសសិក្សាពេញមួយជីវិត។",
       "citations": [
-        "education-strategic-plan-p59-ethnic-education",
-        "education-strategic-plan-p11-reform-2"
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p59-ethnic-education"
+      ],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-reform-2",
+        "education-strategic-plan-p59-ethnic-education"
       ],
       "abstained": false,
-      "seconds": 0.7987
+      "seconds": 0.7692
     },
     {
       "question_id": "final-041",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p44-safety-training",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
       "abstained": true,
       "seconds": 0.0002
     },
@@ -387,6 +554,10 @@
       "question_id": "final-042",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p58-cyber-university-network",
+        "education-strategic-plan-p44-safety-training"
+      ],
       "abstained": true,
       "seconds": 0.0001
     },
@@ -394,6 +565,10 @@
       "question_id": "final-043",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p11-education-brain-bank",
+        "education-strategic-plan-p40-subdecree-213"
+      ],
       "abstained": true,
       "seconds": 0.0001
     },
@@ -401,6 +576,10 @@
       "question_id": "final-044",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p13-reform-14",
+        "education-strategic-plan-p49-model-school-standards"
+      ],
       "abstained": true,
       "seconds": 0.0
     },
@@ -408,6 +587,10 @@
       "question_id": "final-045",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p31-scholarships-abroad",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
       "abstained": true,
       "seconds": 0.0
     },
@@ -415,6 +598,10 @@
       "question_id": "final-046",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-primary-repetition",
+        "education-strategic-plan-p18-primary-survival"
+      ],
       "abstained": true,
       "seconds": 0.0002
     },
@@ -422,6 +609,10 @@
       "question_id": "final-047",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p60-school-sanitation",
+        "education-strategic-plan-p13-reform-14"
+      ],
       "abstained": true,
       "seconds": 0.0001
     },
@@ -429,6 +620,10 @@
       "question_id": "final-048",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p20-early-grade-reading",
+        "education-strategic-plan-p58-inclusive-education"
+      ],
       "abstained": true,
       "seconds": 0.0001
     },
@@ -436,6 +631,10 @@
       "question_id": "final-049",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p42-education-budget",
+        "education-strategic-plan-p7-economic-context"
+      ],
       "abstained": true,
       "seconds": 0.0001
     },
@@ -443,6 +642,10 @@
       "question_id": "final-050",
       "answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
       "citations": [],
+      "retrieved_passage_ids": [
+        "education-strategic-plan-p40-subdecree-213",
+        "education-strategic-plan-p7-economic-context"
+      ],
       "abstained": true,
       "seconds": 0.0001
     }

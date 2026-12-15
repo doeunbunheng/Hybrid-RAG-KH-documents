@@ -102,6 +102,51 @@ def read_jsonl(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 
+KHMER_DIGITS = str.maketrans("០១២៣៤៥៦៧៨៩", "0123456789")
+
+
+def requested_reforms(question):
+    """Return distinct numbered reform references in question order."""
+    q = unicodedata.normalize("NFC", question).translate(KHMER_DIGITS)
+    if "កំណែទម្រង់" not in q:
+        return []
+    return list(dict.fromkeys(re.findall(
+        r"(?:កំណែទម្រង់|និង|នឹង|,|និងកំណែទម្រង់)ទី\s*(\d+)", q
+    )))
+
+
+def select_context(question, ranked, limit):
+    """Choose answer passages and resolve explicitly named numbered reforms."""
+    ranked = list(ranked)
+    if limit < 1:
+        return []
+    ids = requested_reforms(question)
+    if not ids:
+        return [passage for passage, _ in ranked[:limit]]
+    chosen = []
+    for ident in ids[:limit]:
+        pattern = re.compile(r"កំណែទម្រង់ទី\s*" + re.escape(ident) + r"(?!\d)")
+        match = None
+        for passage, _ in ranked:
+            if (
+                all(passage is not other for other in chosen)
+                and pattern.search(
+                    unicodedata.normalize("NFC", passage["text"]).translate(KHMER_DIGITS)
+                )
+            ):
+                match = passage
+                break
+        if match is None:
+            return []
+        chosen.append(match)
+    for passage, _ in ranked:
+        if len(chosen) >= limit:
+            break
+        if all(passage is not other for other in chosen):
+            chosen.append(passage)
+    return chosen[:limit]
+
+
 def rank(passages, questions, backend="bge", local_only=False):
     import numpy as np
 

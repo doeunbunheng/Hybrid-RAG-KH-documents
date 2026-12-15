@@ -6,7 +6,7 @@ import re
 import unicodedata
 from urllib.request import Request, urlopen
 
-from retrieve import BACKENDS, ROOT, rank, read_jsonl
+from retrieve import BACKENDS, ROOT, rank, read_jsonl, requested_reforms, select_context
 
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
@@ -290,27 +290,9 @@ def generate_baseline(model, question, passages):
     return ABSTAIN, []
 
 
-def requested_reforms(question):
-    q = normalize(question).translate(KHMER_DIGITS)
-    if "កំណែទម្រង់" not in q:
-        return []
-    return list(dict.fromkeys(re.findall(r"(?:កំណែទម្រង់|និង|នឹង|,|និងកំណែទម្រង់)ទី(\d+)", q)))
-
-
 def demo_context(question, ranked, limit):
-    """For an explicit comparison, look up both headings before expanding them."""
-    ids = requested_reforms(question)
-    if len(ids) == 2 and limit >= 2:
-        selected = []
-        for ident in ids:
-            match = next((p for p, _ in ranked if re.match(
-                rf"កំណែទម្រង់ទី{ident}(?!\d)", normalize(p["text"]).translate(KHMER_DIGITS)
-            )), None)
-            if not match:
-                return []
-            selected.append(match)
-        return selected
-    return [p for p, _ in ranked[:limit]]
+    """Choose demo context, looking up requested heading passages first."""
+    return select_context(question, ranked, limit)
 
 
 def needs_pair(question):

@@ -66,6 +66,19 @@ class RetrievalTests(unittest.TestCase):
         )
         self.assertEqual([p["passage_id"] for p, _ in fused], ["a", "b"])
 
+    def test_context_resolves_requested_reforms(self):
+        rows = [
+            {"passage_id": "other", "text": "អត្ថបទផ្សេង។"},
+            {"passage_id": "reform-10", "text": "កំណែទម្រង់ទី១០៖ ការវាយតម្លៃ។"},
+            {"passage_id": "reform-11", "text": "កំណែទម្រង់ទី១១៖ កីឡា។"},
+        ]
+        ranked = [(row, 1.0) for row in rows]
+        question = "តើកំណែទម្រង់ទី១០ និងទី១១ ខុសគ្នាត្រង់ណា?"
+        self.assertEqual(retrieve.select_context(question, ranked, 2), rows[1:])
+        self.assertEqual(retrieve.select_context(question, ranked[0:2], 2), [])
+        self.assertEqual(retrieve.select_context("តើមានអ្វី?", ranked, 1), rows[:1])
+        self.assertEqual(retrieve.select_context(question, ranked, 3), rows[1:] + rows[:1])
+
     def test_missing_evidence_and_unanswerable(self):
         q = dict(answerable=True, question_id="q", document_id="a", pdf_page=1, supporting_excerpt="b")
         results = [(dict(document_id="a", pdf_page=1, text=t, passage_id=t), 1) for t in "ab"]

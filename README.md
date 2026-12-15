@@ -30,7 +30,7 @@ See the [project proposal](Group01_proposal.pdf) for the full scope. The reposit
 | Pilot dataset | Transcribed four headings from PDF page 12 and verified the evidence links for four answerable questions. A fifth question asks for information outside the documents and tests abstention. All eight full page-12 descriptions (reforms 5–12) were also transcribed and checked against the page image for the demo. |
 | Reviewed OCR batch | Added eight checked excerpts from pages 18, 20, 31, 40, and 42, bringing the reviewed OCR set to 13 passages and 13 questions. Lexical retrieval ranked the reference evidence first for all 13 (Hit@1 13/13, MRR 1.000). |
 | Retrieval | [Local BGE-M3, lexical, and hybrid retrieval](#local-bge-m3-retrieval) all ranked the labeled passage first on each original set. Across the pooled corpus, lexical search and hybrid fusion scored 26/26; BGE-M3 scored 25/26 at rank one. |
-| Answer generation | [Evidence selection](#khmer-evidence-selection) uses Gemma by default. It returns source sentences with citations or declines when evidence is insufficient. |
+| Answer generation | [Evidence selection](#khmer-evidence-selection) uses Gemma by default. It returns source sentences with citations or declines when evidence is insufficient. Heading-aware context resolves explicitly named numbered reforms from the full ranking; the hybrid replay cites all required sources on 40/40 answerable questions. |
 | Demo | Implemented `app.py` with a Khmer question form, selectable lexical, BGE-M3, or hybrid retrieval over 17 reviewed passages (four page-12 headings and 13 OCR excerpts), expansion to the full reviewed page-12 descriptions before generation, Gemma or Qwen sentence selection, expandable citations with PDF links, and a Khmer insufficient-evidence message. |
 | Final comparison | Added 50 fresh questions (40 answerable, 10 unsupported), a dataset validator, a local BGE reranker, and a comparison runner. Retrieval ranked at least one required passage first on 37–39 of 40 questions. In a provisional answer review, hybrid search met the reference on 18/40 answerable questions; reranking did not improve the end-to-end result. See [comparison results](#comparison-results). |
 
@@ -59,6 +59,7 @@ The demo uses the reviewed pilot from selected pages 7–42. A separate [held-ou
 19. **Reran the combined pilot.** The set now has 17 passages and 18 questions (17 answerable plus the out-of-scope pilot question). Lexical retrieval ranked the reference evidence first for all 17 answerable questions. The first Qwen run cited the reference evidence on 15/17 and declined the out-of-scope question, but it incorrectly declined `ocr-009` and `ocr-011`, omitted the starting rate in `ocr-006`, and wrote 6,283 instead of 6,253 in `ocr-010`.
 20. **Fixed numeric grounding and false abstentions.** Added Khmer/Arabic number normalization and exact-number validation, a targeted retry for missing or unsupported numbers, and an exact-sentence extractive fallback in `src/answer.py`. The rerun cited the reference evidence for all 17 answerable questions (17/17), correctly declined the out-of-scope question (1/1), and returned the source's 6,253 for `ocr-010`. Exact wording match remained 0/17 because the answers are full sentences.
 21. **Evaluated a fresh comparison set with reranking.** Added `evaluation/comparison-questions.jsonl`, `evaluation/validate_dataset.py`, `evaluation/compare.py`, `src/rerank.py`, and local tests. The 50-question run compares lexical, BGE-M3, hybrid, and hybrid + BGE reranker retrieval with Qwen answers. See [comparison results](#comparison-results) for metrics and failure cases.
+22. **Selected multi-evidence context before answering.** Added `select_context()` in `src/retrieve.py` to resolve explicitly named numbered reform headings from the full ranking without changing raw retrieval metrics. The demo, evaluation runner, and frozen-ranking answer comparison use it. Hybrid Gemma replay then cited all required sources for 40/40 answerable questions, falsely refused 0/40, and correctly refused 10/10 unsupported questions; held-out and combined extractive checks kept all expected citations.
 
 ## Build flow
 
@@ -90,7 +91,7 @@ flowchart LR
     Answer -->|When generation is needed| Generate
 ```
 
-Streamlit passes up to two passages to the answer module. For a comparison of two numbered reforms, it looks up both headings across the ranked list. For a page 12 heading, it first loads the full reviewed description. The browser displays a Khmer answer with its source or an insufficient-evidence message.
+Streamlit passes up to two passages to the answer module. It resolves explicitly named numbered reform headings across the ranked list and, for a page 12 heading, loads the full reviewed description first. The browser displays a Khmer answer with its source or an insufficient-evidence message.
 
 See the [detailed architecture](PROJECT_STRUCTURE.md#system-architecture) for the OCR pipeline, search algorithms, model calls, validation and evaluation.
 
@@ -148,7 +149,7 @@ The source list, dataset builder, pilot questions, retrieval and answer scripts,
 | --- | --- | --- |
 | Dataset preparation | Khmer policy PDFs and their source records | UTF-8 JSONL with one candidate passage per line and its document and page metadata |
 | Retrieval | A Khmer question and the indexed passages | Ranked passages with their source metadata |
-| Answer generation | [Evidence selection](#khmer-evidence-selection) uses Gemma by default. It returns source sentences with citations or declines when evidence is insufficient. |
+| Answer generation | A Khmer question and selected evidence passages | Source sentences with citations, or the insufficient-evidence message |
 | Evaluation | Khmer questions with verified answers and excerpts, plus unanswerable questions | Retrieval and answer-quality scores for each configuration |
 
 ## 1. Set up Python
@@ -388,7 +389,7 @@ Omit `--answers` to run only retrieval. The default rerun files are `comparison-
 
 The CLI backend `hybrid-rerank` uses a [quantized BGE reranker](https://huggingface.co/onnx-community/bge-reranker-v2-m3-ONNX/tree/6f5ff65298512715a1e669753bc754d2bc8f367b) on CPU. It reads each question together with each of the top five hybrid passages, then reorders those five by the model's score. Candidates below rank five retain their original order. This design can change Hit@1 and nDCG@5 but cannot change Recall@5. The Streamlit demo retains its three original search options.
 
-Retrieval uses 40 answerable questions. Hit@1 counts any relevant first result. Recall@5 averages the fraction of required passages found for each question. MRR uses the first relevant rank. nDCG@5 credits all labeled passages with a discount for lower positions. The answer comparison supplies two passages per question, including for unsupported cases. It uses raw passages without page 12 expansion. When methods retrieve the same ordered pair for the same question, the runner reuses the generated answer and its timing.
+Retrieval uses 40 answerable questions. Hit@1 counts any relevant first result. Recall@5 averages the fraction of required passages found for each question. MRR uses the first relevant rank. nDCG@5 credits all labeled passages with a discount for lower positions. The original Qwen answer comparison supplies the raw top two passages per question, including for unsupported cases, without page 12 expansion; when methods retrieve the same ordered pair, the runner reuses the generated answer and timing. The extractive replays in `evaluation/answer_comparison.py` instead call `select_context()` on each method's frozen ranking to resolve explicitly named numbered reforms before generation.
 
 ### Comparison results
 
@@ -401,7 +402,7 @@ The [saved rankings and answers](evaluation/results/final-comparison.json) and [
 | Hybrid | 39/40 | 40/40 | 98.75% | 0.988 | 0.981 | 39/40 | 1.39 |
 | Hybrid + BGE reranker | 39/40 | 40/40 | 98.75% | 0.988 | 0.983 | 38/40 | 39.26 |
 
-The batch times cover 50 queries and include model initialization and cache effects. For `final-037`, hybrid put the second required passage sixth, outside the reranker shortlist. For `final-038`, reranking moved one required passage to third place. The answer model then received only one of the two required passages.
+The batch times cover 50 queries and include model initialization and cache effects. For `final-037`, hybrid put the second required passage sixth, outside the reranker shortlist. For `final-038`, reranking moved one required passage to third place. The answer model then received only one of the two required passages. Raw ranking metrics are unchanged; heading-aware context selection later resolved the requested reform headings from the full ranking for answer generation.
 
 | Qwen configuration | Meets reference /40 | All sources cited /40 | Numeric coverage /10 | Correct refusals /10 | False refusals /40 | Character F1 | Mean answer seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -518,9 +519,9 @@ To test the current code with Ollama running and `qwen2.5:3b` installed, save th
 
 ### Khmer evidence selection
 
-The demo and `src/answer.py` now default to Gemma 4 E2B. The selector receives numbered Khmer sentences. It can return a sentence number or zero to decline. The application copies the source text and resolves citations. It checks explicit units, grades, dates and other constraints before selection. Two-source comparisons require a selection from each passage. The result presents the two quotes side by side in reading order, without generating a new factual claim.
+The demo and `src/answer.py` now default to Gemma 4 E2B. Before selection, `select_context()` in `src/retrieve.py` resolves explicitly named numbered reforms across the full ranking, so requested headings are supplied even when one lies below the raw top two. The selector receives numbered Khmer sentences. It can return a sentence number or zero to decline. The application copies the source text and resolves citations. It checks explicit units, grades, dates and other constraints before selection. Two-source comparisons require a selection from each passage. The result presents the two quotes side by side in reading order, without generating a new factual claim.
 
-To compare the installed models on the same saved hybrid top two, run the following from the project root. This reuses the question and passage fingerprints in [the original run](evaluation/results/final-comparison.json). The original `evaluation/compare.py` keeps the earlier free-form Qwen pipeline for reproducibility.
+To compare the installed models on the same saved hybrid rankings, run the following from the project root. This reuses the question and passage fingerprints in [the original run](evaluation/results/final-comparison.json). The original `evaluation/compare.py` keeps the earlier free-form Qwen pipeline for reproducibility.
 
 ```powershell
 ollama pull gemma4:e2b
@@ -532,12 +533,12 @@ ollama pull qwen2.5:3b
 | Hybrid answer pipeline | All required sources cited /40 | False refusals /40 | Correct refusals /10 | Reference numbers present /10 |
 |---|---:|---:|---:|---:|
 | Original Qwen generation | 35 | 3 | 2 | 5 |
-| [Qwen sentence selection](evaluation/results/extract-hybrid-qwen2.5-3b.json) | 18 | 18 | 10 | 9 |
-| [Gemma sentence selection](evaluation/results/extract-hybrid-gemma4-e2b.json) | 39 | 1 | 10 | 10 |
+| [Qwen sentence selection](evaluation/results/extract-hybrid-qwen2.5-3b.json) | 19 | 17 | 10 | 9 |
+| [Gemma sentence selection](evaluation/results/extract-hybrid-gemma4-e2b.json) | 40 | 0 | 10 | 10 |
 
-Gemma selected both required sources for five of six comparisons. For `final-037`, the saved top two omit reform 14, so the system declined. The demo can look up both reform numbers in its full ranking. Separate lexical top-one checks retained all expected citations in the [combined pilot](evaluation/results/combined-extract-gemma.json) and [held-out regression run](evaluation/results/heldout-extract-gemma.json).
+In the frozen hybrid rankings, `final-037` places reform 14 sixth, outside the raw top two. `select_context()` looked up both requested reform headings across the full ranking and supplied them to Gemma, which cited both. Gemma thus selected both required sources for all six comparisons. The hybrid replay met all 40 evidence requirements without a false refusal; Qwen improved slightly but remained unreliable. Separate lexical top-one checks retained all expected citations in the [combined pilot](evaluation/results/combined-extract-gemma.json) and [held-out regression run](evaluation/results/heldout-extract-gemma.json).
 
-These are development results. The same questions informed the filters, and some cases are handled by rules before the model runs. Citation and number coverage do not measure factual correctness. A quote can include several statistics or require context from the preceding sentence. Gemma's character F1 was 0.269, compared with 0.331 for the original hybrid run. Review the new answers independently before claiming an accuracy improvement.
+These are development results. The same questions informed the filters, and some cases are handled by rules before the model runs. Citation and number coverage do not measure factual correctness. A quote can include several statistics or require context from the preceding sentence. Gemma's character F1 was 0.282, compared with 0.331 for the original hybrid run. Review the new answers independently before claiming an accuracy improvement.
 
 ## 8. Run the demo
 
@@ -547,7 +548,7 @@ These are development results. The same questions informed the filters, and some
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The demo searches 17 passages and uses up to two results. For a numbered reform pair, it looks up both headings across the ranked list and expands page 12 descriptions. Try **តើកំណែទម្រង់ទី១០ និងទី១១ ខុសគ្នាត្រង់ណា?** and open the two numbered citations.
+The demo searches 17 passages and uses up to two results. It resolves explicitly named numbered reform headings across the full ranking and expands page 12 descriptions. Try **តើកំណែទម្រង់ទី១០ និងទី១១ ខុសគ្នាត្រង់ណា?** and open the two numbered citations.
 
 For some numeric questions the system can quote a matching sentence directly. Otherwise the selected model chooses a sentence number or declines. The application copies the original Khmer text and links it to its source. Open the citation to inspect the passage, PDF page and source link. Review factual accuracy and fluency separately from retrieval scores.
 

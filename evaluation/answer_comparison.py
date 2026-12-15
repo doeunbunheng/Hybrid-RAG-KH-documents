@@ -6,6 +6,7 @@ from time import perf_counter
 
 from compare import HERE, answer_metrics, dataset, fingerprint, key
 from answer import ABSTAIN, generate
+from retrieve import select_context
 
 
 def evaluate(model, method):
@@ -19,9 +20,12 @@ def evaluate(model, method):
     outputs = []
     for q, ids in zip(questions, rows, strict=True):
         start = perf_counter()
-        answer, sources = generate(model, q["question"], [lookup[i] for i in ids[:2]])
+        ranked = [(lookup[pid], 0.0) for pid in ids]
+        context = select_context(q["question"], ranked, 2)
+        answer, sources = generate(model, q["question"], context)
         outputs.append({"question_id": q["question_id"], "answer": answer,
                         "citations": [s["passage_id"] for s in sources],
+                        "retrieved_passage_ids": [p["passage_id"] for p in context],
                         "abstained": key(answer) == key(ABSTAIN),
                         "seconds": round(perf_counter() - start, 4)})
     metrics = answer_metrics(questions, outputs, True)

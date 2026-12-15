@@ -12,7 +12,7 @@ The [architecture overview](README.md#architecture) shows the running services. 
 |---|---|---|
 | Browser | Streamlit page | Submit a Khmer question, choose a search method and inspect citations. |
 | [Streamlit](app.py) | Python function `ask()` | Load the reviewed corpus, call the ranker, expand selected headings and display the response. |
-| [Retrieval](src/retrieve.py) | `rank()` | Return passages and scores in descending order for each question. |
+| [Retrieval](src/retrieve.py) | `rank()` and `select_context()` | Return ranked passages and choose answer context, resolving requested numbered reforms. |
 | [Answer generation](src/answer.py) | `generate()` | Return answer text and cited passage records, or the Khmer abstention message and an empty list. |
 | Ollama | Local HTTP on `127.0.0.1:11434` | Serve BGE-M3, Gemma and Qwen locally. |
 | Local files | JSONL, NumPy and JSON | Store reviewed evidence, reusable embeddings and evaluation reports. |
@@ -43,7 +43,7 @@ flowchart TD
     Input["Khmer question + 17 reviewed passages"] --> Mode{"Search method"}
     Mode -->|Lexical or hybrid| L["Count character trigrams<br/>and compute cosine similarity"]
     Mode -->|BGE-M3 or hybrid| V["Embed question and load passage vectors<br/>then compute cosine similarity"]
-    L -->|Lexical only| Top["Select up to two passages<br/>Resolve numbered reform pairs"]
+    L -->|Lexical only| Top["Select up to two passages<br/>Resolve requested numbered reforms"]
     V -->|Vector only| Top
     L -->|Hybrid| F["Normalize each score list<br/>and average with equal weights"]
     V -->|Hybrid| F
@@ -73,7 +73,7 @@ flowchart TD
     Copy -->|Invalid| Stop
 ```
 
-The selector receives numbered Khmer sentences after compatibility checks. It returns a sentence number or zero to decline. The application resolves citations itself. For comparisons, each source supplies one numbered quote. If a required reform is missing, the system declines. The [paired model comparison](evaluation/answer_comparison.py) uses frozen hybrid rankings, while the live demo can search the full ranking for an explicitly named pair. The earlier free-form Qwen pipeline remains available in `generate_baseline()` for the original benchmark.
+The selector receives numbered Khmer sentences after compatibility checks. It returns a sentence number or zero to decline. The application resolves citations itself. For comparisons, each source supplies one numbered quote. If a required reform is missing, the system declines. The [paired model comparison](evaluation/answer_comparison.py) uses frozen method rankings and the same `select_context()` helper, while the live demo applies it to live rankings. The earlier free-form Qwen pipeline remains available in `generate_baseline()` for the original benchmark.
 
 ### 4. Evaluation outside the demo
 

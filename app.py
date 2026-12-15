@@ -8,8 +8,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from answer import ABSTAIN, demo_context, generate
-from retrieve import rank, read_jsonl
+from answer import ABSTAIN, generate
+from retrieve import rank, read_jsonl, select_context
 
 MODEL = "gemma4:e2b"
 TOP_K = 2
@@ -57,7 +57,7 @@ def clear_answer():
 def ask(question, backend="lexical", model=MODEL):
     passages = load_passages()
     results = rank(passages, [question], backend)[0]
-    retrieved = [expand(passage) for passage in demo_context(question, results, TOP_K)]
+    retrieved = [expand(passage) for passage in select_context(question, results, TOP_K)]
     answer, sources = generate(model, question, retrieved)
     return {
         "question": question,
